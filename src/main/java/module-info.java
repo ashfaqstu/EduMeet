@@ -8,4 +8,5 @@ module com.example.edumeet {
 
     opens com.example.edumeet to javafx.fxml;
     exports com.example.edumeet;
+
 }
