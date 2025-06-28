@@ -1,0 +1,36 @@
+
+.text-field{
+
+    -fx-text-fill: #ffffff;
+    -fx-background-color: #2a2a2a;
+    -fx-border-radius: 60;
+    -fx-background-radius: 60;
+}
+#forgottext{
+    -fx-text-alignment: left;
+}
+.label{
+
+
+}
+
+
+#signupText{
+    -fx-text-fill:  WHITE;
+}
+#Logo{
+    -fx-font: "Arial";
+    -fx-text-fill: #2d8cff ;
+}
+.root{
+    -fx-background-color: #242424;
+
+
+}
+.button{
+    -fx-background-radius: 50;
+    -fx-border-radius: 15;
+    -fx-background-color: #2d8cff ;
+}
+
+#lab

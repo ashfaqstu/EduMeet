@@ -5,8 +5,12 @@ module com.example.edumeet {
     requires org.controlsfx.controls;
     requires org.kordamp.bootstrapfx.core;
     requires com.almasb.fxgl.all;
+    requires java.xml;
+    requires java.desktop;
+
+
+    exports com.example.edumeet;
 
     opens com.example.edumeet to javafx.fxml;
-    exports com.example.edumeet;
 
 }
