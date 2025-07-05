@@ -1,0 +1,24 @@
+Button btn = new Button();
+        btn.setText("CLOSE");
+        btn.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent event) {
+                System.exit(0);
+            }
+        });
+
+        StackPane root = new StackPane();
+        root.getChildren().add(btn);
+        root.setId("ROOTNODE");
+        Rectangle rect = new Rectangle(1024,768);
+        rect.setArcHeight(60.0);
+        rect.setArcWidth(60.0);
+
+        root.setClip(rect);
+        Scene scene = new Scene(root, 1024, 768);
+        primaryStage.initStyle(StageStyle.TRANSPARENT);
+        scene.setFill(Color.TRANSPARENT);
+        primaryStage.setTitle("Hello");
+        primaryStage.setScene(scene);
+        primaryStage.getScene().getStylesheets().setAll("/css/Login.css");
+        primaryStage.show();
