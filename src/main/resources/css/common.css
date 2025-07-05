@@ -16,7 +16,20 @@
 
     -fx-background-radius: 50;
 }
+.close:hover{
+    -fx-fill: #ffadad;
+    -fx-background-radius: 50;
 
+}
+.minimise:hover{
+    -fx-fill: #fff1ad;
+    -fx-background-radius: 50;
+}
+
+.move:hover{
+    -fx-fill:  #bcffad;
+    -fx-background-radius: 50;
+}
 .searchText{
     -fx-font-size: 16px;
     -fx-text-fill: #545454;

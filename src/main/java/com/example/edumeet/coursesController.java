@@ -4,11 +4,13 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import java.util.Stack;
 
 public class coursesController implements Initializable {
 
@@ -25,7 +27,7 @@ public class coursesController implements Initializable {
             for (int i = 0; i < 10; i++) {
                 // Instantiate a new FXMLLoader for each card
                 FXMLLoader coursesLoader = new FXMLLoader(getClass().getResource("coursesCard.fxml"));
-                VBox node = coursesLoader.load();  // Load the course card
+                StackPane node = coursesLoader.load();  // Load the course card
 
                 // Get the controller for the course card
                 CoursesCardController controller = coursesLoader.getController();

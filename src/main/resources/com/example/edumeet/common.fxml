@@ -74,9 +74,21 @@
             </HBox>
             <VBox alignment="CENTER" prefHeight="94.0" prefWidth="17.0" spacing="10.0">
                <children>
-                  <Circle fx:id="closeButton" fill="#ff1f1f" onMouseClicked="#closeButtonClick" radius="10.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
-                  <Circle fx:id="dragButton" fill="#21ff2e" onMouseDragged="#handleMouseDragged" onMousePressed="#handleMousePressed" radius="10.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
-                  <Circle fx:id="minimiseButton" fill="#fff71f" onMouseClicked="#minimiseButtonClick" radius="10.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+                  <Circle fx:id="closeButton" fill="#ff1f1f" onMouseClicked="#closeButtonClick" radius="10.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" styleClass="close">
+                     <cursor>
+                        <Cursor fx:constant="NONE" />
+                     </cursor>
+                  </Circle>
+                  <Circle fx:id="dragButton" fill="#21ff2e" onMouseDragged="#handleMouseDragged" onMousePressed="#handleMousePressed" radius="10.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" styleClass="move">
+                     <cursor>
+                        <Cursor fx:constant="NONE" />
+                     </cursor>
+                  </Circle>
+                  <Circle fx:id="minimiseButton" fill="#fff71f" onMouseClicked="#minimiseButtonClick" radius="10.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" styleClass="minimise">
+                     <cursor>
+                        <Cursor fx:constant="NONE" />
+                     </cursor>
+                  </Circle>
                </children>
             </VBox>
          </children>

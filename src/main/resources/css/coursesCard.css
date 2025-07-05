@@ -6,3 +6,25 @@
 .rounded-rectangle{
     -fx-border-radius: 50px;
 }
+
+.containerHover{
+    -fx-background-radius: 60;
+    -fx-background-color: linear-gradient(to bottom right, #efefef, #fdfdfd);
+
+}
+
+.containerButtonHover{
+    -fx-background-radius: 60;
+    -fx-background-color: linear-gradient(to bottom right, #efefef, #fdfdfd);
+
+}
+
+.containerButtonHover:hover {
+    -fx-background-radius: 60;
+    -fx-background-color: linear-gradient(to bottom right, rgba(182, 222, 255, 0.06), #ffffff);
+-fx-background-radius: 80;
+}
+
+.buttons{
+    -fx-effect: dropshadow(gaussian, #ffffff, 20, 0.5, 0, 0);
+}
