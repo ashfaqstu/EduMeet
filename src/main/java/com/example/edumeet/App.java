@@ -19,14 +19,14 @@ public class App extends Application {
     public void start(Stage primaryStage) {
 
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("signup.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("common.fxml"));
             Parent root = loader.load();
             Scene scene = new Scene(root);
-            scene.getStylesheets().add(getClass().getResource("/css/Login.css").toExternalForm());
+            //scene.getStylesheets().add(getClass().getResource("/css/Login.css").toExternalForm());
             primaryStage.setTitle("EduMeet Application");
             primaryStage.setScene(scene);
             primaryStage.setResizable(false); // Disable window resizing
-            primaryStage.initStyle(StageStyle.UNDECORATED); // Remove window decorations
+            //primaryStage.initStyle(StageStyle.UNDECORATED); // Remove window decorations
             primaryStage.show();
             scene.setOnKeyPressed(event -> {
                 if (event.getText().equalsIgnoreCase("q")) {

@@ -1,0 +1,22 @@
+.commonBack{
+    -fx-background-color: #242424;
+}
+.searchBar{
+    -fx-background-color: rgba(255, 255, 255, 0.13);
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.1), 5.0, 0.0, 0.0, 5.0);
+
+
+    -fx-background-radius: 50;
+}
+
+.searchText{
+    -fx-font-size: 16px;
+    -fx-text-fill: #545454;
+    -fx-background-color: rgba(255, 255, 255, 0);
+}
+
+
+.body-background{
+    -fx-background-color: Transparent;
+    -fx-background-radius: 50;
+}
