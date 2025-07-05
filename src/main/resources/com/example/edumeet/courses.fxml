@@ -14,72 +14,76 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox minHeight="-Infinity" minWidth="-Infinity" prefHeight="810.4" prefWidth="1248.0" stylesheets="@../../../css/courses.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.coursesController">
+<StackPane prefHeight="650.0" prefWidth="1248.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.coursesController">
    <children>
-      <VBox prefHeight="283.0" prefWidth="1248.0" spacing="34.0">
+      <VBox maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="704.0" prefWidth="1248.0" stylesheets="@../../../css/courses.css">
          <children>
-            <Label text="Recently Accessed Item" textFill="WHITE">
-               <font>
-                  <Font name="System Bold" size="16.0" />
-               </font>
-            </Label>
-            <HBox maxHeight="-Infinity" minHeight="-Infinity" prefHeight="68.0" prefWidth="1128.0" />
-         </children>
-         <padding>
-            <Insets bottom="37.0" left="60.0" right="60.0" top="60.0" />
-         </padding>
-      </VBox>
-      <StackPane prefHeight="635.0" prefWidth="1248.0" styleClass="body-background">
-         <children>
-            <VBox prefHeight="619.0" prefWidth="1248.0" spacing="30.0" styleClass="body-background">
+            <VBox prefHeight="188.0" prefWidth="1248.0" spacing="30.0">
                <children>
-                  <HBox alignment="CENTER_LEFT" prefHeight="52.0" prefWidth="1248.0" spacing="10.0" styleClass="body-background">
+                  <Label text="Recently Accessed Item" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+                  <HBox maxHeight="-Infinity" minHeight="-Infinity" prefHeight="68.0" prefWidth="1128.0" />
+               </children>
+               <padding>
+                  <Insets bottom="37.0" left="60.0" right="60.0" top="50.0" />
+               </padding>
+            </VBox>
+            <StackPane prefHeight="510.0" prefWidth="1248.0" styleClass="body-background">
+               <children>
+                  <VBox prefHeight="525.0" prefWidth="1248.0" spacing="30.0" styleClass="body-background">
                      <children>
-                        <Label text="My Courses" textFill="WHITE">
-                           <font>
-                              <Font name="System Bold" size="16.0" />
-                           </font>
-                        </Label>
-                        <Pane prefHeight="100.0" prefWidth="746.0" />
-                        <HBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="38.0" prefWidth="212.0" spacing="10.0" styleClass="searchBar">
+                        <HBox alignment="CENTER_LEFT" prefHeight="52.0" prefWidth="1248.0" spacing="10.0" styleClass="body-background">
                            <children>
+                              <Label text="My Courses" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="16.0" />
+                                 </font>
+                              </Label>
+                              <Pane prefHeight="100.0" prefWidth="746.0" />
+                              <HBox alignment="CENTER" maxWidth="-Infinity" prefHeight="38.0" prefWidth="212.0" spacing="10.0" styleClass="searchBar">
+                                 <children>
+                                    <ImageView fitHeight="150.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../../../images/search.png" />
+                                       </image>
+                                    </ImageView>
+                                    <TextField focusTraversable="false" prefHeight="38.0" prefWidth="183.0" promptText="Search Courses" styleClass="searchText" />
+                                 </children>
+                                 <padding>
+                                    <Insets left="15.0" right="10.0" />
+                                 </padding>
+                              </HBox>
                               <ImageView fitHeight="150.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@../../../images/search.png" />
+                                    <Image url="@../../../images/filter.png" />
                                  </image>
                               </ImageView>
-                              <TextField focusTraversable="false" prefHeight="38.0" prefWidth="183.0" promptText="Search Courses" styleClass="searchText" />
                            </children>
                            <padding>
-                              <Insets left="15.0" right="10.0" />
+                              <Insets left="60.0" right="60.0" />
                            </padding>
                         </HBox>
-                        <ImageView fitHeight="150.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../../../images/filter.png" />
-                           </image>
-                        </ImageView>
+                        <ScrollPane styleClass="commonBack">
+                           <content>
+                              <FlowPane fx:id="coursesContainer" alignment="TOP_CENTER" columnHalignment="CENTER" hgap="60.0" maxWidth="1.7976931348623157E308" prefHeight="444.0" prefWidth="1231.0" styleClass="commonBack" vgap="60.0">
+                                 <padding>
+                                    <Insets bottom="60.0" />
+                                 </padding>
+                              </FlowPane>
+                           </content>
+                        </ScrollPane>
                      </children>
-                     <padding>
-                        <Insets left="60.0" right="60.0" />
-                     </padding>
-                  </HBox>
-                  <ScrollPane styleClass="commonBack">
-                     <content>
-                        <FlowPane fx:id="coursesContainer" alignment="TOP_CENTER" columnHalignment="CENTER" hgap="60.0" maxWidth="1.7976931348623157E308" prefHeight="507.0" prefWidth="1231.0" styleClass="commonBack" vgap="60.0">
-                           <padding>
-                              <Insets bottom="60.0" />
-                           </padding>
-                        </FlowPane>
-                     </content>
-                  </ScrollPane>
+                  </VBox>
                </children>
-            </VBox>
+            </StackPane>
          </children>
-      </StackPane>
+         <styleClass>
+            <String fx:value="commonBack" />
+            <String fx:value="bodyBackground" />
+         </styleClass>
+      </VBox>
    </children>
-   <styleClass>
-      <String fx:value="commonBack" />
-      <String fx:value="bodyBackground" />
-   </styleClass>
-</VBox>
+</StackPane>

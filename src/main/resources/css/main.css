@@ -1,0 +1,18 @@
+#ROOTNODE {
+    -fx-background-radius: 30;
+
+    -fx-border-radius: 30;
+
+}
+
+.setter {
+    -fx-background-radius: 30;
+
+    -fx-border-radius: 30 ;
+}
+
+.setter2{
+    -fx-background-radius: 30;
+
+    -fx-border-radius: 30;
+}

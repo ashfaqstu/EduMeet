@@ -7,6 +7,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
@@ -14,31 +15,34 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
 public class App extends Application {
-
+    static public double xOffset = 0;
+    static public double yOffset = 0;
+    static Stage primaryStages;
+    static public Stage getPrimaryStage(){
+        return primaryStages;
+    }
     @Override
     public void start(Stage primaryStage) {
-
+        primaryStages=primaryStage;
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("common.fxml"));
             Parent root = loader.load();
             Scene scene = new Scene(root);
+
             //scene.getStylesheets().add(getClass().getResource("/css/Login.css").toExternalForm());
             primaryStage.setTitle("EduMeet Application");
             primaryStage.setScene(scene);
             primaryStage.setResizable(false); // Disable window resizing
-            //primaryStage.initStyle(StageStyle.UNDECORATED); // Remove window decorations
+            primaryStage.initStyle(StageStyle.UNDECORATED); // Remove window decorations
             primaryStage.show();
-            scene.setOnKeyPressed(event -> {
-                if (event.getText().equalsIgnoreCase("q")) {
-                    primaryStage.close();
-                }
-            });
+
         } catch (Exception e) {
             e.printStackTrace();
 
 
         }
     }
+
 
     public static void main(String[] args) {
         launch(args);

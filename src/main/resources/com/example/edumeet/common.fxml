@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.geometry.Rectangle2D?>
 <?import javafx.scene.Cursor?>
@@ -11,12 +12,13 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
 
 
-<BorderPane fx:id="layout" maxHeight="904.0" maxWidth="1440.0" minHeight="904.0" minWidth="1440.0" prefHeight="904.0" prefWidth="1440.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.CommonController">
+<BorderPane fx:id="layout" maxHeight="800.0" maxWidth="1440.0" minHeight="800.0" minWidth="1440.0" prefHeight="800.0" prefWidth="1440.0" styleClass="setter" stylesheets="@../../../css/main.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.CommonController">
    <top>
-      <HBox maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="93.0" prefWidth="1440.0" styleClass="tool-bar" stylesheets="@../../../css/common.css" BorderPane.alignment="TOP_RIGHT">
+      <HBox maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="93.0" prefWidth="1440.0" styleClass="tool-bar" BorderPane.alignment="TOP_RIGHT">
          <children>
             <Label text="Edumeet" textFill="#2d8cff">
                <font>
@@ -45,7 +47,7 @@
                </padding>
             </HBox>
             <Pane prefHeight="94.0" prefWidth="403.0" HBox.hgrow="ALWAYS" />
-            <HBox alignment="CENTER_RIGHT" prefHeight="94.0" prefWidth="290.0" spacing="25.0">
+            <HBox alignment="CENTER_RIGHT" disable="true" prefHeight="94.0" prefWidth="290.0" spacing="25.0">
                <children>
                   <Label fx:id="profileName" alignment="CENTER_RIGHT" contentDisplay="RIGHT" prefHeight="30.0" prefWidth="164.0" text="Profile Name Placeholder" textFill="WHITE" HBox.hgrow="SOMETIMES">
                      <font>
@@ -70,14 +72,25 @@
                   </ImageView>
                </children>
             </HBox>
+            <VBox alignment="CENTER" prefHeight="94.0" prefWidth="17.0" spacing="10.0">
+               <children>
+                  <Circle fx:id="closeButton" fill="#ff1f1f" onMouseClicked="#closeButtonClick" radius="10.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+                  <Circle fx:id="dragButton" fill="#21ff2e" onMouseDragged="#handleMouseDragged" onMousePressed="#handleMousePressed" radius="10.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+                  <Circle fx:id="minimiseButton" fill="#fff71f" onMouseClicked="#minimiseButtonClick" radius="10.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+               </children>
+            </VBox>
          </children>
          <padding>
             <Insets left="20.0" right="20.0" />
          </padding>
+         <stylesheets>
+            <URL value="@../../../css/common.css" />
+            <URL value="@../../../css/main.css" />
+         </stylesheets>
       </HBox>
    </top>
    <left>
-      <VBox minHeight="-Infinity" minWidth="-Infinity" prefHeight="789.0" prefWidth="192.0" spacing="8.0" styleClass="sidebar" stylesheets="@../../../css/common.css" BorderPane.alignment="CENTER">
+      <VBox minHeight="-Infinity" minWidth="-Infinity" prefWidth="192.0" spacing="8.0" styleClass="sidebar" stylesheets="@../../../css/common.css" BorderPane.alignment="CENTER">
          <children>
             <HBox id="\\\\" fx:id="dashboardBox" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="44.0" prefWidth="160.0" spacing="10.0">
                <children>

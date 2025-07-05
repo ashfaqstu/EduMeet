@@ -11,11 +11,14 @@ import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
+import javafx.scene.shape.Circle;
 
 import java.io.IOException;
 import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
+
+import static com.example.edumeet.App.getPrimaryStage;
 
 public class CommonController implements Initializable {
     @FXML
@@ -83,6 +86,52 @@ public class CommonController implements Initializable {
         }
 
     }
+    @FXML
+    void closeButtonClick(MouseEvent event) {
+        System.out.println("Close button clicked");
+        getPrimaryStage().close();
+
+    }
+    @FXML
+    private Circle dragButton;
+    @FXML
+    void minimiseButtonClick(MouseEvent event) {
+        System.out.println("Minimise button clicked");
+
+        // Apply the scaling transition
+        javafx.animation.ScaleTransition st = new javafx.animation.ScaleTransition(javafx.util.Duration.millis(200), layout);
+        st.setToX(0.8);
+        st.setToY(0.8);
+        st.setAutoReverse(true);
+        st.setCycleCount(2);
+
+        // After the scaling transition finishes, minimize the stage and reset scale
+        st.setOnFinished(e -> {
+            getPrimaryStage().setIconified(true);
+            layout.setScaleX(1.0); // Reset scale
+            layout.setScaleY(1.0); // Reset scale
+        });
+
+        st.play();
+    }
+    @FXML
+    private void handleMousePressed(MouseEvent event) {
+         {
+            App.xOffset = event.getScreenX() - getPrimaryStage().getX();
+            App.yOffset = event.getScreenY() - getPrimaryStage().getY();
+            System.out.println("Mouse pressed at: " + event.getScreenX() + ", " + event.getScreenY());
+        }
+    }
+
+    // Mouse dragged event to move the stage
+    @FXML
+    private void handleMouseDragged(MouseEvent event) {
+
+        {
+            getPrimaryStage().setX(event.getScreenX() - App.xOffset);
+            getPrimaryStage().setY(event.getScreenY() - App.yOffset);
+        }
+    }
 
     @FXML
     void chatsButtonClick(MouseEvent event) {
@@ -104,7 +153,7 @@ public class CommonController implements Initializable {
         FXMLLoader loader = new FXMLLoader();
         loader.setLocation(getClass().getResource("courses.fxml"));
         try {
-            VBox page=loader.load();
+            StackPane page=loader.load();
             layout.setCenter(page);
         } catch (IOException e) {
             throw new RuntimeException(e);
