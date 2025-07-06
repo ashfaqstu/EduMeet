@@ -15,7 +15,6 @@
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
 
-
 <BorderPane fx:id="layout" maxHeight="800.0" maxWidth="1440.0" minHeight="800.0" minWidth="1440.0" prefHeight="800.0" prefWidth="1440.0" styleClass="setter" stylesheets="@../../../css/main.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.CommonController">
    <top>
       <HBox maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="93.0" prefWidth="1440.0" styleClass="tool-bar" BorderPane.alignment="TOP_RIGHT">
@@ -102,86 +101,86 @@
       </HBox>
    </top>
    <left>
-      <VBox minHeight="-Infinity" minWidth="-Infinity" prefWidth="192.0" spacing="8.0" styleClass="sidebar" stylesheets="@../../../css/common.css" BorderPane.alignment="CENTER">
+      <VBox fx:id="sideBar" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseEntered="#sideBarEnter" onMouseExited="#sideBarExit" prefWidth="192.0" spacing="8.0" styleClass="sidebar" stylesheets="@../../../css/common.css" BorderPane.alignment="CENTER">
          <children>
-            <HBox id="\\\\" fx:id="dashboardBox" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="44.0" prefWidth="160.0" spacing="10.0">
+            <HBox id="\\\\" fx:id="dashboardBox" alignment="CENTER" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="44.0" prefWidth="160.0" spacing="10.0">
                <children>
                   <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../../../images/dash.png" />
                      </image>
                   </ImageView>
-                  <Label fx:id="dashboardButton" contentDisplay="CENTER" onMouseClicked="#dashboardButtonClick" prefHeight="30.0" prefWidth="85.0" text="Dashboard" textFill="WHITE">
+                  <Label fx:id="dashboardButton" contentDisplay="CENTER" onMouseClicked="#dashboardButtonClick" prefHeight="30.0" prefWidth="85.0" styleClass="text" text="Dashboard" textFill="WHITE" HBox.hgrow="ALWAYS">
                      <font>
                         <Font name="Arial" size="14.0" />
                      </font>
                   </Label>
                </children>
             </HBox>
-            <HBox fx:id="classroomBox" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="44.0" prefWidth="160.0" spacing="10.0">
+            <HBox fx:id="classroomBox" alignment="CENTER" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="44.0" prefWidth="160.0" spacing="10.0">
                <children>
                   <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../../../images/classroom.png" />
                      </image>
                   </ImageView>
-                  <Label fx:id="classroomButton" contentDisplay="CENTER" onMouseClicked="#classroomButtonClick" prefHeight="30.0" prefWidth="85.0" text="Classroom" textFill="WHITE">
+                  <Label fx:id="classroomButton" contentDisplay="CENTER" onMouseClicked="#classroomButtonClick" prefHeight="30.0" prefWidth="85.0" styleClass="text" text="Classroom" textFill="WHITE" HBox.hgrow="ALWAYS">
                      <font>
                         <Font name="Arial" size="14.0" />
                      </font>
                   </Label>
                </children>
             </HBox>
-            <HBox fx:id="askBox" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="44.0" prefWidth="160.0" spacing="10.0" stylesheets="@../../../css/common.css">
+            <HBox fx:id="askBox" alignment="CENTER" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="44.0" prefWidth="160.0" spacing="10.0" stylesheets="@../../../css/common.css">
                <children>
                   <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../../../images/ask.png" />
                      </image>
                   </ImageView>
-                  <Label fx:id="askButton" contentDisplay="CENTER" onMouseClicked="#askButtonClick" prefHeight="30.0" prefWidth="85.0" text="Ask" textFill="WHITE">
+                  <Label fx:id="askButton" contentDisplay="CENTER" onMouseClicked="#askButtonClick" prefHeight="30.0" prefWidth="85.0" styleClass="text" text="Ask" textFill="WHITE" HBox.hgrow="ALWAYS">
                      <font>
                         <Font name="Arial" size="14.0" />
                      </font>
                   </Label>
                </children>
             </HBox>
-            <HBox fx:id="coursesBox" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="44.0" prefWidth="160.0" spacing="10.0" styleClass="sidebarcontainer" stylesheets="@../../../css/common.css">
+            <HBox fx:id="coursesBox" alignment="CENTER" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="44.0" prefWidth="135.0" spacing="10.0" styleClass="sidebarcontainer" stylesheets="@../../../css/common.css">
                <children>
-                  <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="20.0" fitWidth="20.0" onMouseClicked="#coursesButtonClick" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../../../images/courses.png" />
                      </image>
                   </ImageView>
-                  <Label fx:id="coursesButton" contentDisplay="CENTER" onMouseClicked="#coursesButtonClick" prefHeight="30.0" prefWidth="85.0" text="Courses" textFill="WHITE">
+                  <Label fx:id="coursesButton" contentDisplay="CENTER" onMouseClicked="#coursesButtonClick" prefHeight="30.0" prefWidth="85.0" styleClass="text" text="Courses" textFill="WHITE" HBox.hgrow="ALWAYS">
                      <font>
                         <Font name="Arial" size="14.0" />
                      </font>
                   </Label>
                </children>
             </HBox>
-            <HBox fx:id="scheduleBox" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="44.0" prefWidth="160.0" spacing="10.0">
+            <HBox fx:id="scheduleBox" alignment="CENTER" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="44.0" prefWidth="160.0" spacing="10.0">
                <children>
                   <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../../../images/calender.png" />
                      </image>
                   </ImageView>
-                  <Label fx:id="scheduleButton" contentDisplay="CENTER" onMouseClicked="#scheduleButtonClick" prefHeight="30.0" prefWidth="85.0" text="Schedule" textFill="WHITE">
+                  <Label fx:id="scheduleButton" contentDisplay="CENTER" onMouseClicked="#scheduleButtonClick" prefHeight="30.0" prefWidth="85.0" styleClass="text" text="Schedule" textFill="WHITE" HBox.hgrow="ALWAYS">
                      <font>
                         <Font name="Arial" size="14.0" />
                      </font>
                   </Label>
                </children>
             </HBox>
-            <HBox fx:id="chatsBox" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="44.0" prefWidth="160.0" spacing="10.0">
+            <HBox fx:id="chatsBox" alignment="CENTER" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="44.0" prefWidth="160.0" spacing="10.0">
                <children>
                   <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../../../images/ct.png" />
                      </image>
                   </ImageView>
-                  <Label fx:id="chatsButton" contentDisplay="CENTER" onMouseClicked="#chatsButtonClick" prefHeight="30.0" prefWidth="85.0" text="Chats" textFill="WHITE">
+                  <Label fx:id="chatsButton" contentDisplay="CENTER" onMouseClicked="#chatsButtonClick" prefHeight="30.0" prefWidth="85.0" styleClass="text" text="Chats" textFill="WHITE" HBox.hgrow="ALWAYS">
                      <font>
                         <Font name="Arial" size="14.0" />
                      </font>
@@ -189,6 +188,9 @@
                </children>
             </HBox>
          </children>
+         <padding>
+            <Insets left="10.0" right="10.0" />
+         </padding>
       </VBox>
    </left>
 </BorderPane>

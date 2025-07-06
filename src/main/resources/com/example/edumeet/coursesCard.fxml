@@ -68,7 +68,7 @@
                               <Glow level="0.0" />
                            </effect>
                         </ImageView>
-                        <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="30.0" prefWidth="81.0" text="Lessons">
+                        <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="30.0" prefWidth="81.0" styleClass="text" text="Lessons">
                            <font>
                               <Font name="Complex" size="11.0" />
                            </font>
@@ -92,7 +92,7 @@
                               <Image url="@../../../images/courses.png" />
                            </image>
                         </ImageView>
-                        <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="30.0" prefWidth="81.0" text="Exams">
+                        <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="30.0" prefWidth="81.0" styleClass="text" text="Exams">
                            <font>
                               <Font name="Complex" size="11.0" />
                            </font>

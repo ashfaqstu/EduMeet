@@ -1,0 +1,11 @@
+.commonBack{
+    -fx-background-color: #242424;
+}
+.titleBar{
+    -fx-background-color: #313131;
+    -fx-background-radius: 30;
+    -fx-effect: dropshadow(gaussian, #000000, 10, 0.1, 0, 2);
+}
+.textfield{
+    -fx-background-color: TRANSPARENT;
+}

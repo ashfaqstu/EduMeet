@@ -14,9 +14,9 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<StackPane prefHeight="650.0" prefWidth="1248.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.coursesController">
+<StackPane fx:id="coursesOverlayPane" prefHeight="650.0" prefWidth="1248.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.coursesController">
    <children>
-      <VBox maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="704.0" prefWidth="1248.0" stylesheets="@../../../css/courses.css">
+      <VBox minHeight="-Infinity" prefHeight="704.0" prefWidth="1248.0" stylesheets="@../../../css/courses.css">
          <children>
             <VBox prefHeight="188.0" prefWidth="1248.0" spacing="30.0">
                <children>
@@ -35,14 +35,14 @@
                <children>
                   <VBox prefHeight="525.0" prefWidth="1248.0" spacing="30.0" styleClass="body-background">
                      <children>
-                        <HBox alignment="CENTER_LEFT" prefHeight="52.0" prefWidth="1248.0" spacing="10.0" styleClass="body-background">
+                        <HBox alignment="CENTER_LEFT" prefHeight="52.0" prefWidth="1298.0" spacing="10.0" styleClass="body-background">
                            <children>
                               <Label text="My Courses" textFill="WHITE">
                                  <font>
                                     <Font name="System Bold" size="16.0" />
                                  </font>
                               </Label>
-                              <Pane prefHeight="100.0" prefWidth="746.0" />
+                              <Pane prefHeight="100.0" prefWidth="746.0" HBox.hgrow="ALWAYS" />
                               <HBox alignment="CENTER" maxWidth="-Infinity" prefHeight="38.0" prefWidth="212.0" spacing="10.0" styleClass="searchBar">
                                  <children>
                                     <ImageView fitHeight="150.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
@@ -66,9 +66,9 @@
                               <Insets left="60.0" right="60.0" />
                            </padding>
                         </HBox>
-                        <ScrollPane styleClass="commonBack">
+                        <ScrollPane prefWidth="1044.0" vbarPolicy="NEVER">
                            <content>
-                              <FlowPane fx:id="coursesContainer" alignment="TOP_CENTER" columnHalignment="CENTER" hgap="60.0" maxWidth="1.7976931348623157E308" prefHeight="444.0" prefWidth="1231.0" styleClass="commonBack" vgap="60.0">
+                              <FlowPane fx:id="coursesContainer" alignment="TOP_CENTER" columnHalignment="CENTER" hgap="60.0" prefHeight="444.0" prefWidth="1231.0" prefWrapLength="500.0" styleClass="commonBack" vgap="60.0">
                                  <padding>
                                     <Insets bottom="60.0" />
                                  </padding>

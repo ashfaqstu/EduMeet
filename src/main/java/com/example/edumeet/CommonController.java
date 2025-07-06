@@ -15,43 +15,82 @@ import javafx.scene.shape.Circle;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
 
 import static com.example.edumeet.App.getPrimaryStage;
 
 public class CommonController implements Initializable {
-    @FXML
-    private AnchorPane dashboardPage;
-    @FXML
-    private AnchorPane askPage;
-    @FXML
-    private Label askButton;
+
+    //Page Management
 
     @FXML
-    private Label chatsButton;
+    void chatsButtonClick(MouseEvent event) {
+        System.out.println("Chats button clicked");
+        sidebarBoxSet("chats");
+    }
+    @FXML
+    void askButtonClick(MouseEvent event) throws IOException {
+        System.out.println("Ask button clicked");
+        sidebarBoxSet("ask");
+        FXMLLoader loader = new FXMLLoader();
+        loader.setLocation(getClass().getResource("ask.fxml"));
+        try {
+            SplitPane page=loader.load();
+            layout.setCenter(page);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+    @FXML
+    void classroomButtonClick(MouseEvent event) {
+        System.out.println("Classroom button clicked");
+        sidebarBoxSet("classroom");
+    }
+
+    private Course a ;
+    @FXML
+    void coursesButtonClick(MouseEvent event) {
+        System.out.println("Courses button clicked");
+        sidebarBoxSet("courses");
+
+        FXMLLoader loader = new FXMLLoader();
+        loader.setLocation(getClass().getResource("courses.fxml"));
+        try {
+            StackPane page=loader.load();
+            layout.setCenter(page);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
 
     @FXML
-    private Label classroomButton;
+    void dashboardButtonClick(MouseEvent event) {
+        System.out.println("Dashboard button clicked");
+
+        FXMLLoader loader = new FXMLLoader();
+        loader.setLocation(getClass().getResource("dashboard.fxml"));
+        sidebarBoxSet("dashboard");
+        try {
+            AnchorPane page=loader.load();
+            layout.setCenter(page);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
     @FXML
-    private Label coursesButton;
+    void scheduleButtonClick(MouseEvent event) {
+        System.out.println("Schedule button clicked");
+        sidebarBoxSet("schedule");
+    }
 
-    @FXML
-    private Label dashboarfButton;
-
-    @FXML
-    private ImageView idDropDown;
-
-    @FXML
-    private Label profileName;
-
-    @FXML
-    private Label scheduleButton;
+    //UI Management
 
     @FXML
     private TextField searchBar;
-
     @FXML
     private HBox chatsBox;
     @FXML
@@ -68,32 +107,44 @@ public class CommonController implements Initializable {
     private HBox currentBox;
     @FXML
     private BorderPane layout;
-   public String getSearchText() {
-       return searchBar.getText();
+    public String getSearchText() {
+        return searchBar.getText();
 
-
-   }
-    @FXML
-    void askButtonClick(MouseEvent event) throws IOException {
-       System.out.println("Ask button clicked");
-        FXMLLoader loader = new FXMLLoader();
-        loader.setLocation(getClass().getResource("ask.fxml"));
-        try {
-            SplitPane page=loader.load();
-            layout.setCenter(page);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+    }
+    //In the sidebar, the box that is currently selected will have a different style class
+    public void sidebarBoxSet(String text) {
+        List<HBox> sidebarBoxes = List.of(coursesBox, askBox, chatsBox, classroomBox, dashboardBox, scheduleBox);
+        for (HBox box : sidebarBoxes) {
+            box.getStyleClass().remove("sidebarcontainer");
+        }
+        if(text.equals("courses")) {
+            coursesBox.getStyleClass().add("sidebarcontainer");
+        }
+        if(text.equals("ask")) {
+            askBox.getStyleClass().add("sidebarcontainer");
+        }
+        if(text.equals("chats")) {
+            chatsBox.getStyleClass().add("sidebarcontainer");
+        }
+        if(text.equals("classroom")) {
+            classroomBox.getStyleClass().add("sidebarcontainer");
+        }
+        if(text.equals("dashboard")) {
+            dashboardBox.getStyleClass().add("sidebarcontainer");
+        }
+        if(text.equals("schedule")) {
+            scheduleBox.getStyleClass().add("sidebarcontainer");
         }
 
     }
+
+    // Window Management
     @FXML
     void closeButtonClick(MouseEvent event) {
         System.out.println("Close button clicked");
         getPrimaryStage().close();
-
     }
-    @FXML
-    private Circle dragButton;
+
     @FXML
     void minimiseButtonClick(MouseEvent event) {
         System.out.println("Minimise button clicked");
@@ -116,7 +167,7 @@ public class CommonController implements Initializable {
     }
     @FXML
     private void handleMousePressed(MouseEvent event) {
-         {
+        {
             App.xOffset = event.getScreenX() - getPrimaryStage().getX();
             App.yOffset = event.getScreenY() - getPrimaryStage().getY();
             System.out.println("Mouse pressed at: " + event.getScreenX() + ", " + event.getScreenY());
@@ -133,57 +184,52 @@ public class CommonController implements Initializable {
         }
     }
 
-    @FXML
-    void chatsButtonClick(MouseEvent event) {
-        System.out.println("Chats button clicked");
-    }
 
     @FXML
-    void classroomButtonClick(MouseEvent event) {
-        System.out.println("Classroom button clicked");
-    }
-
-    private Course a ;
+    Label askButton;
     @FXML
-    void coursesButtonClick(MouseEvent event) {
-        System.out.println("Courses button clicked");
-
-
-
-        FXMLLoader loader = new FXMLLoader();
-        loader.setLocation(getClass().getResource("courses.fxml"));
-        try {
-            StackPane page=loader.load();
-            layout.setCenter(page);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-
-    }
-
+    Label chatsButton;
     @FXML
-    void dashboardButtonClick(MouseEvent event) {
-        System.out.println("Dashboard button clicked");
-        FXMLLoader loader = new FXMLLoader();
-        loader.setLocation(getClass().getResource("dashboard.fxml"));
-        try {
-            AnchorPane page=loader.load();
-            layout.setCenter(page);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
+    Label classroomButton;
     @FXML
-    void scheduleButtonClick(MouseEvent event) {
-        System.out.println("Schedule button clicked");
+    Label coursesButton;
+    @FXML
+    Label dashboardButton;
+    @FXML
+    Label scheduleButton;
+    @FXML
+    VBox sideBar;
+    ArrayList<Label> labels ;
+
+    // This method is called when the sidebar is hovered over to expand it
+    @FXML
+    void sideBarEnter(MouseEvent event) {
+        sideBar.setPrefWidth(192);
+        coursesBox.getChildren().add(coursesButton);
+        askBox.getChildren().add(askButton);
+        chatsBox.getChildren().add(chatsButton);
+        classroomBox.getChildren().add(classroomButton);
+        dashboardBox.getChildren().add(dashboardButton);
+        scheduleBox.getChildren().add(scheduleButton);
+
     }
+    @FXML
+    void sideBarExit(MouseEvent event) {
+        sideBar.setPrefWidth(57);
+        coursesBox.getChildren().remove(coursesButton);
+        askBox.getChildren().remove(askButton);
+        chatsBox.getChildren().remove(chatsButton);
+        classroomBox.getChildren().remove(classroomButton);
+        dashboardBox.getChildren().remove(dashboardButton);
+        scheduleBox.getChildren().remove(scheduleButton);
 
 
+    }
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         FXMLLoader loader = new FXMLLoader();
         loader.setLocation(getClass().getResource("courses.fxml"));
+
         try {
             StackPane page=loader.load();
             layout.setCenter(page);
@@ -191,6 +237,14 @@ public class CommonController implements Initializable {
             throw new RuntimeException(e);
         }
 
+        //setting the default sidebar box
+        sideBar.setPrefWidth(57);
+        coursesBox.getChildren().remove(coursesButton);
+        askBox.getChildren().remove(askButton);
+        chatsBox.getChildren().remove(chatsButton);
+        classroomBox.getChildren().remove(classroomButton);
+        dashboardBox.getChildren().remove(dashboardButton);
+        scheduleBox.getChildren().remove(scheduleButton);
 
     }
 }

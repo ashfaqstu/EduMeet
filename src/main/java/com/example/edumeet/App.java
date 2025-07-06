@@ -8,6 +8,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
@@ -15,6 +16,7 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
 public class App extends Application {
+
     static public double xOffset = 0;
     static public double yOffset = 0;
     static Stage primaryStages;
@@ -28,7 +30,6 @@ public class App extends Application {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("common.fxml"));
             Parent root = loader.load();
             Scene scene = new Scene(root);
-
             //scene.getStylesheets().add(getClass().getResource("/css/Login.css").toExternalForm());
             primaryStage.setTitle("EduMeet Application");
             primaryStage.setScene(scene);

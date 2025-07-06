@@ -4,6 +4,10 @@
   -fx-alignment: CENTER;
  
 }
+.text:hover{
+    -fx-text-fill: #2D8CFF;
+    -fx-font-weight: bold;
+}
 
 .tool-bar{
     -fx-background-color:#242424 ;
