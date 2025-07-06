@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<StackPane prefHeight="650.0" prefWidth="1248.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.coursesController">
+<StackPane fx:id="lessonsMainNode" prefHeight="650.0" prefWidth="1248.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.LessonsController">
    <children>
       <VBox alignment="TOP_CENTER" prefHeight="704.0" prefWidth="1248.0" stylesheets="@../../../css/courses.css">
          <styleClass>
@@ -22,7 +22,7 @@
          <children>
             <HBox prefHeight="100.0" prefWidth="200.0">
                <children>
-                  <ImageView fitHeight="37.0" fitWidth="33.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="backButton" fitHeight="37.0" fitWidth="33.0" onMouseClicked="#backClicked" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../../../images/back.png" />
                      </image>
@@ -30,12 +30,12 @@
                   <Pane prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
                   <VBox prefHeight="60.0" prefWidth="279.0" HBox.hgrow="SOMETIMES">
                      <children>
-                        <Label alignment="CENTER_RIGHT" prefHeight="47.0" prefWidth="322.0" text="CSE 106" textFill="WHITE" VBox.vgrow="SOMETIMES">
+                        <Label fx:id="CourseCode" alignment="CENTER_RIGHT" prefHeight="47.0" prefWidth="322.0" text="CSE 106" textFill="WHITE" VBox.vgrow="SOMETIMES">
                            <font>
                               <Font name="Arial Black" size="33.0" />
                            </font>
                         </Label>
-                        <Label alignment="CENTER_RIGHT" prefHeight="47.0" prefWidth="322.0" text="Data Structure &amp; Algorithm" textFill="WHITE">
+                        <Label fx:id="CourseName" alignment="CENTER_RIGHT" prefHeight="47.0" prefWidth="322.0" text="Data Structure &amp; Algorithm" textFill="WHITE">
                            <font>
                               <Font name="Arial Narrow" size="15.0" />
                            </font>
@@ -49,7 +49,7 @@
             </HBox>
             <ScrollPane hbarPolicy="NEVER" vbarPolicy="NEVER" VBox.vgrow="ALWAYS">
                <content>
-                  <VBox alignment="TOP_CENTER" prefHeight="542.0" prefWidth="1246.0" />
+                  <VBox fx:id="cardPane" alignment="TOP_CENTER" prefHeight="542.0" prefWidth="1246.0" />
                </content>
             </ScrollPane>
          </children>

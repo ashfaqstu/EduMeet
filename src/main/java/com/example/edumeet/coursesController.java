@@ -5,41 +5,69 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
 
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
-import java.util.Stack;
 
-public class coursesController implements Initializable {
+public class coursesController implements Initializable, CoursesEventHandler{
+    //Lessons Management
+    @FXML
+    private StackPane coursesOverlayPane;
+
+    @Override
+    public void onLessonSelected(Course course) throws IOException {
+        FXMLLoader lessonLoader = new FXMLLoader(getClass().getResource("lessons.fxml"));
+        StackPane node = lessonLoader.load();
+        LessonsController controller = lessonLoader.getController();
+        controller.init(course,this);
+        coursesOverlayPane.getChildren().add(node);
+
+    }
+
+    //Exam Management
+    @Override
+    public void onExamSelected(Course course) {
+        // Handle exam selection if needed
+    }
+    @Override
+    public void removeOverlayPane(StackPane pane) {
+        coursesOverlayPane.getChildren().remove(pane);
+    }
+
+    //Card Loader
+    private void cardLoader(Course a, double i) throws IOException {
+        FXMLLoader coursesLoader = new FXMLLoader(getClass().getResource("coursesCard.fxml"));
+        StackPane node = coursesLoader.load();
+
+        CoursesCardController controller = coursesLoader.getController();
+        controller.init(a,i,this);
+        coursesContainer.getChildren().add(node);
+    }
 
     @FXML
-    private FlowPane coursesContainer;  // Ensure this is injected properly
+    private FlowPane coursesContainer;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         // Create a Course object for each iteration or dynamically set it
-        Course a = new Course("CSE 106", "Sessional", "FEB");
+        Course a = new Course("Sessional", "CSE 106", "FEB");
+        Course b = new Course("Sessional", "CSE 107", "MAR");
+        Course c = new Course("Sessional", "CSE 108", "APR");
+        Course d = new Course("Sessional", "CSE 109", "APR");
+
 
         try {
-            // Loop to create multiple course cards
-            for (int i = 0; i < 10; i++) {
-                // Instantiate a new FXMLLoader for each card
-                FXMLLoader coursesLoader = new FXMLLoader(getClass().getResource("coursesCard.fxml"));
-                StackPane node = coursesLoader.load();  // Load the course card
+            cardLoader(a, 0.5);
+            cardLoader(b, 0.6);
+            cardLoader(c, 0.7);
+            cardLoader(d, 0.8);
 
-                // Get the controller for the course card
-                CoursesCardController controller = coursesLoader.getController();
 
-                // Set the data for the course card (different data can be passed per iteration)
-                controller.setter(a.getCourseName(), a.getCourseCode(), a.getMonth(), i*10);
-
-                // Add the loaded course card to the FlowPane
-                coursesContainer.getChildren().add(node);
-            }
         } catch (IOException e) {
             throw new RuntimeException("Error loading course cards", e);
         }
     }
+
+
 }

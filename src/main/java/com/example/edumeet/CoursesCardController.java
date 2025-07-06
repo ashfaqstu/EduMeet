@@ -9,10 +9,11 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Rectangle;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-public class CoursesCardController implements Initializable {
+public class CoursesCardController extends coursesController implements Initializable {
     @FXML
     private Label courseCode;
     @FXML
@@ -22,38 +23,52 @@ public class CoursesCardController implements Initializable {
     @FXML
     private Rectangle progressBar;
 
+    private Course course;
+    private CoursesEventHandler listener;
 
-    public void setter(String courseName, String courseCode, String month, double progress) {
-        this.courseName.setText(courseName);
-        this.courseCode.setText(courseCode);
-        this.month.setText(month);
-        this.progressBar.setWidth(347*progress /100);
+    public void init(Course course, double progress, CoursesEventHandler listener) {
+        this.progressBar.setWidth(347*progress);
+        this.listener = listener;
+        setCourse(course);
     }
+
+    public void setCourse(Course course) {
+        this.course = course;
+        this.courseName.setText(course.getCourseName());
+        this.courseCode.setText(course.getCourseCode());
+        this.month.setText(course.getMonth());
+    }
+
+    //card ui
     @FXML
     public VBox courseCard;
     @FXML
     public VBox cardHover;
     @FXML
     public void cardHoverEnter(MouseEvent event) {
-
         cardHover.setVisible(true);
     }
     @FXML
     public void cardHoverExit(MouseEvent event) {
         cardHover.setVisible(false);
     }
+
+    //Button Handling
     @FXML
     public ImageView gifImageView;
     @FXML
-    public void lessonButtonClicked(MouseEvent event) {
-        // Handle lessons button click
-        System.out.println("Lessons button clicked for " + courseName.getText());
+    public void lessonButtonClicked(MouseEvent event) throws IOException {
+        if (listener != null) {
+            listener.onLessonSelected(course);
+        }
     }
     @FXML
     public void examsButtonClicked(MouseEvent event) {
-        // Handle exams button click
         System.out.println("Exams button clicked for " + courseName.getText());
     }
+
+
+
     @Override
     public void initialize(URL location, ResourceBundle resources) {
 

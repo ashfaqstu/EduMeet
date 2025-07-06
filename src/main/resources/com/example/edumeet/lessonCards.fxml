@@ -4,23 +4,27 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.media.MediaView?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
 
-<VBox minHeight="-Infinity" minWidth="-Infinity" prefHeight="303.0" prefWidth="1073.0" spacing="10.0" styleClass="commonBack" stylesheets="@../../../css/lessonCards.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<FlowPane maxWidth="1.7976931348623157E308" prefHeight="107.0" prefWidth="1039.0" prefWrapLength="97.0" stylesheets="@../../../css/lessonCards.css" vgap="10.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.LessonCardConroller">
    <children>
-      <HBox alignment="CENTER_LEFT" prefHeight="38.0" prefWidth="579.0" spacing="10.0" styleClass="titleBar">
+      <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" prefHeight="90.0" prefWidth="1039.0" spacing="10.0" styleClass="titleBar">
          <children>
-            <ImageView fitHeight="10.0" fitWidth="10.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../../../images/arrow.png" />
-               </image>
-            </ImageView>
+            <HBox fx:id="dropDownButton" alignment="CENTER" maxHeight="-Infinity" onMouseClicked="#dropDownClicked" prefHeight="16.0" prefWidth="17.0" styleClass="titleBar">
+               <children>
+                  <ImageView fx:id="dropDownButton" fitHeight="10.0" fitWidth="10.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../images/arrow.png" />
+                     </image>
+                  </ImageView>
+               </children>
+            </HBox>
             <Label text="Label" textFill="WHITE">
                <font>
                   <Font name="Arial Black" size="12.0" />
@@ -37,7 +41,7 @@
             <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
          </padding>
       </HBox>
-      <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="titleBar">
+      <HBox fx:id="dropBox" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" spacing="10.0" styleClass="titleBar">
          <children>
             <Text boundsType="LOGICAL_VERTICAL_CENTER" fill="WHITE" nodeOrientation="LEFT_TO_RIGHT" strokeType="OUTSIDE" strokeWidth="0.0" text="Summary" wrappingWidth="537.8666152954102" />
             <Pane prefHeight="200.0" prefWidth="139.0" HBox.hgrow="ALWAYS" />
@@ -48,7 +52,4 @@
          </padding>
       </HBox>
    </children>
-   <padding>
-      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-   </padding>
-</VBox>
+</FlowPane>

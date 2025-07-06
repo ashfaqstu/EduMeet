@@ -54,7 +54,7 @@
             </StackPane>
          </children>
       </VBox>
-      <VBox fx:id="cardHover" alignment="CENTER" maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="185.0" prefWidth="351.0" styleClass="containerHover" stylesheets="@../../../css/coursesCard.css">
+      <VBox fx:id="cardHover" alignment="CENTER" maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="185.0" prefWidth="351.0" styleClass="containerHover" stylesheets="@../../../css/coursesCard.css" visible="false">
          <children>
             <HBox alignment="CENTER" prefHeight="110.0" prefWidth="458.0" spacing="70.0">
                <children>

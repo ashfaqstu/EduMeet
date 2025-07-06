@@ -1,6 +1,7 @@
 .containerBackground{
     -fx-background-radius: 60;
     -fx-background-color: linear-gradient(to bottom right, #2D8CFF, #1B5499);
+    -fx-effect: dropshadow(gaussian, #1a1a1a, 20, 0.1, 5, 5);
 }
 
 .rounded-rectangle{
@@ -10,6 +11,7 @@
 .containerHover{
     -fx-background-radius: 60;
     -fx-background-color: linear-gradient(to bottom right, #efefef, #fdfdfd);
+    -fx-effect: dropshadow(gaussian, #1a1a1a, 20, 0.1, 5, 5);
 
 }
 .text{

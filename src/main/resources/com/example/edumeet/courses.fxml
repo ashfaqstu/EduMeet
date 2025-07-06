@@ -16,9 +16,9 @@
 
 <StackPane fx:id="coursesOverlayPane" prefHeight="650.0" prefWidth="1248.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.coursesController">
    <children>
-      <VBox minHeight="-Infinity" prefHeight="704.0" prefWidth="1248.0" stylesheets="@../../../css/courses.css">
+      <VBox maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="704.0" prefWidth="1248.0" stylesheets="@../../../css/courses.css">
          <children>
-            <VBox prefHeight="188.0" prefWidth="1248.0" spacing="30.0">
+            <VBox maxWidth="1.7976931348623157E308" prefHeight="188.0" prefWidth="1248.0" spacing="30.0">
                <children>
                   <Label text="Recently Accessed Item" textFill="WHITE">
                      <font>
@@ -31,11 +31,11 @@
                   <Insets bottom="37.0" left="60.0" right="60.0" top="50.0" />
                </padding>
             </VBox>
-            <StackPane prefHeight="510.0" prefWidth="1248.0" styleClass="body-background">
+            <StackPane maxWidth="1.7976931348623157E308" prefHeight="510.0" prefWidth="1248.0" styleClass="body-background">
                <children>
-                  <VBox prefHeight="525.0" prefWidth="1248.0" spacing="30.0" styleClass="body-background">
+                  <VBox maxWidth="1.7976931348623157E308" prefHeight="525.0" prefWidth="1248.0" spacing="30.0" styleClass="body-background">
                      <children>
-                        <HBox alignment="CENTER_LEFT" prefHeight="52.0" prefWidth="1298.0" spacing="10.0" styleClass="body-background">
+                        <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" prefHeight="52.0" prefWidth="1298.0" spacing="10.0" styleClass="body-background">
                            <children>
                               <Label text="My Courses" textFill="WHITE">
                                  <font>
@@ -66,9 +66,9 @@
                               <Insets left="60.0" right="60.0" />
                            </padding>
                         </HBox>
-                        <ScrollPane prefWidth="1044.0" vbarPolicy="NEVER">
+                        <ScrollPane maxWidth="1.7976931348623157E308" prefWidth="1044.0" vbarPolicy="NEVER">
                            <content>
-                              <FlowPane fx:id="coursesContainer" alignment="TOP_CENTER" columnHalignment="CENTER" hgap="60.0" prefHeight="444.0" prefWidth="1231.0" prefWrapLength="500.0" styleClass="commonBack" vgap="60.0">
+                              <FlowPane fx:id="coursesContainer" alignment="TOP_CENTER" columnHalignment="CENTER" hgap="60.0" maxWidth="1.7976931348623157E308" prefHeight="444.0" prefWidth="1231.0" prefWrapLength="500.0" styleClass="commonBack" vgap="60.0">
                                  <padding>
                                     <Insets bottom="60.0" />
                                  </padding>
