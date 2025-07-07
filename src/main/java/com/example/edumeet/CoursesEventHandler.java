@@ -7,6 +7,6 @@ import java.io.IOException;
 public interface CoursesEventHandler {
 
     void onLessonSelected(Course course) throws IOException;
-    void onExamSelected(Course course);
+    void onExamSelected(Course course) throws IOException;
     void removeOverlayPane(StackPane pane);
 }

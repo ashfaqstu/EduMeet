@@ -49,7 +49,7 @@
             </HBox>
             <ScrollPane hbarPolicy="NEVER" vbarPolicy="NEVER" VBox.vgrow="ALWAYS">
                <content>
-                  <VBox fx:id="cardPane" alignment="TOP_CENTER" prefHeight="542.0" prefWidth="1246.0" />
+                  <VBox fx:id="cardPane" maxWidth="1.7976931348623157E308" prefHeight="541.0" prefWidth="1246.0" spacing="10.0" />
                </content>
             </ScrollPane>
          </children>

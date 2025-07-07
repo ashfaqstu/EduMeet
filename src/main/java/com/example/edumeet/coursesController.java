@@ -27,8 +27,12 @@ public class coursesController implements Initializable, CoursesEventHandler{
 
     //Exam Management
     @Override
-    public void onExamSelected(Course course) {
-        // Handle exam selection if needed
+    public void onExamSelected(Course course) throws IOException {
+            FXMLLoader examLoader = new FXMLLoader(getClass().getResource("exams.fxml"));
+            StackPane node = examLoader.load();
+            ExamsController controller = examLoader.getController();
+            controller.init(course,this);
+            coursesOverlayPane.getChildren().add(node);
     }
     @Override
     public void removeOverlayPane(StackPane pane) {
@@ -58,6 +62,18 @@ public class coursesController implements Initializable, CoursesEventHandler{
 
 
         try {
+            cardLoader(a, 0.5);
+            cardLoader(b, 0.6);
+            cardLoader(c, 0.7);
+            cardLoader(d, 0.8);
+            cardLoader(a, 0.5);
+            cardLoader(b, 0.6);
+            cardLoader(c, 0.7);
+            cardLoader(d, 0.8);
+            cardLoader(a, 0.5);
+            cardLoader(b, 0.6);
+            cardLoader(c, 0.7);
+            cardLoader(d, 0.8);
             cardLoader(a, 0.5);
             cardLoader(b, 0.6);
             cardLoader(c, 0.7);
