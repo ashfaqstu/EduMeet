@@ -21,6 +21,8 @@ public class CoursesCardController extends coursesController implements Initiali
     @FXML
     private Label month;
     @FXML
+    private Label year;
+    @FXML
     private Rectangle progressBar;
 
     private Course course;
@@ -37,6 +39,7 @@ public class CoursesCardController extends coursesController implements Initiali
         this.courseName.setText(course.getCourseName());
         this.courseCode.setText(course.getCourseCode());
         this.month.setText(course.getMonth());
+        this.year.setText(course.getYear());
     }
 
     //card ui
@@ -72,7 +75,7 @@ public class CoursesCardController extends coursesController implements Initiali
     @Override
     public void initialize(URL location, ResourceBundle resources) {
 
-        Image gifImage = new Image("D:/Javafx/f/EduMeet/src/main/resources/images/exam.gif");
+        Image gifImage = new Image("D:\\UserRagib\\Works\\Programming\\CSE108\\javafx_project\\project\\Online_edu_platform\\edumeetClient\\EduMeet\\src\\main\\resources\\images\\exam.gif");
 
         gifImageView.setImage(gifImage);
         cardHover.setVisible(false);

@@ -4,11 +4,13 @@ public class Course {
     private String courseName;
     private String courseCode;
     private String courseMonth;
+    private String courseYear;
 
-    public Course(String courseName, String courseCode, String courseDescription) {
+    public Course(String courseName, String courseCode, String courseMonth, String courseYear) {
         this.courseName = courseName;
         this.courseCode = courseCode;
-        this.courseMonth = courseDescription;
+        this.courseYear = courseYear;
+        this.courseMonth = courseMonth;
     }
 
     public String getCourseName() {
@@ -21,5 +23,9 @@ public class Course {
 
     public String getMonth() {
         return courseMonth;
+    }
+
+    public String getYear() {
+        return courseYear;
     }
 }
