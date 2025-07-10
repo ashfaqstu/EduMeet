@@ -59,21 +59,29 @@ public class coursesController implements Initializable, CoursesEventHandler{
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         // Create a Course object for each iteration or dynamically set it
-        String sessionId = "230510117518689134926bbad7d8-0a23-4b67-ad00-68ac1a12b574";
+        String sessionId = SessionTracker.getSessionId();
+        if (sessionId == null) {
+            try {
+                StackPane loginPane = FXMLLoader.load(getClass().getResource("login.fxml"));
+                coursesOverlayPane.getChildren().setAll(loginPane);
+            } catch (IOException e) {
+                throw new RuntimeException("Unable to load login page", e);
+            }
+            return;
+        }
         List<Course> courses = ServerHandler.getAllCourses(sessionId);
 
         
         Course a = new Course("Sessional", "CSE 106", "FEB", "2025");
-        // Course b = new Course("Sessional", "CSE 107", "MAR");
-        // Course c = new Course("Sessional", "CSE 108", "APR");
-        // Course d = new Course("Sessional", "CSE 109", "APR");
+        Course b = new Course("Sessional", "CSE 107", "MAR", "2025");
+        Course c = new Course("Sessional", "CSE 108", "APR", "2025");
+        Course d = new Course("Sessional", "CSE 109", "APR", "2025");
 
         // If you want to keep only the first course in the list:
         courses = new ArrayList<Course>();
         courses.add(ServerHandler.getAllCourses(sessionId).get(0));
 
         try {
-<<<<<<< HEAD
             cardLoader(a, 0.5);
             cardLoader(b, 0.6);
             cardLoader(c, 0.7);
@@ -90,7 +98,6 @@ public class coursesController implements Initializable, CoursesEventHandler{
             cardLoader(b, 0.6);
             cardLoader(c, 0.7);
             cardLoader(d, 0.8);
-=======
             System.out.println(courses.size() + " courses found.");
             for (Course course : courses) {
                 cardLoader(course, 0.5);
@@ -99,7 +106,6 @@ public class coursesController implements Initializable, CoursesEventHandler{
             // cardLoader(b, 0.6);
             // cardLoader(c, 0.7);
             // cardLoader(d, 0.8);
->>>>>>> a9ce08325e5669993850dc805a4dacf229a7430b
 
 
         } catch (IOException e) {
