@@ -9,13 +9,13 @@ import javafx.scene.layout.HBox;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-public class LessonCardConroller implements Initializable {
+public class LessonCardController implements Initializable {
     @FXML
     private HBox dropBox;
-    @FXML
-    private Label lessonName;
-    @FXML
-    private Label lessonSummary;
+//    @FXML
+//    private Label lessonName;
+//    @FXML
+//    private Label lessonSummary;
 
     private Lesson lesson;
     @FXML
@@ -24,10 +24,10 @@ public class LessonCardConroller implements Initializable {
         dropBox.setManaged(!dropBox.isManaged());
         System.out.println("clicked");
     }
-    public void init(Lesson lesson){
-        this.lesson = lesson;
-        setter();
-    }
+//    public void init(Lesson lesson){
+//        this.lesson = lesson;
+//        setter();
+//    }
     private void setter(){
         //set the lesson from course
     }
