@@ -54,6 +54,7 @@ public class LessonsController implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         try {
+            //course list lesson
             cardLoader();
             cardLoader();
         } catch (IOException e) {

@@ -63,8 +63,10 @@ public class CoursesCardController extends coursesController implements Initiali
         }
     }
     @FXML
-    public void examsButtonClicked(MouseEvent event) {
-        System.out.println("Exams button clicked for " + courseName.getText());
+    public void examsButtonClicked(MouseEvent event) throws IOException {
+        if (listener != null) {
+            listener.onExamSelected(course);
+        }
     }
 
 

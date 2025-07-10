@@ -2,6 +2,7 @@ package com.example.edumeet;
 
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 
@@ -12,12 +13,24 @@ public class LessonCardConroller implements Initializable {
     @FXML
     private HBox dropBox;
     @FXML
+    private Label lessonName;
+    @FXML
+    private Label lessonSummary;
+
+    private Lesson lesson;
+    @FXML
     private void dropDownClicked(MouseEvent event) {
         dropBox.setVisible(!dropBox.isVisible());
         dropBox.setManaged(!dropBox.isManaged());
         System.out.println("clicked");
     }
-
+    public void init(Lesson lesson){
+        this.lesson = lesson;
+        setter();
+    }
+    private void setter(){
+        //set the lesson from course
+    }
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         dropBox.setVisible(false);
