@@ -48,7 +48,7 @@ public class LessonsController implements Initializable {
         FXMLLoader lessonLoader = new FXMLLoader(getClass().getResource("lessonCards.fxml"));
         FlowPane node = lessonLoader.load();
 
-        LessonCardConroller controller = lessonLoader.getController();
+        //LessonCardConroller controller = lessonLoader.getController();
         //controller.init(a, this);
         cardPane.getChildren().add(node);
     }
@@ -56,6 +56,7 @@ public class LessonsController implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         try {
+            //course list lesson
             cardLoader();
             cardLoader();
         } catch (IOException e) {

@@ -11,8 +11,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-
-<FlowPane maxWidth="1.7976931348623157E308" prefHeight="107.0" prefWidth="1039.0" prefWrapLength="97.0" stylesheets="@../../../css/lessonCards.css" vgap="10.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.LessonCardConroller">
+<FlowPane maxWidth="1.7976931348623157E308" prefHeight="107.0" prefWidth="1039.0" prefWrapLength="97.0" stylesheets="@../../../css/lessonCards.css" vgap="10.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.LessonCardController">
    <children>
       <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" prefHeight="90.0" prefWidth="1039.0" spacing="10.0" styleClass="titleBar">
          <children>
@@ -25,7 +24,7 @@
                   </ImageView>
                </children>
             </HBox>
-            <Label text="Label" textFill="WHITE">
+            <Label fx:id="lessonName" text="Label" textFill="WHITE">
                <font>
                   <Font name="Arial Black" size="12.0" />
                </font>
@@ -43,9 +42,9 @@
       </HBox>
       <HBox fx:id="dropBox" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" spacing="10.0" styleClass="titleBar">
          <children>
-            <Text boundsType="LOGICAL_VERTICAL_CENTER" fill="WHITE" nodeOrientation="LEFT_TO_RIGHT" strokeType="OUTSIDE" strokeWidth="0.0" text="Summary" wrappingWidth="537.8666152954102" />
+            <Text fx:id="lessonSummary" boundsType="LOGICAL_VERTICAL_CENTER" fill="WHITE" nodeOrientation="LEFT_TO_RIGHT" strokeType="OUTSIDE" strokeWidth="0.0" text="Summary" wrappingWidth="537.8666152954102" />
             <Pane prefHeight="200.0" prefWidth="139.0" HBox.hgrow="ALWAYS" />
-            <MediaView fitHeight="200.0" fitWidth="300.0" preserveRatio="false" />
+            <MediaView fx:id="video" fitHeight="200.0" fitWidth="300.0" preserveRatio="false" />
          </children>
          <padding>
             <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />

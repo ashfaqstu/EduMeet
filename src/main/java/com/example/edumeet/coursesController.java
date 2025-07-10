@@ -31,8 +31,12 @@ public class coursesController implements Initializable, CoursesEventHandler{
 
     //Exam Management
     @Override
-    public void onExamSelected(Course course) {
-        // Handle exam selection if needed
+    public void onExamSelected(Course course) throws IOException {
+            FXMLLoader examLoader = new FXMLLoader(getClass().getResource("exams.fxml"));
+            StackPane node = examLoader.load();
+            ExamsController controller = examLoader.getController();
+            controller.init(course,this);
+            coursesOverlayPane.getChildren().add(node);
     }
     @Override
     public void removeOverlayPane(StackPane pane) {
@@ -69,6 +73,24 @@ public class coursesController implements Initializable, CoursesEventHandler{
         courses.add(ServerHandler.getAllCourses(sessionId).get(0));
 
         try {
+<<<<<<< HEAD
+            cardLoader(a, 0.5);
+            cardLoader(b, 0.6);
+            cardLoader(c, 0.7);
+            cardLoader(d, 0.8);
+            cardLoader(a, 0.5);
+            cardLoader(b, 0.6);
+            cardLoader(c, 0.7);
+            cardLoader(d, 0.8);
+            cardLoader(a, 0.5);
+            cardLoader(b, 0.6);
+            cardLoader(c, 0.7);
+            cardLoader(d, 0.8);
+            cardLoader(a, 0.5);
+            cardLoader(b, 0.6);
+            cardLoader(c, 0.7);
+            cardLoader(d, 0.8);
+=======
             System.out.println(courses.size() + " courses found.");
             for (Course course : courses) {
                 cardLoader(course, 0.5);
@@ -77,6 +99,7 @@ public class coursesController implements Initializable, CoursesEventHandler{
             // cardLoader(b, 0.6);
             // cardLoader(c, 0.7);
             // cardLoader(d, 0.8);
+>>>>>>> a9ce08325e5669993850dc805a4dacf229a7430b
 
 
         } catch (IOException e) {
