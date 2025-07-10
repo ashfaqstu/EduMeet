@@ -1,3 +1,5 @@
+package com.example.edumeet;
+
 import okhttp3.*;
 
 public class GeminiAPITest {

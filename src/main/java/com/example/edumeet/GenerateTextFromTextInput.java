@@ -1,29 +1,27 @@
-package com.example;
+package com.example.edumeet;
 
 import com.google.genai.Client;
 import com.google.genai.types.GenerateContentResponse;
 
 public class GenerateTextFromTextInput {
     public static void main(String[] args) {
-        // Hardcode the API key directly in the client initialization
-        String apiKey = "your_api_key_here";  // Replace with your actual API key
+        // Get the API key from the environment variable
+        String apiKey = System.getenv("GOOGLE_API_KEY");
+        System.out.println("API Key: " + apiKey);
 
-        // Initialize the client with the API key
-        Client client = new Client(apiKey);
 
-        try {
-            // Call the API to generate content from text input
-            GenerateContentResponse response = client.models.generateContent(
-                    "gemini-2.5-flash",  // The model to use (adjust based on available models)
-                    "Explain how AI works in a few words",  // The prompt text
-                    null  // Any additional parameters (can be null if not needed)
-            );
 
-            // Print the response text
-            System.out.println("Generated Content: " + response.text());
-        } catch (Exception e) {
-            // Handle any exceptions
-            System.out.println("Error: " + e.getMessage());
-        }
+        // Initialize the client using the environment variable API key
+        Client client = new Client();
+
+        // Call the model to generate content
+        GenerateContentResponse response = client.models.generateContent(
+                "gemini-2.5-flash",  // The model name
+                "how can i learn java",  // The prompt text
+                null  // Additional parameters, can be null if not needed
+        );
+
+        // Output the generated content
+        System.out.println(response.text());
     }
 }
