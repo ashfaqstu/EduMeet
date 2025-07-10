@@ -8,6 +8,8 @@ import javafx.scene.layout.StackPane;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
 
 public class coursesController implements Initializable, CoursesEventHandler{
@@ -27,12 +29,8 @@ public class coursesController implements Initializable, CoursesEventHandler{
 
     //Exam Management
     @Override
-    public void onExamSelected(Course course) throws IOException {
-            FXMLLoader examLoader = new FXMLLoader(getClass().getResource("exams.fxml"));
-            StackPane node = examLoader.load();
-            ExamsController controller = examLoader.getController();
-            controller.init(course,this);
-            coursesOverlayPane.getChildren().add(node);
+    public void onExamSelected(Course course) {
+        // Handle exam selection if needed
     }
     @Override
     public void removeOverlayPane(StackPane pane) {
@@ -55,29 +53,28 @@ public class coursesController implements Initializable, CoursesEventHandler{
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         // Create a Course object for each iteration or dynamically set it
-        Course a = new Course("Sessional", "CSE 106", "FEB");
-        Course b = new Course("Sessional", "CSE 107", "MAR");
-        Course c = new Course("Sessional", "CSE 108", "APR");
-        Course d = new Course("Sessional", "CSE 109", "APR");
+        String sessionId = "230510117518689134926bbad7d8-0a23-4b67-ad00-68ac1a12b574";
+        List<Course> courses = ServerHandler.getAllCourses(sessionId);
 
+        
+        Course a = new Course("Sessional", "CSE 106", "FEB", "2025");
+        // Course b = new Course("Sessional", "CSE 107", "MAR");
+        // Course c = new Course("Sessional", "CSE 108", "APR");
+        // Course d = new Course("Sessional", "CSE 109", "APR");
+
+        // If you want to keep only the first course in the list:
+        courses = new ArrayList<Course>();
+        courses.add(ServerHandler.getAllCourses(sessionId).get(0));
 
         try {
-            cardLoader(a, 0.5);
-            cardLoader(b, 0.6);
-            cardLoader(c, 0.7);
-            cardLoader(d, 0.8);
-            cardLoader(a, 0.5);
-            cardLoader(b, 0.6);
-            cardLoader(c, 0.7);
-            cardLoader(d, 0.8);
-            cardLoader(a, 0.5);
-            cardLoader(b, 0.6);
-            cardLoader(c, 0.7);
-            cardLoader(d, 0.8);
-            cardLoader(a, 0.5);
-            cardLoader(b, 0.6);
-            cardLoader(c, 0.7);
-            cardLoader(d, 0.8);
+            System.out.println(courses.size() + " courses found.");
+            for (Course course : courses) {
+                cardLoader(course, 0.5);
+            }
+            // cardLoader(a, 0.5);
+            // cardLoader(b, 0.6);
+            // cardLoader(c, 0.7);
+            // cardLoader(d, 0.8);
 
 
         } catch (IOException e) {

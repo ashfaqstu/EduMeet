@@ -228,10 +228,10 @@ public class CommonController implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         FXMLLoader loader = new FXMLLoader();
-        loader.setLocation(getClass().getResource("courses.fxml"));
+        loader.setLocation(getClass().getResource("ask.fxml"));
 
         try {
-            StackPane page=loader.load();
+            SplitPane page=loader.load();
             layout.setCenter(page);
         } catch (IOException e) {
             throw new RuntimeException(e);

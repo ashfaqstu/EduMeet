@@ -21,13 +21,15 @@ public class CoursesCardController extends coursesController implements Initiali
     @FXML
     private Label month;
     @FXML
+    private Label year;
+    @FXML
     private Rectangle progressBar;
 
     private Course course;
     private CoursesEventHandler listener;
 
     public void init(Course course, double progress, CoursesEventHandler listener) {
-        this.progressBar.setWidth(347*progress);
+        this.progressBar.setWidth(347 * progress);
         this.listener = listener;
         setCourse(course);
     }
@@ -37,44 +39,46 @@ public class CoursesCardController extends coursesController implements Initiali
         this.courseName.setText(course.getCourseName());
         this.courseCode.setText(course.getCourseCode());
         this.month.setText(course.getMonth());
+        this.year.setText(course.getYear());
     }
 
-    //card ui
+    // card ui
     @FXML
     public VBox courseCard;
     @FXML
     public VBox cardHover;
+
     @FXML
     public void cardHoverEnter(MouseEvent event) {
         cardHover.setVisible(true);
     }
+
     @FXML
     public void cardHoverExit(MouseEvent event) {
         cardHover.setVisible(false);
     }
 
-    //Button Handling
+    // Button Handling
     @FXML
     public ImageView gifImageView;
+
     @FXML
     public void lessonButtonClicked(MouseEvent event) throws IOException {
         if (listener != null) {
             listener.onLessonSelected(course);
         }
     }
+
     @FXML
-    public void examsButtonClicked(MouseEvent event) throws IOException {
-        if (listener != null) {
-            listener.onExamSelected(course);
-        }
+    public void examsButtonClicked(MouseEvent event) {
+        System.out.println("Exams button clicked for " + courseName.getText());
     }
-
-
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
 
-        Image gifImage = new Image("D:/Javafx/f/EduMeet/src/main/resources/images/exam.gif");
+        Image gifImage = new Image(
+                "D:\\Javafx\\f\\EduMeet\\src\\main\\resources\\images\\exam.gif");
 
         gifImageView.setImage(gifImage);
         cardHover.setVisible(false);
