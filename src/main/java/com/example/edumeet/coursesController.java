@@ -12,6 +12,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
 
+import com.example.edumeet.models.*;
+
 public class coursesController implements Initializable, CoursesEventHandler{
     //Lessons Management
     @FXML

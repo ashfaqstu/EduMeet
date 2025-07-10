@@ -19,6 +19,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
 
+import com.example.edumeet.models.*;
+
 import static com.example.edumeet.App.getPrimaryStage;
 
 public class CommonController implements Initializable {

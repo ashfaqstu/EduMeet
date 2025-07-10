@@ -7,11 +7,12 @@ module com.example.edumeet {
     requires com.almasb.fxgl.all;
     requires java.xml;
     requires java.desktop;
-    requires org.json;
+    requires transitive org.json;
     requires org.bytedeco.javacv;
 
 
     exports com.example.edumeet;
+    exports com.example.edumeet.models;
 
     opens com.example.edumeet to javafx.fxml;
 
