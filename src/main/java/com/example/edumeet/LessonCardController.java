@@ -8,14 +8,15 @@ import javafx.scene.layout.HBox;
 
 import java.net.URL;
 import java.util.ResourceBundle;
+import com.example.edumeet.models.*;
 
 public class LessonCardController implements Initializable {
     @FXML
     private HBox dropBox;
 //    @FXML
 //    private Label lessonName;
-//    @FXML
-//    private Label lessonSummary;
+    @FXML
+    private Label lessonSummary;
 
     private Lesson lesson;
     @FXML
@@ -24,12 +25,13 @@ public class LessonCardController implements Initializable {
         dropBox.setManaged(!dropBox.isManaged());
         System.out.println("clicked");
     }
-//    public void init(Lesson lesson){
-//        this.lesson = lesson;
-//        setter();
-//    }
+    public void init(Lesson lesson){
+        this.lesson = lesson;
+        setter();
+    }
     private void setter(){
         //set the lesson from course
+        lessonSummary.setText(lesson.getLessonContent());
     }
     @Override
     public void initialize(URL location, ResourceBundle resources) {

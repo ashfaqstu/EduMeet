@@ -17,8 +17,6 @@ class GenerateTextFromTextInput extends Thread {
         this.input = input;
     }
     public void run() {
-        // Get the API key from the environment variable
-        // Dotenv  dotenv = Dotenv.load();
         // String apiKey = dotenv.get("GOOGLE_API_KEY");
         String apiKey = System.getenv("GOOGLE_API_KEY");
 

@@ -231,8 +231,8 @@ public class CommonController implements Initializable {
     public void initialize(URL location, ResourceBundle resources) {
         
         FXMLLoader loader = new FXMLLoader();
-        loader.setLocation(getClass().getResource("ask.fxml"));
-        // loader.setLocation(getClass().getResource("courses.fxml"));
+        // loader.setLocation(getClass().getResource("ask.fxml"));
+        loader.setLocation(getClass().getResource("courses.fxml"));
 
         try {
             StackPane page=loader.load();

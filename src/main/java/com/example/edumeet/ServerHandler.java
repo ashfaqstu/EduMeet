@@ -140,8 +140,9 @@ public class ServerHandler {
 
         } catch (IOException e) {
             e.printStackTrace();
+            throw new RuntimeException("Failed to connect to server: " + e.getMessage(), e);
         }
-        return null;
+        // return null;
     }
 
     private static JSONObject sendRequest(String action, Map<String, Object> data) {
@@ -437,6 +438,27 @@ public class ServerHandler {
         }
         return response.optJSONObject("data");
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
 
 
 

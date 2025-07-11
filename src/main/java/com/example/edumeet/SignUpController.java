@@ -81,16 +81,17 @@ public class SignUpController implements javafx.fxml.Initializable {
     
     @FXML
     public void routeLogin() {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("login.fxml"));
-        try {
-            Parent root = loader.load();
-            Scene scene = new Scene(root);
-            Stage primaryStage = App.getPrimaryStage();
-            primaryStage.setScene(scene);
-            primaryStage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        Router.routToLogin();
+        // FXMLLoader loader = new FXMLLoader(getClass().getResource("login.fxml"));
+        // try {
+        //     Parent root = loader.load();
+        //     Scene scene = new Scene(root);
+        //     Stage primaryStage = App.getPrimaryStage();
+        //     primaryStage.setScene(scene);
+        //     primaryStage.show();
+        // } catch (IOException e) {
+        //     e.printStackTrace();
+        // }
         System.out.println("routeLogin");
     }
     public boolean validateFields() {
