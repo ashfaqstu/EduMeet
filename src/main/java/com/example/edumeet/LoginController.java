@@ -12,11 +12,7 @@ import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import org.json.JSONObject;
 
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
-import java.io.PrintWriter;
-import java.net.Socket;
 import java.net.URL;
 import java.util.Map;
 import java.util.ResourceBundle;
@@ -49,49 +45,76 @@ public class LoginController implements Initializable {
     public void requestLogin(ActionEvent event) {
        // System.out.println(getUserName());
        // System.out.println(getPass());
-        Map<String, Object>map;
-        map = Map.of(
-                "action", "login",
-                "data", Map.of(
-                        "userId", getUserName(),
-                        "password", getPass()
-                )
-        );
-        System.out.println(map);
-        JSONObject res =  SocketClient.retriever(map);
+//         Map<String, Object>map;
+//         map = Map.of(
+//                 "action", "login",
+//                 "data", Map.of(
+//                         "userId", getUserName(),
+//                         "password", getPass()
+//                 )
+//         );
+// System.out.println(map);
+// JSONObject res =  SocketClient.retriever(map);
 
-        if(res.getString("status").equals("error")) {
-            field.setVisible(true);
-            setErrorMessage(res.getString("message"));
-            System.out.println(res.getString("message"));
-        }
-        else {
+//         if(res.getString("status").equals("error")) {
+//             field.setVisible(true);
+//             setErrorMessage(res.getString("message"));
+//             System.out.println(res.getString("message"));
+//         }
+//         else {
+//             field.setVisible(false);
+//             setErrorMessage("");
+//             System.out.println("Login successful");
+            
+//             // Extract and store the session ID from the response
+//             if (res.has("sessionId")) {
+//                 SessionTracker.setSessionId(res.getString("sessionId"));
+//             }
+//         }
+        String sessionId;
+        try {
+            sessionId = ServerHandler.loginUser(getUserName(), getPass());
             field.setVisible(false);
             setErrorMessage("");
-            System.out.println("Login successful");
-            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("navigation.fxml"));
+            System.out.println("Session ID: " + sessionId);
+            SessionTracker.setSessionId(sessionId);
             try {
-                Stage primaryStage = new Stage();
+                FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("common.fxml"));
                 Parent root = fxmlLoader.load();
                 Scene scene = new Scene(root);
-                scene.getStylesheets().add(getClass().getResource("/css/Login.css").toExternalForm());
-                primaryStage.setTitle("EduMeet Application");
+                // Don't apply Login.css to the main application
+                Stage primaryStage = App.getPrimaryStage();
                 primaryStage.setScene(scene);
-                primaryStage.setResizable(false); // Disable window resizing
-                //primaryStage.initStyle(StageStyle.UNDECORATED); // Remove window decorations
                 primaryStage.show();
-
 
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
-
+        } catch (RuntimeException e) {
+            System.out.println("Error setting session ID: " + e.getMessage());
+            field.setVisible(true);
+            setErrorMessage(e.getMessage());
         }
+        
+        
+
+    }
 
          //System.out.println("Response: " + res.toString(4));
 
-    }
+    @FXML
     public void routeSignUp() {
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("signup.fxml"));
+            Parent root = fxmlLoader.load();
+            Scene scene = new Scene(root);
+            Stage primaryStage = App.getPrimaryStage();
+            primaryStage.setScene(scene);
+            primaryStage.show();
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
         System.out.println("routeSignUp");
     }
     public void test(){

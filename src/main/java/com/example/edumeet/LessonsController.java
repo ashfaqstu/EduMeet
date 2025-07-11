@@ -13,6 +13,8 @@ import java.net.URL;
 import java.util.ResourceBundle;
 import java.util.Stack;
 
+import com.example.edumeet.models.*;
+
 
 public class LessonsController implements Initializable {
 

@@ -12,6 +12,7 @@ import javafx.scene.shape.Rectangle;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import com.example.edumeet.models.*;
 
 public class CoursesCardController extends coursesController implements Initializable {
     @FXML
@@ -38,8 +39,8 @@ public class CoursesCardController extends coursesController implements Initiali
         this.course = course;
         this.courseName.setText(course.getCourseName());
         this.courseCode.setText(course.getCourseCode());
-        this.month.setText(course.getMonth());
-        this.year.setText(course.getYear());
+        this.month.setText(course.getCourseMonth());
+        this.year.setText(course.getCourseYear());
     }
 
     //card ui

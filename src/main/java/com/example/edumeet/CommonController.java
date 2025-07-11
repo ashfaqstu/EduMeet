@@ -19,6 +19,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
 
+import com.example.edumeet.models.*;
+
 import static com.example.edumeet.App.getPrimaryStage;
 
 public class CommonController implements Initializable {
@@ -227,6 +229,7 @@ public class CommonController implements Initializable {
     }
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        
         FXMLLoader loader = new FXMLLoader();
         loader.setLocation(getClass().getResource("ask.fxml"));
 
