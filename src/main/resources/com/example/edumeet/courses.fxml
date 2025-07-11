@@ -66,7 +66,7 @@
                               <Insets left="60.0" right="60.0" />
                            </padding>
                         </HBox>
-                        <ScrollPane maxWidth="1.7976931348623157E308" prefWidth="1044.0" vbarPolicy="NEVER">
+                        <ScrollPane maxWidth="1.7976931348623157E308" prefWidth="1069.0" vbarPolicy="NEVER">
                            <content>
                               <FlowPane fx:id="coursesContainer" alignment="TOP_CENTER" columnHalignment="CENTER" hgap="60.0" maxWidth="1.7976931348623157E308" prefHeight="444.0" prefWidth="1231.0" prefWrapLength="500.0" styleClass="commonBack" vgap="60.0">
                                  <padding>

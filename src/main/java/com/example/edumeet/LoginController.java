@@ -57,8 +57,8 @@ public class LoginController implements Initializable {
                         "password", getPass()
                 )
         );
-System.out.println(map);
-JSONObject res =  SocketClient.retriever(map);
+        System.out.println(map);
+        JSONObject res =  SocketClient.retriever(map);
 
         if(res.getString("status").equals("error")) {
             field.setVisible(true);

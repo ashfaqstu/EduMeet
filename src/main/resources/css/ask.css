@@ -1,27 +1,95 @@
+/* --bg-dark: rgb(10, 10, 34);  /* Example of converted color */
+/* --bg: rgb(38, 38, 119); */
+/* --bg-light: rgb(51, 51, 153); */
+/* --text: rgb(245, 245, 245); */
+/* --text-muted: rgb(193, 193, 193); */
+/* --highlight: rgb(128, 128, 218); */
+/* --border: rgb(102, 102, 204); */
+/* --border-muted: rgb(77, 77, 153); */
+/* --primary: rgb(194, 153, 255); */
+/* --secondary: rgb(194, 153, 95); */
+/* --danger: rgb(179, 90, 30); */
+/* --warning: rgb(179, 90, 100); */
+/* --success: rgb(179, 90, 160); */
+/* --info: rgb(179, 90, 220); */
+
+
 .commonBack{
-    -fx-background-color: #242424;
-}
-.scroll-pane{
-    -fx-background-color: #242424;
-    -fx-background-insets: 0;
-    -fx-background: #242424;
-}
-.searchBar{
-    -fx-background-color: rgba(255, 255, 255, 0.13);
-    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.1), 5.0, 0.0, 0.0, 5.0);
-
-
-    -fx-background-radius: 50;
+    -fx-background-color: rgb(14, 10, 12);
 }
 
-.searchText{
-    -fx-font-size: 16px;
-    -fx-text-fill: #545454;
-    -fx-background-color: rgba(255, 255, 255, 0);
+.searchbox{
+    -fx-background-color: rgba(25, 20, 23, 0.4);
+    -fx-background-radius: 30;
+    -fx-border-radius: 30;
+    -fx-effect: dropshadow(gaussian, #000000, 10, 0.1, 0, 2);
+    -fx-border-color: rgb(102, 102, 204) rgb(77, 77, 153) rgb(77, 77, 153)rgb(77, 77, 153)  ;
+    -fx-text-fill: #1e1e1e;
+}
+.searchbar{
+    -fx-background-color: rgb(25, 20, 23);
+    -fx-background-radius: 30;
+    -fx-border-radius: 30;
+    -fx-effect: dropshadow(gaussian, #000000, 10, 0.1, 0, 2);
+    -fx-border-color: rgb(102, 102, 204) rgb(77, 77, 153) rgb(77, 77, 153)rgb(77, 77, 153)  ;
+    -fx-text-fill: #b9abb4;
+}
+.scroll{
+    -fx-fill: transparent;
+}
+.scroll-pane .viewport {
+    -fx-background-color: #000000;  /* White background for the content area */
+}
+
+.scroll-pane {
+    -fx-background-color: #000000;  /* Light gray background for the ScrollPane */
+    -fx-border-color: #000000;         /* Border color */
+    -fx-border-width: 1px;          /* Border width */
+}
+
+/* Style the viewport (the area where the content is placed) */
+.scroll-pane .viewport {
+    -fx-background-color: linear-gradient(to bottom, #0e0a0c, #191417, #0e0a0c);  /* Gradient background for the content area */
+}
+
+/* Style the horizontal scrollbar */
+.scroll-pane .scroll-bar:horizontal {
+    -fx-background-color: #c0c0c0;  /* Gray background for the horizontal scrollbar */
+    -fx-border-color: transparent;  /* Remove border */
+}
+
+/* Style the vertical scrollbar */
+.scroll-pane .scroll-bar:vertical {
+    -fx-background-color: #c0c0c0;  /* Gray background for the vertical scrollbar */
+    -fx-border-color: transparent;  /* Remove border */
+}
+
+/* Style the thumb of the scrollbars (the draggable part) */
+.scroll-pane .scroll-bar .thumb {
+    -fx-background-color: #808080;  /* Darker thumb color */
+}
+
+/* Change hover color for the thumb */
+.scroll-pane .scroll-bar .thumb:hover {
+    -fx-background-color: #555555;  /* Dark gray thumb on hover */
 }
 
 
-.body-background{
-    -fx-background-color: Transparent;
-    -fx-background-radius: 50;
+.promptBox{
+
+    -fx-background-color: #0e0a0c;
+    -fx-background-radius: 30;
+    -fx-effect: dropshadow(gaussian, #000000, 10, 0.1, 0, 2);
+
+}
+.responseText{
+    -fx-text-fill: #b9abb4;
+    -fx-font-size: 12px;
+    -fx-font-family: "SansSerif";
+    -fx-alignment: LEFT;
+}
+.responseBox{
+    -fx-background-color: #191417;
+    -fx-background-radius: 30;
+    -fx-effect: dropshadow(gaussian, #352a31, 2, 0.1, 0, 2);
 }

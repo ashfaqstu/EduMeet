@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Text?>
 
-<HBox fx:id="promptContainer" alignment="CENTER_RIGHT" maxWidth="-Infinity" minHeight="50.0" prefHeight="160.0" prefWidth="75.0" style="-fx-background-color: TRANSPARENT;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.prompt">
+
+<VBox maxWidth="-Infinity" prefWidth="658.0" styleClass="responseBox" stylesheets="@../../../css/ask.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.response">
    <children>
-      <Text fx:id="promptedText" fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="commonBack" text="helloog" textAlignment="RIGHT" wrappingWidth="656.8033096790314">
-         <HBox.margin>
-            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-         </HBox.margin>
-      </Text>
+      <Text fx:id="responseText" fill="#b9abb4" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="responseText" text="Text" wrappingWidth="600.0" VBox.vgrow="ALWAYS" />
    </children>
-</HBox>
+   <padding>
+      <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+   </padding>
+</VBox>
