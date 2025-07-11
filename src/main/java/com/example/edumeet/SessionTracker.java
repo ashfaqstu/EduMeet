@@ -3,7 +3,7 @@ package com.example.edumeet;
 import java.io.File;
 
 public class SessionTracker {
-    public static String sessionId = null;
+    public static String sessionId = "";
     // public static String sessionId = "";
 
     public static String getSessionId() {
