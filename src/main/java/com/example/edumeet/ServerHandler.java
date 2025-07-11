@@ -6,6 +6,7 @@ import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -399,9 +400,24 @@ public class ServerHandler {
                 throw new RuntimeException("Failed to get course: " + response.optString("message"));
         }
 
-        JSONObject c = response.optJSONObject("data").optJSONObject("course");
+        JSONObject c = response.optJSONObject("data");
         Course course = new Course(c.getString("courseName"), c.getString("courseCode"), c.getString("courseMonth"), c.getString("courseYear"));
         course.setCourseId(c.getString("courseId"));
+
+        JSONArray lessonsArray = c.optJSONArray("lessons");
+        List<Lesson> lessons = new ArrayList<>();
+        if (lessonsArray != null) {
+            for (int i = 0; i < lessonsArray.length(); i++) {
+                JSONObject lessonJson = lessonsArray.optJSONObject(i);
+                if (lessonJson != null) {
+                    Lesson lesson = new Lesson(lessonJson.optString("lessonId"));
+                    lesson.setLessonName(lessonJson.optString("lessonName"));
+                    lesson.setCreatedBy(lessonJson.optString("createdBy"));
+                    lessons.add(lesson);
+                }
+            }
+        }
+        course.setLessons(lessons);
         return course;
     }
 
@@ -440,6 +456,92 @@ public class ServerHandler {
         return response.optJSONObject("data");
     }
 
+    
+    public static void takeExam(String sessionId, String examScriptId, Map<String, String> answers) throws UnauthorizedAccessException, RuntimeException {
+        Map<String, Object> data = new HashMap<>();
+        data.put("examScriptId", examScriptId);
+        data.put("answers", answers);
+        JSONObject response = sendRequest("takeExam", sessionId, data);
+        if (!response.optString("status").equals("ok")) {
+            if (response.optString("message").equals("Unauthorized"))
+                throw new UnauthorizedAccessException("Unauthorized access");
+            else
+                throw new RuntimeException("Failed to take exam: " + response.optString("message"));
+        }
+    }
+
+    public static JSONObject viewResult(String sessionId, String examScriptId) throws UnauthorizedAccessException, RuntimeException {
+        Map<String, Object> data = Map.of("examScriptId", examScriptId);
+        JSONObject response = sendRequest("viewResult", sessionId, data);
+        if (!response.optString("status").equals("ok")) {
+            if (response.optString("message").equals("Unauthorized"))
+                throw new UnauthorizedAccessException("Unauthorized access");
+            else
+                throw new RuntimeException("Failed to view result: " + response.optString("message"));
+        }
+        return response.optJSONObject("data");
+    }
+
+
+
+    public static Lesson getLesson(String sessionId, String lessonId) throws UnauthorizedAccessException, RuntimeException {
+        Map<String, Object> data = Map.of("lessonId", lessonId);
+        JSONObject response = sendRequest("getLesson", sessionId, data);
+        if (!response.optString("status").equals("ok")) {
+            if (response.optString("message").equals("Unauthorized"))
+                throw new UnauthorizedAccessException("Unauthorized access");
+            else
+                throw new RuntimeException("Failed to get lesson: " + response.optString("message"));
+        }
+
+        JSONObject l = response.optJSONObject("data");
+        Lesson lesson = new Lesson(l.getString("lessonId"));
+        lesson.setLessonName(l.getString("lessonName"));
+        lesson.setCreatedBy(l.getString("createdBy"));
+        lesson.setLessonContent(l.getString("lessonContent"));
+        
+        return lesson;
+    }
+
+
+    public static String createBlog(String sessionId, String title, String content) throws UnauthorizedAccessException, RuntimeException {
+        Map<String, Object> data = Map.of("title", title, "content", content);
+        JSONObject response = sendRequest("createBlog", sessionId, data);
+        if (!response.optString("status").equals("ok")) {
+            if (response.optString("message").equals("Unauthorized"))
+                throw new UnauthorizedAccessException("Unauthorized access");
+            else
+                throw new RuntimeException("Failed to create blog: " + response.optString("message"));
+        }
+        return response.optJSONObject("data").getString("blogId");
+    }
+
+    public static void commentInBlog(String sessionId, String blogId, String commentText) throws UnauthorizedAccessException, RuntimeException {
+        Map<String, Object> data = Map.of("blogId", blogId, "comment", commentText);
+        JSONObject response = sendRequest("commentInBlog", sessionId, data);
+        if (!response.optString("status").equals("ok")) {
+            if (response.optString("message").equals("Unauthorized"))
+                throw new UnauthorizedAccessException("Unauthorized access");
+            else
+                throw new RuntimeException("Failed to comment: " + response.optString("message"));
+        }
+    }
+
+    public static List<JSONObject> getBlogList(String sessionId) throws UnauthorizedAccessException, RuntimeException {
+        JSONObject response = sendRequest("getBlogList", sessionId);
+        if (!response.optString("status").equals("ok")) {
+            if (response.optString("message").equals("Unauthorized"))
+                throw new UnauthorizedAccessException("Unauthorized access");
+            else
+                throw new RuntimeException("Failed to get blogs: " + response.optString("message"));
+        }
+        JSONArray blogs = response.optJSONObject("data").optJSONArray("blogs");
+        List<JSONObject> blogList = new ArrayList<>();
+        for (int i = 0; i < blogs.length(); i++) {
+            blogList.add(blogs.getJSONObject(i));
+        }
+        return blogList;
+    }
 
 
 

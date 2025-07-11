@@ -14,16 +14,39 @@ import com.example.edumeet.models.*;
 public class LessonCardController implements Initializable {
     @FXML
     private HBox dropBox;
-//    @FXML
-//    private Label lessonName;
+    @FXML
+    private Label lessonName;
     @FXML
     private Text lessonSummary;
 
     private Lesson lesson;
     @FXML
     private void dropDownClicked(MouseEvent event) {
-        dropBox.setVisible(!dropBox.isVisible());
-        dropBox.setManaged(!dropBox.isManaged());
+        if(!dropBox.isVisible()) {
+            if(lesson.getLessonContent() != null) {
+                lessonSummary.setText(lesson.getLessonContent());
+            } else {
+                try{
+                    if(!Router.requestValidate()){
+                        return;
+                    }
+                    lesson = ServerHandler.getLesson(SessionTracker.getSessionId(), lesson.getLessonId());
+                    lessonSummary.setText(lesson.getLessonContent());
+
+                } catch (Exception e) {
+                    lessonSummary.setText("No content available");
+                    e.printStackTrace();
+                }
+            }
+            dropBox.setVisible(true);
+            
+            dropBox.setManaged(true);
+        } else {
+            dropBox.setVisible(false);
+            dropBox.setManaged(false);
+        }
+        // dropBox.setVisible(!dropBox.isVisible());
+        // dropBox.setManaged(!dropBox.isManaged());
         System.out.println("clicked");
     }
     public void init(Lesson lesson){
@@ -32,7 +55,7 @@ public class LessonCardController implements Initializable {
     }
     private void setter(){
         //set the lesson from course
-        // lessonSummary.setText(lesson.getLessonContent());
+        lessonName.setText(lesson.getLessonName());
     }
     @Override
     public void initialize(URL location, ResourceBundle resources) {

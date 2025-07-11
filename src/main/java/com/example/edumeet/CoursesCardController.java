@@ -37,6 +37,7 @@ public class CoursesCardController extends coursesController implements Initiali
 
     public void setCourse(Course course) {
         this.course = course;
+        System.out.println(course == null ? "Course is null" : "Course is set");
         this.courseName.setText(course.getCourseName());
         this.courseCode.setText(course.getCourseCode());
         this.month.setText(course.getCourseMonth());
