@@ -11,94 +11,96 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
 <BorderPane fx:id="layout" maxHeight="800.0" maxWidth="1440.0" minHeight="800.0" minWidth="1440.0" prefHeight="800.0" prefWidth="1440.0" styleClass="setter" stylesheets="@../../../css/main.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.CommonController">
    <top>
-      <HBox maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="93.0" prefWidth="1440.0" styleClass="tool-bar" BorderPane.alignment="TOP_RIGHT">
+      <StackPane alignment="TOP_CENTER" stylesheets="@../../../css/common.css" BorderPane.alignment="TOP_RIGHT">
          <children>
-            <Label text="Edumeet" textFill="#2d8cff">
-               <font>
-                  <Font name="Arial Rounded MT Bold" size="37.0" />
-               </font>
-            </Label>
-            <Pane prefHeight="84.0" prefWidth="60.0" />
-            <HBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="52.0" prefWidth="374.0" spacing="10.0" styleClass="searchBar" stylesheets="@../../../css/common.css" HBox.hgrow="ALWAYS">
+            <HBox maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="93.0" prefWidth="1440.0" styleClass="tool-bar">
                <children>
-                  <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../images/search.png" />
-                     </image>
-                  </ImageView>
-                  <TextField fx:id="searchBar" focusTraversable="false" maxWidth="837.0" prefHeight="37.0" prefWidth="302.0" promptText="Search here" styleClass="searchText">
+                  <Label text="Edumeet" textFill="#2d8cff">
                      <font>
-                        <Font size="16.0" />
+                        <Font name="Arial Rounded MT Bold" size="37.0" />
                      </font>
-                     <cursor>
-                        <Cursor fx:constant="DEFAULT" />
-                     </cursor>
-                  </TextField>
+                  </Label>
+                  <Pane prefHeight="84.0" prefWidth="60.0" />
+                  <HBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="52.0" prefWidth="374.0" spacing="10.0" styleClass="searchBar" stylesheets="@../../../css/common.css" HBox.hgrow="ALWAYS">
+                     <children>
+                        <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../../images/search.png" />
+                           </image>
+                        </ImageView>
+                        <TextField fx:id="searchBar" focusTraversable="false" maxWidth="837.0" prefHeight="37.0" prefWidth="302.0" promptText="Search here" styleClass="searchText">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                           <cursor>
+                              <Cursor fx:constant="DEFAULT" />
+                           </cursor>
+                        </TextField>
+                     </children>
+                     <padding>
+                        <Insets left="20.0" right="20.0" />
+                     </padding>
+                  </HBox>
+                  <Pane prefHeight="94.0" prefWidth="403.0" HBox.hgrow="ALWAYS" />
+                  <HBox alignment="CENTER_RIGHT" disable="true" prefHeight="94.0" prefWidth="290.0" spacing="25.0">
+                     <children>
+                        <Label fx:id="profileName" alignment="CENTER_RIGHT" contentDisplay="RIGHT" prefHeight="30.0" prefWidth="164.0" text="Profile Name Placeholder" textFill="WHITE" HBox.hgrow="SOMETIMES">
+                           <font>
+                              <Font name="Arial" size="14.0" />
+                           </font>
+                        </Label>
+                        <ImageView fitHeight="39.0" fitWidth="39.0" pickOnBounds="true" preserveRatio="true" HBox.hgrow="NEVER">
+                           <image>
+                              <Image url="@../../../images/logo.png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fx:id="idDropDown" fitHeight="6.0" fitWidth="12.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../../images/arrow.png" />
+                           </image>
+                           <viewport>
+                              <Rectangle2D />
+                           </viewport>
+                           <HBox.margin>
+                              <Insets right="10.0" />
+                           </HBox.margin>
+                        </ImageView>
+                     </children>
+                  </HBox>
+                  <VBox alignment="CENTER" prefHeight="94.0" prefWidth="17.0" spacing="10.0">
+                     <children>
+                        <Circle fx:id="closeButton" fill="#ff1f1f" onMouseClicked="#closeButtonClick" radius="10.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" styleClass="close">
+                           <cursor>
+                              <Cursor fx:constant="NONE" />
+                           </cursor>
+                        </Circle>
+                        <Circle fx:id="minimiseButton" fill="#21ff2e" onMouseClicked="#minimiseButtonClick" radius="10.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" styleClass="minimise">
+                           <cursor>
+                              <Cursor fx:constant="NONE" />
+                           </cursor>
+                        </Circle>
+                     </children>
+                  </VBox>
                </children>
                <padding>
                   <Insets left="20.0" right="20.0" />
                </padding>
+               <stylesheets>
+                  <URL value="@../../../css/common.css" />
+                  <URL value="@../../../css/main.css" />
+               </stylesheets>
             </HBox>
-            <Pane prefHeight="94.0" prefWidth="403.0" HBox.hgrow="ALWAYS" />
-            <HBox alignment="CENTER_RIGHT" disable="true" prefHeight="94.0" prefWidth="290.0" spacing="25.0">
-               <children>
-                  <Label fx:id="profileName" alignment="CENTER_RIGHT" contentDisplay="RIGHT" prefHeight="30.0" prefWidth="164.0" text="Profile Name Placeholder" textFill="WHITE" HBox.hgrow="SOMETIMES">
-                     <font>
-                        <Font name="Arial" size="14.0" />
-                     </font>
-                  </Label>
-                  <ImageView fitHeight="39.0" fitWidth="39.0" pickOnBounds="true" preserveRatio="true" HBox.hgrow="NEVER">
-                     <image>
-                        <Image url="@../../../images/logo.png" />
-                     </image>
-                  </ImageView>
-                  <ImageView fx:id="idDropDown" fitHeight="6.0" fitWidth="12.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../images/arrow.png" />
-                     </image>
-                     <viewport>
-                        <Rectangle2D />
-                     </viewport>
-                     <HBox.margin>
-                        <Insets right="10.0" />
-                     </HBox.margin>
-                  </ImageView>
-               </children>
-            </HBox>
-            <VBox alignment="CENTER" prefHeight="94.0" prefWidth="17.0" spacing="10.0">
-               <children>
-                  <Circle fx:id="closeButton" fill="#ff1f1f" onMouseClicked="#closeButtonClick" radius="10.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" styleClass="close">
-                     <cursor>
-                        <Cursor fx:constant="NONE" />
-                     </cursor>
-                  </Circle>
-                  <Circle fx:id="dragButton" fill="#21ff2e" onMouseDragged="#handleMouseDragged" onMousePressed="#handleMousePressed" radius="10.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" styleClass="move">
-                     <cursor>
-                        <Cursor fx:constant="NONE" />
-                     </cursor>
-                  </Circle>
-                  <Circle fx:id="minimiseButton" fill="#fff71f" onMouseClicked="#minimiseButtonClick" radius="10.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" styleClass="minimise">
-                     <cursor>
-                        <Cursor fx:constant="NONE" />
-                     </cursor>
-                  </Circle>
-               </children>
-            </VBox>
+            <Rectangle fx:id="dragButton" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="18.0" onMouseDragged="#handleMouseDragged" onMousePressed="#handleMousePressed" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" styleClass="move" width="1439.0" />
          </children>
-         <padding>
-            <Insets left="20.0" right="20.0" />
-         </padding>
-         <stylesheets>
-            <URL value="@../../../css/common.css" />
-            <URL value="@../../../css/main.css" />
-         </stylesheets>
-      </HBox>
+      </StackPane>
    </top>
    <left>
       <VBox fx:id="sideBar" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseEntered="#sideBarEnter" onMouseExited="#sideBarExit" prefWidth="192.0" spacing="8.0" styleClass="sidebar" stylesheets="@../../../css/common.css" BorderPane.alignment="CENTER">

@@ -1,4 +1,5 @@
 package com.example.edumeet;
+import com.example.edumeet.models.Course;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -181,7 +182,7 @@ public class CommonController implements Initializable {
     private void handleMouseDragged(MouseEvent event) {
 
         {
-            getPrimaryStage().setX(event.getScreenX() - App.xOffset);
+            getPrimaryStage().setX(event.getScreenX()- App.xOffset);
             getPrimaryStage().setY(event.getScreenY() - App.yOffset);
         }
     }
@@ -231,7 +232,7 @@ public class CommonController implements Initializable {
     public void initialize(URL location, ResourceBundle resources) {
         
         FXMLLoader loader = new FXMLLoader();
-        loader.setLocation(getClass().getResource("ask.fxml"));
+        loader.setLocation(getClass().getResource("courses.fxml"));
 
         try {
             StackPane page=loader.load();
