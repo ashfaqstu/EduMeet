@@ -49,7 +49,7 @@ public class LessonsController implements Initializable {
         FlowPane node = lessonLoader.load();
 
         // LessonCardController controller = lessonLoader.getController();
-        // controller.init(, this);
+        // controller.init(a, this);
         cardPane.getChildren().add(node);
     }
 

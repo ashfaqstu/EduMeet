@@ -5,6 +5,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
+import javafx.scene.text.Text;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -16,7 +17,7 @@ public class LessonCardController implements Initializable {
 //    @FXML
 //    private Label lessonName;
     @FXML
-    private Label lessonSummary;
+    private Text lessonSummary;
 
     private Lesson lesson;
     @FXML
@@ -31,7 +32,7 @@ public class LessonCardController implements Initializable {
     }
     private void setter(){
         //set the lesson from course
-        lessonSummary.setText(lesson.getLessonContent());
+        // lessonSummary.setText(lesson.getLessonContent());
     }
     @Override
     public void initialize(URL location, ResourceBundle resources) {
