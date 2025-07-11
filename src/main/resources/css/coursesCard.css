@@ -1,7 +1,9 @@
 .containerBackground{
     -fx-background-radius: 60;
-    -fx-background-color: linear-gradient(to bottom right, #2D8CFF, #1B5499);
-    -fx-effect: dropshadow(gaussian, #1a1a1a, 20, 0.1, 5, 5);
+    -fx-background-color:#191417;
+    -fx-border-radius: 60;
+    -fx-border-color:  #c42dff, #6b1b99, #6b1b99, #6b1b99;
+    -fx-effect: dropshadow(gaussian, #000000, 20, 0.1, 5, 5);
 }
 
 .rounded-rectangle{
@@ -10,12 +12,17 @@
 
 .containerHover{
     -fx-background-radius: 60;
-    -fx-background-color: linear-gradient(to bottom right, #efefef, #fdfdfd);
+    -fx-background-color: linear-gradient(to bottom right, #faf0ff, #fff3ff);
     -fx-effect: dropshadow(gaussian, #1a1a1a, 20, 0.1, 5, 5);
 
 }
+.borderC{
+    -fx-border-radius: 20;
+    -fx-border-color: #c42dff, #6b1b99, #6b1b99, #6b1b99;
+    -fx-border-width: 2px;
+}
 .text{
-    -fx-text-fill: #000;
+    -fx-text-fill: #050304;
 
 }
 .containerButtonHover{
@@ -26,7 +33,7 @@
 
 .containerButtonHover:hover {
 
-    -fx-background-color: linear-gradient(to bottom right, rgba(182, 222, 255, 0.06), #ffffff);
+    -fx-background-color: linear-gradient(to bottom right, rgb(210, 195, 205), #ffffff);
     -fx-background-radius: 80;
 }
 

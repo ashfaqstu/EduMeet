@@ -242,7 +242,6 @@ public class CommonController implements Initializable {
             profileName.setText("Guest");
         }
         FXMLLoader loader = new FXMLLoader();
-        // loader.setLocation(getClass().getResource("ask.fxml"));
         loader.setLocation(getClass().getResource("courses.fxml"));
 
         try {

@@ -9,15 +9,15 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-
 public class Router {
-    public static void routToLogin(){
+    public static void routToLogin() {
         FXMLLoader loader = new FXMLLoader(Router.class.getResource("login.fxml"));
         try {
             Parent root = loader.load();
             Scene scene = new Scene(root);
             Stage primaryStage = App.getPrimaryStage();
             primaryStage.setScene(scene);
+            primaryStage.centerOnScreen();
             primaryStage.show();
         } catch (IOException e) {
             e.printStackTrace();
@@ -25,25 +25,26 @@ public class Router {
         System.out.println("routeLogin");
     }
 
-    public static void routToSignUp(){
+    public static void routToSignUp() {
         FXMLLoader loader = new FXMLLoader(Router.class.getResource("signup.fxml"));
-            try {
-                Parent root = loader.load();
-                Scene scene = new Scene(root);
-                Stage primaryStage = App.getPrimaryStage();
-                primaryStage.setScene(scene);
-                primaryStage.show();
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-    
+        try {
+            Parent root = loader.load();
+            Scene scene = new Scene(root);
+            Stage primaryStage = App.getPrimaryStage();
+            primaryStage.setScene(scene);
+            primaryStage.centerOnScreen();
+            primaryStage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
     }
 
-    public static boolean requestValidate(){
-        try{
+    public static boolean requestValidate() {
+        try {
             User user = ServerHandler.getUser(SessionTracker.getSessionId());
-            
-        }catch (Exception e){
+
+        } catch (Exception e) {
             System.out.println("Unauthorized access, redirecting to login.");
             Router.routToLogin();
             return false;
@@ -51,9 +52,9 @@ public class Router {
         return true;
     }
 
-    public static void routToCommon(){
-        if(!requestValidate()) return;
-
+    public static void routToCommon() {
+        if (!requestValidate())
+            return;
 
         FXMLLoader loader = new FXMLLoader(Router.class.getResource("common.fxml"));
         try {
@@ -61,6 +62,7 @@ public class Router {
             Scene scene = new Scene(root);
             Stage primaryStage = App.getPrimaryStage();
             primaryStage.setScene(scene);
+            primaryStage.centerOnScreen();
             primaryStage.show();
         } catch (IOException e) {
             e.printStackTrace();

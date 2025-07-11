@@ -5,28 +5,28 @@
  
 }
 .text:hover{
-    -fx-text-fill: #2D8CFF;
+    -fx-text-fill: #b922c7;
     -fx-font-weight: bold;
 }
 
 .tool-bar{
-    -fx-background-color:#242424 ;
+    -fx-background-color: #1b191a;
 }
 
 .searchBar{
-    -fx-background-color: rgba(255, 255, 255, 0.13);
-    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.1), 5.0, 0.0, 0.0, 5.0);
+    -fx-background-color: rgb(28, 26, 27);
+    -fx-effect: dropshadow(three-pass-box, rgb(14, 10, 12), 5.0, 0.0, 0.0, 5.0);
 
 
     -fx-background-radius: 50;
 }
 .close:hover{
-    -fx-fill: #ffadad;
+    -fx-fill: #f7adff;
     -fx-background-radius: 50;
 
 }
 .minimise:hover{
-    -fx-fill: #fff1ad;
+    -fx-fill: #6a4c98;
     -fx-background-radius: 50;
 }
 .move{
@@ -40,16 +40,16 @@
 }
 .searchText{
     -fx-font-size: 16px;
-    -fx-text-fill: #545454;
+    -fx-text-fill: #352a31;
     -fx-background-color: rgba(255, 255, 255, 0);
 }
 
 .sidebarcontainer{
-    -fx-background-color: #2D8CFF;
+    -fx-background-color: #6565ca;
     -fx-background-radius: 50;
 }
 .sidebarcontainer:hover {
-    -fx-background-color: #6e6e6e;
+    -fx-background-color: #352a31;
     -fx-background-radius: 50;
 }
 
