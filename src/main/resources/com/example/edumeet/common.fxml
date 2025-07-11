@@ -6,6 +6,9 @@
 <?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.Light.Distant?>
+<?import javafx.scene.effect.Lighting?>
+<?import javafx.scene.effect.Shadow?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
@@ -23,20 +26,30 @@
          <children>
             <HBox maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="93.0" prefWidth="1440.0" styleClass="tool-bar">
                <children>
-                  <Label text="Edumeet" textFill="#2d8cff">
+                  <Label text="Edumeet" textFill="#b00fff">
                      <font>
                         <Font name="Arial Rounded MT Bold" size="37.0" />
                      </font>
+                     <effect>
+                        <Lighting diffuseConstant="1.11" specularConstant="0.7" specularExponent="11.56" surfaceScale="1.87">
+                           <bumpInput>
+                              <Shadow blurType="GAUSSIAN" />
+                           </bumpInput>
+                           <light>
+                              <Light.Distant />
+                           </light>
+                        </Lighting>
+                     </effect>
                   </Label>
                   <Pane prefHeight="84.0" prefWidth="60.0" />
-                  <HBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="52.0" prefWidth="374.0" spacing="10.0" styleClass="searchBar" stylesheets="@../../../css/common.css" HBox.hgrow="ALWAYS">
+                  <HBox alignment="CENTER_LEFT" maxHeight="-Infinity" prefHeight="52.0" prefWidth="374.0" spacing="10.0" styleClass="searchBar" stylesheets="@../../../css/common.css" HBox.hgrow="ALWAYS">
                      <children>
                         <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
                            <image>
                               <Image url="@../../../images/search.png" />
                            </image>
                         </ImageView>
-                        <TextField fx:id="searchBar" focusTraversable="false" maxWidth="837.0" prefHeight="37.0" prefWidth="302.0" promptText="Search here" styleClass="searchText">
+                        <TextField fx:id="searchBar" focusTraversable="false" prefHeight="37.0" prefWidth="302.0" promptText="Search here" styleClass="searchText">
                            <font>
                               <Font size="16.0" />
                            </font>
@@ -77,12 +90,12 @@
                   </HBox>
                   <VBox alignment="CENTER" prefHeight="94.0" prefWidth="17.0" spacing="10.0">
                      <children>
-                        <Circle fx:id="closeButton" fill="#ff1f1f" onMouseClicked="#closeButtonClick" radius="10.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" styleClass="close">
+                        <Circle fx:id="closeButton" fill="#fa00e1e1" onMouseClicked="#closeButtonClick" radius="10.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" styleClass="close">
                            <cursor>
                               <Cursor fx:constant="NONE" />
                            </cursor>
                         </Circle>
-                        <Circle fx:id="minimiseButton" fill="#21ff2e" onMouseClicked="#minimiseButtonClick" radius="10.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" styleClass="minimise">
+                        <Circle fx:id="minimiseButton" fill="#7a21ffbd" onMouseClicked="#minimiseButtonClick" radius="10.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" styleClass="minimise">
                            <cursor>
                               <Cursor fx:constant="NONE" />
                            </cursor>

@@ -8,9 +8,12 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import org.json.JSONObject;
+
 
 import java.io.IOException;
 import java.net.URL;
@@ -40,6 +43,12 @@ public class LoginController implements Initializable {
     }
     public String getPass() {
         return passField.getText();
+    }
+    @FXML
+    public void loginKey(KeyEvent event) {
+        if (event.getCode() == KeyCode.ENTER) {
+            requestLogin(new ActionEvent());
+        }
     }
     @FXML
     public void requestLogin(ActionEvent event) {
@@ -85,6 +94,7 @@ public class LoginController implements Initializable {
                 // Don't apply Login.css to the main application
                 Stage primaryStage = App.getPrimaryStage();
                 primaryStage.setScene(scene);
+                primaryStage.centerOnScreen();
                 primaryStage.show();
 
             } catch (IOException e) {

@@ -20,22 +20,22 @@
          <children>
             <AnchorPane prefHeight="118.0" prefWidth="458.0">
                <children>
-                  <Label fx:id="courseCode" layoutX="63.0" layoutY="30.0" text="CSE 107" textFill="WHITE">
+                  <Label fx:id="courseCode" layoutX="63.0" layoutY="40.0" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="45.0" prefWidth="170.0" text="CSE 107" textFill="#faebf4">
                      <font>
                         <Font name="Arial Black" size="37.0" />
                      </font>
                   </Label>
-                  <Label fx:id="courseName" layoutX="63.0" layoutY="75.0" text="Object Oriented Programming" textFill="WHITE">
+                  <Label fx:id="courseName" layoutX="63.0" layoutY="90.4000015258789" text="Object Oriented Programming" textFill="#b9abb4">
                      <font>
                         <Font name="Arial Unicode MS" size="14.0" />
                      </font>
                   </Label>
-                  <Label fx:id="month" alignment="CENTER_RIGHT" layoutX="297.0" layoutY="19.0" prefHeight="55.0" prefWidth="138.0" text="JAN" textAlignment="CENTER" textFill="#00000096">
+                  <Label fx:id="month" alignment="CENTER_RIGHT" layoutX="268.0" layoutY="19.0" prefHeight="55.0" prefWidth="138.0" text="JAN" textAlignment="CENTER" textFill="#c130bc96">
                      <font>
                         <Font name="Arial Black" size="37.0" />
                      </font>
                   </Label>
-                  <Label fx:id="year" layoutX="366.0" layoutY="59.0" prefHeight="32.0" prefWidth="71.0" text="2 0 2 5" textFill="#00000096">
+                  <Label fx:id="year" layoutX="337.0" layoutY="59.0" prefHeight="32.0" prefWidth="71.0" text="2 0 2 5" textFill="#731fd996">
                      <font>
                         <Font name="Arial Unicode MS" size="22.0" />
                      </font>
@@ -46,8 +46,8 @@
                <children>
                   <StackPane alignment="CENTER_LEFT" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="66.0" prefWidth="346.0">
                      <children>
-                        <Rectangle arcHeight="50.0" arcWidth="20.0" fill="#0000004d" height="15.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" styleClass="rounded-rectangle" width="347.0" />
-                        <Rectangle fx:id="progressBar" arcHeight="50.0" arcWidth="20.0" height="15.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" styleClass="rounded-rectangle" width="71.0" />
+                        <Rectangle arcHeight="50.0" arcWidth="20.0" fill="#b729a14d" height="15.0" stroke="#b31cff" strokeType="INSIDE" strokeWidth="0.0" styleClass="rounded-rectangle" width="347.0" />
+                        <Rectangle fx:id="progressBar" arcHeight="50.0" arcWidth="20.0" fill="#d549e5" height="15.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" styleClass="rounded-rectangle" width="71.0" />
                      </children>
                   </StackPane>
                </children>

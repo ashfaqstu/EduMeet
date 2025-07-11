@@ -86,6 +86,7 @@ public class SignUpController implements javafx.fxml.Initializable {
             Parent root = loader.load();
             Scene scene = new Scene(root);
             Stage primaryStage = App.getPrimaryStage();
+            primaryStage.centerOnScreen();
             primaryStage.setScene(scene);
             primaryStage.show();
         } catch (IOException e) {
