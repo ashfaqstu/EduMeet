@@ -1,11 +1,58 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.SplitPane?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-<SplitPane dividerPositions="0.8088526211671612" minHeight="-Infinity" minWidth="-Infinity" orientation="VERTICAL" prefHeight="707.0" prefWidth="1248.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
-  <items>
-    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="566.0" prefWidth="1246.0" />
-    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0" />
-  </items>
-</SplitPane>
+<StackPane focusTraversable="true" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="650.0" prefWidth="1248.0" styleClass="commonBack" stylesheets="@../../../css/ask.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.askController">
+   <children>
+      <ScrollPane fx:id="scrollPaned" hbarPolicy="NEVER" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="847.0" vbarPolicy="NEVER" StackPane.alignment="CENTER">
+         <content>
+            <VBox fx:id="responseBox" layoutX="83.0" prefHeight="200.0" prefWidth="844.0" spacing="20.0">
+               <padding>
+                  <Insets bottom="90.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+            </VBox>
+         </content>
+         <StackPane.margin>
+            <Insets left="20.0" right="20.0" top="20.0" />
+         </StackPane.margin>
+      </ScrollPane>
+      <AnchorPane fx:id="anchorSearch" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="364.0" prefWidth="818.0" StackPane.alignment="BOTTOM_CENTER">
+         <children>
+            <HBox fx:id="searchBox" alignment="CENTER" layoutX="6.0" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="82.0" prefWidth="792.0" spacing="10.0" styleClass="searchbox">
+               <children>
+                  <StackPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="41.0" prefWidth="35.0">
+                     <children>
+                        <ImageView fitHeight="16.0" fitWidth="17.0" onMouseClicked="#enterPressed" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../../images/search.png" />
+                           </image>
+                        </ImageView>
+                        <HBox fx:id="loadContainer" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="30.0" prefWidth="30.0" style="-fx-background-color: WHITE; -fx-background-radius: 50;" visible="false" StackPane.alignment="CENTER">
+                           <children>
+                              <ImageView fx:id="load" fitHeight="15.0" fitWidth="15.0" pickOnBounds="true" preserveRatio="true" />
+                           </children>
+                           <padding>
+                              <Insets bottom="7.5" left="7.5" right="7.5" top="7.5" />
+                           </padding>
+                        </HBox>
+                     </children>
+                  </StackPane>
+                  <TextField fx:id="searchTextInputbar" focusTraversable="false" maxWidth="-Infinity" onKeyPressed="#enterPressedKey" prefHeight="48.0" prefWidth="710.0" promptText="Have a question?" styleClass="searchbar">
+                     <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                     </padding>
+                  </TextField>
+               </children>
+            </HBox>
+         </children>
+      </AnchorPane>
+   </children>
+</StackPane>

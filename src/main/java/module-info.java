@@ -9,6 +9,9 @@ module com.example.edumeet {
     requires java.desktop;
     requires transitive org.json;
     requires org.bytedeco.javacv;
+    requires com.google.gson;
+    requires okhttp3;
+    requires google.genai;
     requires javafx.graphics;
 
 

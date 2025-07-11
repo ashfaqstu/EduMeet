@@ -15,8 +15,8 @@ import static com.example.edumeet.App.getPrimaryStage;
 
 import com.example.edumeet.models.*;
 
-public class coursesController implements Initializable, CoursesEventHandler{
-    //Lessons Management
+public class coursesController implements Initializable, CoursesEventHandler {
+    // Lessons Management
     @FXML
     private StackPane coursesOverlayPane;
 
@@ -25,32 +25,33 @@ public class coursesController implements Initializable, CoursesEventHandler{
         FXMLLoader lessonLoader = new FXMLLoader(getClass().getResource("lessons.fxml"));
         StackPane node = lessonLoader.load();
         LessonsController controller = lessonLoader.getController();
-        controller.init(course,this);
+        controller.init(course, this);
         coursesOverlayPane.getChildren().add(node);
 
     }
 
-    //Exam Management
+    // Exam Management
     @Override
     public void onExamSelected(Course course) throws IOException {
-            FXMLLoader examLoader = new FXMLLoader(getClass().getResource("exams.fxml"));
-            StackPane node = examLoader.load();
-            ExamsController controller = examLoader.getController();
-            controller.init(course,this);
-            coursesOverlayPane.getChildren().add(node);
+        FXMLLoader examLoader = new FXMLLoader(getClass().getResource("exams.fxml"));
+        StackPane node = examLoader.load();
+        ExamsController controller = examLoader.getController();
+        controller.init(course, this);
+        coursesOverlayPane.getChildren().add(node);
     }
+
     @Override
     public void removeOverlayPane(StackPane pane) {
         coursesOverlayPane.getChildren().remove(pane);
     }
 
-    //Card Loader
+    // Card Loader
     private void cardLoader(Course a, double i) throws IOException {
         FXMLLoader coursesLoader = new FXMLLoader(getClass().getResource("coursesCard.fxml"));
         StackPane node = coursesLoader.load();
 
         CoursesCardController controller = coursesLoader.getController();
-        controller.init(a,i,this);
+        controller.init(a, i, this);
         coursesContainer.getChildren().add(node);
     }
 
@@ -112,22 +113,24 @@ public class coursesController implements Initializable, CoursesEventHandler{
         // courses.add(ServerHandler.getAllCourses(sessionId).get(0));
 
         try {
-            cardLoader(a, 0.5);
-            cardLoader(b, 0.6);
-            cardLoader(c, 0.7);
-            cardLoader(d, 0.8);
-            cardLoader(a, 0.5);
-            cardLoader(b, 0.6);
-            cardLoader(c, 0.7);
-            cardLoader(d, 0.8);
-            cardLoader(a, 0.5);
-            cardLoader(b, 0.6);
-            cardLoader(c, 0.7);
-            cardLoader(d, 0.8);
-            cardLoader(a, 0.5);
-            cardLoader(b, 0.6);
-            cardLoader(c, 0.7);
-            cardLoader(d, 0.8);
+
+            // cardLoader(a, 0.5);
+            // cardLoader(b, 0.6);
+            // cardLoader(c, 0.7);
+            // cardLoader(d, 0.8);
+            // cardLoader(a, 0.5);
+            // cardLoader(b, 0.6);
+            // cardLoader(c, 0.7);
+            // cardLoader(d, 0.8);
+            // cardLoader(a, 0.5);
+            // cardLoader(b, 0.6);
+            // cardLoader(c, 0.7);
+            // cardLoader(d, 0.8);
+            // cardLoader(a, 0.5);
+            // cardLoader(b, 0.6);
+            // cardLoader(c, 0.7);
+            // cardLoader(d, 0.8);
+
             System.out.println(courses.size() + " courses found.");
             for (Course course : courses) {
                 cardLoader(course, 0.5);
@@ -142,6 +145,5 @@ public class coursesController implements Initializable, CoursesEventHandler{
             throw new RuntimeException("Error loading course cards", e);
         }
     }
-
 
 }
