@@ -3,14 +3,15 @@ package com.example.edumeet;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Scene;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.StackPane;
 
 import java.io.IOException;
 import java.net.URL;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
+import static com.example.edumeet.App.getPrimaryStage;
 
 import com.example.edumeet.models.*;
 
@@ -60,16 +61,45 @@ public class coursesController implements Initializable, CoursesEventHandler{
     public void initialize(URL location, ResourceBundle resources) {
         // Create a Course object for each iteration or dynamically set it
         String sessionId = SessionTracker.getSessionId();
+        System.out.println(sessionId);
         if (sessionId == null) {
             try {
-                StackPane loginPane = FXMLLoader.load(getClass().getResource("login.fxml"));
-                coursesOverlayPane.getChildren().setAll(loginPane);
-            } catch (IOException e) {
-                throw new RuntimeException("Unable to load login page", e);
+                javafx.scene.Parent loginPane = FXMLLoader.load(getClass().getResource("login.fxml"));
+                Scene scene = new Scene(loginPane);
+                // Apply the login stylesheet if needed
+                scene.getStylesheets().add(getClass().getResource("/css/Login.css").toExternalForm());
+                getPrimaryStage().setScene(scene);
+                getPrimaryStage().show();
+                
+            } catch (IOException ie) {
+                throw new RuntimeException("Unable to load login page", ie);
             }
             return;
         }
-        List<Course> courses = ServerHandler.getAllCourses(sessionId);
+        List<Course> courses;
+        try{
+            System.out.println("Fetching courses for session ID: " + sessionId);
+            courses = ServerHandler.getAllCourses(sessionId);
+        }catch(UnauthorizedAccessException e){
+            System.out.println("Unauthorized access. Please log in again.");
+            // Clear the invalid session
+            SessionTracker.clearSession();
+            try {
+                javafx.scene.Parent loginPane = FXMLLoader.load(getClass().getResource("login.fxml"));
+                Scene scene = new Scene(loginPane);
+                // Apply the login stylesheet if needed
+                scene.getStylesheets().add(getClass().getResource("/css/Login.css").toExternalForm());
+                getPrimaryStage().setScene(scene);
+                getPrimaryStage().show();
+                
+            } catch (IOException ie) {
+                throw new RuntimeException("Unable to load login page", ie);
+            }
+            return;
+        } catch (RuntimeException e) {
+            System.out.println("Error fetching courses: " + e.getMessage());
+            return;
+        }
 
         
         Course a = new Course("Sessional", "CSE 106", "FEB", "2025");
@@ -78,8 +108,8 @@ public class coursesController implements Initializable, CoursesEventHandler{
         Course d = new Course("Sessional", "CSE 109", "APR", "2025");
 
         // If you want to keep only the first course in the list:
-        courses = new ArrayList<Course>();
-        courses.add(ServerHandler.getAllCourses(sessionId).get(0));
+        // courses = new ArrayList<Course>();
+        // courses.add(ServerHandler.getAllCourses(sessionId).get(0));
 
         try {
             cardLoader(a, 0.5);

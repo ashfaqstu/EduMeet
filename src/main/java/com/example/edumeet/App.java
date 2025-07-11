@@ -27,10 +27,11 @@ public class App extends Application {
     public void start(Stage primaryStage) {
         primaryStages=primaryStage;
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("common.fxml"));
+            // FXMLLoader loader = new FXMLLoader(getClass().getResource("common.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("login.fxml"));
             Parent root = loader.load();
             Scene scene = new Scene(root);
-            //scene.getStylesheets().add(getClass().getResource("/css/Login.css").toExternalForm());
+            scene.getStylesheets().add(getClass().getResource("/css/Login.css").toExternalForm());
             primaryStage.setTitle("EduMeet Application");
             primaryStage.setScene(scene);
             primaryStage.setResizable(false); // Disable window resizing

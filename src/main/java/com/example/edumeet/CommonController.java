@@ -229,6 +229,7 @@ public class CommonController implements Initializable {
     }
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        
         FXMLLoader loader = new FXMLLoader();
         loader.setLocation(getClass().getResource("courses.fxml"));
 

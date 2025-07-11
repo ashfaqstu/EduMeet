@@ -1,5 +1,5 @@
 module com.example.edumeet {
-    requires javafx.controls;
+    requires transitive javafx.controls;
     requires javafx.fxml;
 
     requires org.controlsfx.controls;
@@ -9,6 +9,7 @@ module com.example.edumeet {
     requires java.desktop;
     requires transitive org.json;
     requires org.bytedeco.javacv;
+    requires javafx.graphics;
 
 
     exports com.example.edumeet;

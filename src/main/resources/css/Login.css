@@ -19,7 +19,8 @@
     -fx-text-fill:  WHITE;
 }
 #Logo{
-    -fx-font: "Arial";
+    -fx-font-family: "Arial";
+    font-family: "Arial", sans-serif;
     -fx-text-fill: #2d8cff ;
 }
 .root{
@@ -32,5 +33,3 @@
     -fx-border-radius: 15;
     -fx-background-color: #2d8cff ;
 }
-
-#lab

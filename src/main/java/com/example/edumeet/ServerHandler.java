@@ -6,7 +6,6 @@ import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
@@ -105,23 +104,39 @@ public class ServerHandler {
     //     }
     // }
 
-    public static JSONObject sendRequest(String action, String sessionId, Map<String, Object> data) {
+    private static JSONObject sendRequest(String action, String sessionId, Map<String, Object> data) {
         try (
             Socket socket = new Socket("localhost", 9999);
             BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             PrintWriter out = new PrintWriter(socket.getOutputStream(), true)
         ) {
-            Map<String, Object> map = Map.of(
-                "action", action,
-                "sessionId", sessionId,
-                "data", data
-            );
+            System.out.println("into sendRequest");
+            System.out.println(data.toString());
+            System.out.println("action: " + action);
+            System.out.println("sessionId: " + sessionId);
+            System.out.println("hello");
+            Map<String, Object> map = new java.util.HashMap<>();
+            if(action!=null){
+                map.put("action", action);
+            }
+            if (sessionId != null) {
+                map.put("sessionId", sessionId);
+            } 
+            if(data != null) {
+                map.put("data", data);
+            }
+            
+            System.out.println("world");
+            System.out.println(map.toString());
 
             JSONObject req = new JSONObject(map);
+            System.out.println("Sending: " + req.toString());
             out.println(req.toString());
 
             String responseLine = in.readLine();
             JSONObject res = new JSONObject(responseLine);
+
+            System.out.println("Response: " + res.toString(4));
 
             return res;
 
@@ -131,19 +146,25 @@ public class ServerHandler {
         return null;
     }
 
-    public static JSONObject sendRequest(String action, Map<String, Object> data) {
+    private static JSONObject sendRequest(String action, Map<String, Object> data) {
         return sendRequest(action, null, data);
     }
 
-    public static JSONObject sendRequest(String action) {
+    private static JSONObject sendRequest(String action) {
         return sendRequest(action, null, Map.of());
     }
 
-    public static JSONObject sendRequest(String action, String sessionId) {
+    private static JSONObject sendRequest(String action, String sessionId) {
         return sendRequest(action, sessionId, Map.of());
     }
 
     
+    
+    
+    
+    
+    
+    // takes sessionId and returns a User object containing userId, name, email, and role
     public static User getUser(String sessionId) throws UnauthorizedAccessException, RuntimeException{
         JSONObject response = sendRequest("getUser", sessionId);
         if (response == null || !response.optString("status").equals("ok")) {
@@ -161,7 +182,9 @@ public class ServerHandler {
         return user;
     }
 
-    
+
+
+    // Registers a new user and returns the sessionId
     public static String registerUser(String userId, String name, String email, String password) throws RuntimeException {
         Map<String, Object> data = Map.of(
             "userId", userId,
@@ -180,7 +203,12 @@ public class ServerHandler {
         }
     }
 
-    public static String loginUser(String userId, String password) {
+
+
+    // Logs in a user and returns the sessionId
+    // If the login fails, it throws a RuntimeException with an appropriate message
+    // If the userId or password is incorrect, it throws a RuntimeException with "Unauthorized access: Invalid userId or password"
+    public static String loginUser(String userId, String password) throws RuntimeException{
         Map<String, Object> data = Map.of(
             "userId", userId,
             "password", password
@@ -198,35 +226,14 @@ public class ServerHandler {
         }
     }   
 
-    public static List<Course> getAllCourses(String sessionId) {
+
+
+    // Retrieves all courses from the server and returns a list of Course objects
+    // If sessionId is invalid or unauthorized, it throws an UnauthorizedAccessException
+    // If the request fails for any other reason, it throws a RuntimeException with an appropriate message
+    // If no courses are found, it returns an empty list
+    public static List<Course> getAllCourses(String sessionId) throws UnauthorizedAccessException, RuntimeException {
         JSONObject response = sendRequest("getAllCourses", sessionId);
-        System.out.println(response.toString(4));
-
-        JSONObject data = response != null ? response.optJSONObject("data") : null;
-
-        if (data != null && data.get("courses") instanceof JSONArray) {
-            System.out.println("Received courses data.");
-            JSONArray coursesArray = data.getJSONArray("courses");
-            List<Course> courses = new ArrayList<>();
-            for (int i = 0; i < coursesArray.length(); i++) {
-                JSONObject courseJson = coursesArray.getJSONObject(i);
-                Course course = new Course(
-                    courseJson.getString("courseName"),
-                    courseJson.getString("courseCode"),
-                    courseJson.getString("courseMonth"),
-                    courseJson.getString("courseYear")
-                );
-                course.setCourseId(courseJson.getString("courseId")); // Assuming courseId is present in the JSON
-                courses.add(course);
-            }
-            System.out.println(courses.size() + " courses found.");
-            return courses;
-        }
-        return Collections.emptyList();
-    }
-
-    public static List<Course> getMyCourses(String sessionId) throws UnauthorizedAccessException, RuntimeException {
-        JSONObject response = sendRequest("getMyCourses", sessionId);
         if (response == null || !response.optString("status").equals("ok")) {
             if(response != null && response.optString("message").equals("Unauthorized")) {
                 throw new UnauthorizedAccessException("Unauthorized access");
@@ -236,7 +243,7 @@ public class ServerHandler {
         }
         JSONObject datajson = response.optJSONObject("data");
         JSONArray coursesArray = datajson.optJSONArray("courses");
-        
+
         List<Course> courses = new ArrayList<>();
         for (int i = 0; i < coursesArray.length(); i++) {
             JSONObject courseJson = coursesArray.getJSONObject(i);
@@ -251,6 +258,40 @@ public class ServerHandler {
         }
         return courses;
     }
+
+
+    // Retrieves the courses of the user from the server and returns a list of Course objects
+    // If sessionId is invalid or unauthorized, it throws an UnauthorizedAccessException
+    // If the request fails for any other reason, it throws a RuntimeException with an appropriate message
+    // If no courses are found, it returns an empty list
+    public static List<Course> getMyCourses(String sessionId) throws UnauthorizedAccessException, RuntimeException {
+        JSONObject response = sendRequest("getMyCourses", sessionId);
+        if (response == null || !response.optString("status").equals("ok")) {
+            if(response != null && response.optString("message").equals("Unauthorized")) {
+                throw new UnauthorizedAccessException("Unauthorized access");
+            } else {
+                throw new RuntimeException("Failed to get courses: " + (response != null ? response.optString("message") : "No response from server"));
+            }
+        }
+        JSONObject datajson = response.optJSONObject("data");
+        JSONArray coursesArray = datajson.optJSONArray("courses");
+
+        List<Course> courses = new ArrayList<>();
+        for (int i = 0; i < coursesArray.length(); i++) {
+            JSONObject courseJson = coursesArray.getJSONObject(i);
+            Course course = new Course(
+                courseJson.getString("courseName"),
+                courseJson.getString("courseCode"),
+                courseJson.getString("courseMonth"),
+                courseJson.getString("courseYear")
+            );
+            course.setCourseId(courseJson.getString("courseId")); // Assuming courseId is present in the JSON
+            courses.add(course);
+        }
+        return courses;
+    }
+
+
 
     public static String createCourse(String sessionId, String courseName, String courseCode, String courseType, String year, String month) throws UnauthorizedAccessException, RuntimeException {
         Map<String, Object> data = Map.of(
@@ -282,5 +323,9 @@ public class ServerHandler {
     public static String createCourse(String sessionId, Course course) throws UnauthorizedAccessException, RuntimeException {
         return createCourse(sessionId, course.getCourseName(), course.getCourseCode(), "Sessional", course.getCourseYear(), course.getCourseMonth());
     }
+
+
+    
+
 
 }
