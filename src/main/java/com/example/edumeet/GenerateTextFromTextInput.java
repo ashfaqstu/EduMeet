@@ -2,9 +2,12 @@ package com.example.edumeet;
 
 import com.google.genai.Client;
 import com.google.genai.types.GenerateContentResponse;
+
+// import io.github.cdimascio.dotenv.Dotenv;
 import javafx.application.Platform;
 
 import java.io.IOException;
+
 
 class GenerateTextFromTextInput extends Thread {
     private askHandling listener;
@@ -15,13 +18,13 @@ class GenerateTextFromTextInput extends Thread {
     }
     public void run() {
         // Get the API key from the environment variable
-
+        // Dotenv  dotenv = Dotenv.load();
+        // String apiKey = dotenv.get("GOOGLE_API_KEY");
         String apiKey = System.getenv("GOOGLE_API_KEY");
 
 
-
         // Initialize the client using the environment variable API key
-        Client client = new Client();
+        Client client = Client.builder().apiKey(apiKey).build();
 
         // Call the model to generate content
         GenerateContentResponse response = client.models.generateContent(

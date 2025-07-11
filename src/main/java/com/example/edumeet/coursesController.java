@@ -68,7 +68,7 @@ public class coursesController implements Initializable, CoursesEventHandler {
                 javafx.scene.Parent loginPane = FXMLLoader.load(getClass().getResource("login.fxml"));
                 Scene scene = new Scene(loginPane);
                 // Apply the login stylesheet if needed
-                scene.getStylesheets().add(getClass().getResource("/css/Login.css").toExternalForm());
+                // scene.getStylesheets().add(getClass().getResource("/css/Login.css").toExternalForm());
                 getPrimaryStage().setScene(scene);
                 getPrimaryStage().show();
                 
@@ -133,7 +133,12 @@ public class coursesController implements Initializable, CoursesEventHandler {
 
             System.out.println(courses.size() + " courses found.");
             for (Course course : courses) {
-                cardLoader(course, 0.5);
+                try{
+
+                    cardLoader(course, 0.5);
+                }catch (IOException e) {
+                    e.printStackTrace();
+                }
             }
             // cardLoader(a, 0.5);
             // cardLoader(b, 0.6);
@@ -141,7 +146,7 @@ public class coursesController implements Initializable, CoursesEventHandler {
             // cardLoader(d, 0.8);
 
 
-        } catch (IOException e) {
+        } catch (Exception e) {
             throw new RuntimeException("Error loading course cards", e);
         }
     }

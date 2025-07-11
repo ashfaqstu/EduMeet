@@ -42,7 +42,16 @@ public class SimpleWatcher {
     public static void main(String[] args) {
         try {
             // <-- change this to the folder you want to monitor -->
-            watchDirectory("D:/Javafx/f/EduMeet/src/main/java/com/example/edumeet/image");
+            // watchDirectory("D:/Javafx/f/EduMeet/src/main/java/com/example/edumeet/image");
+            
+            
+            
+            // Use getClassLoader().getResource() to get the directory path for future-proofing
+            // This works if the directory is included in the JAR as a resource
+            // Note: WatchService only works with real file system paths, not resources inside JARs
+            // So, for watching, the directory must exist on the file system
+            // If you want to watch a directory outside the JAR, use an absolute or relative path as below:
+            watchDirectory(Paths.get("").toAbsolutePath().resolve("src/main/java/com/example/edumeet/image").toString());
         } catch (IOException | InterruptedException e) {
             e.printStackTrace();
         }

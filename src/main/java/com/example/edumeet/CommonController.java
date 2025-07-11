@@ -182,7 +182,7 @@ public class CommonController implements Initializable {
     private void handleMouseDragged(MouseEvent event) {
 
         {
-            getPrimaryStage().setX(event.getScreenX()- App.xOffset);
+            getPrimaryStage().setX(event.getScreenX() - App.xOffset);
             getPrimaryStage().setY(event.getScreenY() - App.yOffset);
         }
     }
@@ -232,7 +232,7 @@ public class CommonController implements Initializable {
     public void initialize(URL location, ResourceBundle resources) {
         
         FXMLLoader loader = new FXMLLoader();
-        loader.setLocation(getClass().getResource("courses.fxml"));
+        loader.setLocation(getClass().getResource("ask.fxml"));
 
         try {
             StackPane page=loader.load();
