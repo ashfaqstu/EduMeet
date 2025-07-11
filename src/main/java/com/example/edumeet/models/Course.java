@@ -1,11 +1,14 @@
 package com.example.edumeet.models;
 
+import java.util.List;
+
 public class Course {
     private String courseId;
     private String courseName;
     private String courseCode;
     private String courseMonth;
     private String courseYear;
+    private List<Lesson> lessons;
 
     public Course(String courseName, String courseCode, String courseMonth, String courseYear) {
         this.courseName = courseName;
@@ -52,6 +55,14 @@ public class Course {
 
     public void setCourseYear(String courseYear) {
         this.courseYear = courseYear;
+    }
+
+    public List<Lesson> getLessons() {
+        return lessons;
+    }
+
+    public void setLessons(List<Lesson> lessons) {
+        this.lessons = lessons;
     }
 
     

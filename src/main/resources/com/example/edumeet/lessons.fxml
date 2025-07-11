@@ -6,6 +6,7 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.StackPane?>
@@ -49,7 +50,23 @@
             </HBox>
             <ScrollPane hbarPolicy="NEVER" vbarPolicy="NEVER" VBox.vgrow="ALWAYS">
                <content>
-                  <VBox fx:id="cardPane" maxWidth="1.7976931348623157E308" prefHeight="541.0" prefWidth="1246.0" spacing="10.0" />
+                  <VBox fx:id="cardPane" maxWidth="1.7976931348623157E308" prefHeight="541.0" prefWidth="1246.0" spacing="10.0">
+                     <children>
+                        <AnchorPane fx:id="backgroundMessage" prefHeight="497.0" prefWidth="1246.0">
+                           <children>
+                              <Pane prefHeight="178.0" prefWidth="1246.0" />
+                              <AnchorPane layoutY="142.0" prefHeight="210.0" prefWidth="1246.0">
+                                 <children>
+                                    <Label alignment="CENTER" contentDisplay="CENTER" layoutX="-1.0" prefHeight="213.0" prefWidth="1248.0" text="No Lessons Available" textAlignment="CENTER" textFill="WHITE">
+                                       <font>
+                                          <Font size="44.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </AnchorPane>
+                           </children>
+                        </AnchorPane>
+                     </children></VBox>
                </content>
             </ScrollPane>
          </children>
