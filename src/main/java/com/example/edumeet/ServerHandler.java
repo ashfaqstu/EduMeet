@@ -14,8 +14,6 @@ import org.json.JSONObject;
 
 import com.example.edumeet.models.*;
 
-import com.example.edumeet.models.User;
-
 class UnauthorizedAccessException extends Exception {
     public UnauthorizedAccessException(String message) {
         super(message);
@@ -125,7 +123,7 @@ public class ServerHandler {
             if(data != null) {
                 map.put("data", data);
             }
-            
+
             System.out.println("world");
             System.out.println(map.toString());
 
@@ -162,7 +160,27 @@ public class ServerHandler {
     
     
     
-    
+    public static List<User> getAllUsers(String sessionId) throws UnauthorizedAccessException, RuntimeException {
+        JSONObject response = sendRequest("getAllUsers", sessionId);
+        if (response == null || !response.optString("status").equals("ok")) {
+            if (response != null && response.optString("message").equals("Unauthorized")) {
+                throw new UnauthorizedAccessException("Unauthorized access");
+            } else {
+                throw new RuntimeException("Failed to get users: " + (response != null ? response.optString("message") : "No response from server"));
+            }
+        }
+
+        JSONArray usersArray = response.optJSONObject("data").optJSONArray("users");
+        List<User> users = new ArrayList<>();
+        for (int i = 0; i < usersArray.length(); i++) {
+            JSONObject u = usersArray.getJSONObject(i);
+            User user = new User(u.getString("userId"));
+            user.setName(u.optString("name"));
+            
+            users.add(user);
+        }
+        return users;
+    }
     
     // takes sessionId and returns a User object containing userId, name, email, and role
     public static User getUser(String sessionId) throws UnauthorizedAccessException, RuntimeException{
@@ -196,10 +214,10 @@ public class ServerHandler {
         JSONObject response = sendRequest("register", data);
         JSONObject datajson = response.optJSONObject("data");
 
-        if (datajson.optString("status").equals("ok")) {
+        if (response.optString("status").equals("ok")) {
             return datajson.getString("sessionId"); // Return the sessionId and other user data
         } else {
-            throw new RuntimeException("Failed to register user: " + response.optString("message"));
+            throw new RuntimeException(response.optString("message"));
         }
     }
 

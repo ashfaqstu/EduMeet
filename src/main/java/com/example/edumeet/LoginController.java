@@ -102,8 +102,19 @@ public class LoginController implements Initializable {
 
          //System.out.println("Response: " + res.toString(4));
 
-    
+    @FXML
     public void routeSignUp() {
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("signup.fxml"));
+            Parent root = fxmlLoader.load();
+            Scene scene = new Scene(root);
+            Stage primaryStage = App.getPrimaryStage();
+            primaryStage.setScene(scene);
+            primaryStage.show();
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
         System.out.println("routeSignUp");
     }
     public void test(){
