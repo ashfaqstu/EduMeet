@@ -3,9 +3,11 @@ package com.example.edumeet;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URL;
@@ -85,18 +87,18 @@ public class coursesController implements Initializable, CoursesEventHandler {
             System.out.println("Unauthorized access. Please log in again.");
             // Clear the invalid session
             SessionTracker.clearSession();
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("login.fxml"));
             try {
-                javafx.scene.Parent loginPane = FXMLLoader.load(getClass().getResource("login.fxml"));
-                Scene scene = new Scene(loginPane);
-                // Apply the login stylesheet if needed
-                scene.getStylesheets().add(getClass().getResource("/css/Login.css").toExternalForm());
-                getPrimaryStage().setScene(scene);
-                getPrimaryStage().show();
-                
-            } catch (IOException ie) {
-                throw new RuntimeException("Unable to load login page", ie);
+                Parent root = loader.load();
+                Scene scene = new Scene(root);
+                Stage primaryStage = App.getPrimaryStage();
+                primaryStage.setScene(scene);
+                primaryStage.show();
+            } catch (IOException ex) {
+                ex.printStackTrace();
             }
             return;
+            
         } catch (RuntimeException e) {
             System.out.println("Error fetching courses: " + e.getMessage());
             return;
