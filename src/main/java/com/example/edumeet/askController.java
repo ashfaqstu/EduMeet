@@ -136,7 +136,9 @@ public class askController implements Initializable,askHandling {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         ifAsked = false;
-        Image gifImage = new Image("D:\\Javafx\\f\\EduMeet\\src\\main\\resources\\images\\load.gif");
+
+        Image gifImage = new Image(getClass().getResource("/images/load.gif").toExternalForm());
+        // Image gifImage = new Image("D:\\Javafx\\f\\EduMeet\\src\\main\\resources\\images\\load.gif");
 
         load.setImage(gifImage);
         disable();

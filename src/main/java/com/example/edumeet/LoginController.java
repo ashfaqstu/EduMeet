@@ -94,6 +94,7 @@ public class LoginController implements Initializable {
             System.out.println("Error setting session ID: " + e.getMessage());
             field.setVisible(true);
             setErrorMessage(e.getMessage());
+            e.printStackTrace();
         }
         
         
