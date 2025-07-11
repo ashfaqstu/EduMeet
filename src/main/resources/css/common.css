@@ -29,9 +29,13 @@
     -fx-fill: #fff1ad;
     -fx-background-radius: 50;
 }
-
+.move{
+    -fx-fill:  TRANSPARENT;
+    -fx-background-radius: 50;
+}
 .move:hover{
-    -fx-fill:  #bcffad;
+    -fx-fill: linear-gradient(to bottom, rgba(53, 42, 49,.8),rgba(53, 42, 49,.1));
+
     -fx-background-radius: 50;
 }
 .searchText{

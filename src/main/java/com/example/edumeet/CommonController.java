@@ -1,4 +1,5 @@
 package com.example.edumeet;
+import com.example.edumeet.models.Course;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
