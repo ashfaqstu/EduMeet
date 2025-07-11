@@ -186,6 +186,7 @@ public class ServerHandler {
     // takes sessionId and returns a User object containing userId, name, email, and role
     public static User getUser(String sessionId) throws UnauthorizedAccessException, RuntimeException{
         JSONObject response = sendRequest("getUser", sessionId);
+        JSONObject datajson = response.optJSONObject("data");
         if (response == null || !response.optString("status").equals("ok")) {
             if(response != null && response.optString("message").equals("Unauthorized")) {
                 throw new UnauthorizedAccessException("Unauthorized access");
@@ -193,10 +194,10 @@ public class ServerHandler {
                 throw new RuntimeException("Failed to get user: " + (response != null ? response.optString("message") : "No response from server"));
             }
         }
-        User user = new User(response.optString("userId"));
-        user.setName(response.optString("name"));
-        user.setEmail(response.optString("email"));
-        user.setRole(response.optString("role"));
+        User user = new User(datajson.optString("userId"));
+        user.setName(datajson.optString("name"));
+        user.setEmail(datajson.optString("email"));
+        user.setRole(datajson.optString("role"));
         
         return user;
     }

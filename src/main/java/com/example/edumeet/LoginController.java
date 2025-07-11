@@ -78,18 +78,19 @@ public class LoginController implements Initializable {
             setErrorMessage("");
             System.out.println("Session ID: " + sessionId);
             SessionTracker.setSessionId(sessionId);
-            try {
-                FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("common.fxml"));
-                Parent root = fxmlLoader.load();
-                Scene scene = new Scene(root);
-                // Don't apply Login.css to the main application
-                Stage primaryStage = App.getPrimaryStage();
-                primaryStage.setScene(scene);
-                primaryStage.show();
+            Router.routToCommon();
+            // try {
+            //     FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("common.fxml"));
+            //     Parent root = fxmlLoader.load();
+            //     Scene scene = new Scene(root);
+            //     // Don't apply Login.css to the main application
+            //     Stage primaryStage = App.getPrimaryStage();
+            //     primaryStage.setScene(scene);
+            //     primaryStage.show();
 
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
+            // } catch (IOException e) {
+            //     throw new RuntimeException(e);
+            // }
         } catch (RuntimeException e) {
             System.out.println("Error setting session ID: " + e.getMessage());
             field.setVisible(true);
@@ -105,17 +106,18 @@ public class LoginController implements Initializable {
 
     @FXML
     public void routeSignUp() {
-        try {
-            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("signup.fxml"));
-            Parent root = fxmlLoader.load();
-            Scene scene = new Scene(root);
-            Stage primaryStage = App.getPrimaryStage();
-            primaryStage.setScene(scene);
-            primaryStage.show();
+        Router.routToSignUp();
+        // try {
+        //     FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("signup.fxml"));
+        //     Parent root = fxmlLoader.load();
+        //     Scene scene = new Scene(root);
+        //     Stage primaryStage = App.getPrimaryStage();
+        //     primaryStage.setScene(scene);
+        //     primaryStage.show();
 
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        // } catch (IOException e) {
+        //     throw new RuntimeException(e);
+        // }
         System.out.println("routeSignUp");
     }
     public void test(){

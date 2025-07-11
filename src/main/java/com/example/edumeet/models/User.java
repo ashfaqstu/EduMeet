@@ -16,6 +16,16 @@ public class User{
         this.userId = userId;
         
     }
+    @Override
+    public String toString(){
+        return "User{" +
+                "userId='" + userId + '\'' +
+                ", name='" + name + '\'' +
+                ", email='" + email + '\'' +
+                ", role='" + role + '\'' +
+                '}';
+                
+    }
     
     public String getUserId() {
         return userId;

@@ -95,6 +95,8 @@ public class CommonController implements Initializable {
     @FXML
     private TextField searchBar;
     @FXML
+    private Label profileName;
+    @FXML
     private HBox chatsBox;
     @FXML
     private HBox askBox;
@@ -230,7 +232,15 @@ public class CommonController implements Initializable {
     }
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        
+        try{
+            Router.requestValidate();
+            String sessionId = SessionTracker.getSessionId();
+            String name = ServerHandler.getUser(sessionId).getName();
+            profileName.setText(name);
+        }catch (Exception e) {
+            e.printStackTrace();
+            profileName.setText("Guest");
+        }
         FXMLLoader loader = new FXMLLoader();
         // loader.setLocation(getClass().getResource("ask.fxml"));
         loader.setLocation(getClass().getResource("courses.fxml"));
