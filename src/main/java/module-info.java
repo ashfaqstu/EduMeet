@@ -13,6 +13,8 @@ module com.example.edumeet {
     requires okhttp3;
     requires google.genai;
     requires javafx.graphics;
+    requires flexmark;
+    requires javafx.web;
 
 
     exports com.example.edumeet;

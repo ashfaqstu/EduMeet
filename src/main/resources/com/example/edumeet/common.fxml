@@ -62,7 +62,15 @@
                         <Insets left="20.0" right="20.0" />
                      </padding>
                   </HBox>
-                  <Pane prefHeight="94.0" prefWidth="403.0" HBox.hgrow="ALWAYS" />
+                  <Pane prefHeight="94.0" prefWidth="403.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <ImageView fx:id="ariseButton" fitHeight="68.0" fitWidth="94.0" layoutX="275.0" layoutY="15.0" onMouseClicked="#ariseButtonClicked" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../../images/arise2.png" />
+                           </image>
+                        </ImageView>
+                        <Rectangle arcHeight="40.0" arcWidth="40.0" height="66.0" layoutX="36.0" layoutY="13.0" stroke="BLACK" strokeType="INSIDE" width="200.0" />
+                     </children></Pane>
                   <HBox alignment="CENTER_RIGHT" disable="true" prefHeight="94.0" prefWidth="290.0" spacing="25.0">
                      <children>
                         <Label fx:id="profileName" alignment="CENTER_RIGHT" contentDisplay="RIGHT" prefHeight="30.0" prefWidth="164.0" text="Profile Name Placeholder" textFill="WHITE" HBox.hgrow="SOMETIMES">

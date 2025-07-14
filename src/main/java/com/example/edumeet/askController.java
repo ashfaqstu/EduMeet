@@ -18,10 +18,11 @@ import javafx.scene.layout.VBox;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 public class askController implements Initializable,askHandling {
-
+    private ArrayList<String> responseList = new ArrayList<>();
     private boolean ifAsked;
     private boolean moved = false;
     @FXML
@@ -40,31 +41,7 @@ public class askController implements Initializable,askHandling {
         }
 
     }
-
-    @FXML
-    void enterPressed(MouseEvent event) throws IOException {
-        if (ifAsked == false) {
-            String in= getIn();
-             if(in.equals("") || getIn().isBlank()) {
-                return;
-             }
-            if (moved == false) {
-                moveSearchBox();
-                moved = true;
-            }
-            enable();
-            promptedBoxInsert(in);
-            GenerateTextFromTextInput resopnse = new GenerateTextFromTextInput(this,in);
-            resopnse.start();
-
-        }
-
-    }
-    @FXML
-    void enterPressedKey(KeyEvent event) throws IOException {
-        if(event.getCode() != KeyCode.ENTER) {
-            return;
-        }
+    void query() throws IOException {
         if (ifAsked == false) {
             String in= getIn();
             if(in.equals("") || getIn().isBlank()) {
@@ -74,12 +51,35 @@ public class askController implements Initializable,askHandling {
                 moveSearchBox();
                 moved = true;
             }
-            promptedBoxInsert(in);
             enable();
-            GenerateTextFromTextInput response = new GenerateTextFromTextInput(this,in);
-            response.start();
+
+            String a="";
+            for(String s: responseList) {
+                a += s;
+
+            }
+            String b;
+            if(responseList.size()!=0) b=in+ "\n the followings are past convo so do current prompt by reading the context but dont say the text to provide the context\n " + a;
+            else b=in+"";
+            b += "Try to answer in short but if i say details then you will answer me in details and reply casusally";
+            promptedBoxInsert(in);
+            System.out.println(b);
+            GenerateTextFromTextInput resopnse = new GenerateTextFromTextInput(this,b);
+            resopnse.start();
 
         }
+
+    }
+     @FXML
+    void enterPressed(MouseEvent event) throws IOException {
+        query();
+    }
+    @FXML
+    void enterPressedKey(KeyEvent event) throws IOException {
+        if(event.getCode() != KeyCode.ENTER) {
+            return;
+        }
+        query();
 
     }
     @FXML
@@ -96,11 +96,16 @@ public class askController implements Initializable,askHandling {
         loadContainer.setManaged(true);
         ifAsked = true;
     }
-
-    void promptedBoxInsert(String Text) throws IOException {
+    private void addToResponseList(String text) {
+        responseList.add(text);
+        if (responseList.size() > 10) {
+            responseList.remove(0);
+        }
+    }
+void promptedBoxInsert(String Text) throws IOException {
         FXMLLoader promptLoader = new FXMLLoader(getClass().getResource("prompt.fxml"));
         VBox node = promptLoader.load();
-
+        addToResponseList("convo "+Text);
         prompt controller = promptLoader.getController();
         controller.setPromptedText(Text);
         responseBox.getChildren().add(node);
@@ -110,7 +115,7 @@ public class askController implements Initializable,askHandling {
     public void responseBoxInsert(String Text) throws IOException {
         FXMLLoader promptLoader = new FXMLLoader(getClass().getResource("response.fxml"));
         VBox node = promptLoader.load();
-
+        addToResponseList("convo "+Text);
         response controller = promptLoader.getController();
         controller.setPromptedText(Text);
         responseBox.getChildren().add(node);

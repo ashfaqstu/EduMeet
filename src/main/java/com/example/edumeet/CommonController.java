@@ -89,6 +89,12 @@ public class CommonController implements Initializable {
         System.out.println("Schedule button clicked");
         sidebarBoxSet("schedule");
     }
+    @FXML
+    void ariseButtonClicked(MouseEvent event) {
+        AnimatedClipWindow a= new AnimatedClipWindow();
+        Thread b= new Thread(a::run);
+        b.start();
+    }
 
     //UI Management
 

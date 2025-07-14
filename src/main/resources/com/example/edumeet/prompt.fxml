@@ -2,17 +2,20 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
-
 
 <VBox fx:id="promptContainer" alignment="TOP_RIGHT" maxWidth="-Infinity" nodeOrientation="LEFT_TO_RIGHT" prefHeight="34.0" prefWidth="840.0" stylesheets="@../../../css/ask.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.prompt">
    <children>
       <VBox fx:id="promptContainer1" alignment="TOP_RIGHT" maxWidth="-Infinity" nodeOrientation="LEFT_TO_RIGHT" prefHeight="35.0" prefWidth="718.0" styleClass="promptBox" stylesheets="@../../../css/ask.css">
          <children>
-            <Text fx:id="promptedText" fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="responseText" text="helloog" textAlignment="RIGHT" wrappingWidth="656.8033096790314" VBox.vgrow="ALWAYS" />
+            <Text fx:id="promptedText" fill="#6666cc" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="responseText" text="helloog" textAlignment="RIGHT" wrappingWidth="656.8033096790314" VBox.vgrow="ALWAYS">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font></Text>
          </children>
          <padding>
-            <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+            <Insets bottom="15.0" left="15.0" right="30.0" top="15.0" />
          </padding>
       </VBox>
    </children>

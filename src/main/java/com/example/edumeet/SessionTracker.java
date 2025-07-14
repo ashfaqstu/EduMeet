@@ -4,14 +4,18 @@ import java.io.File;
 
 public class SessionTracker {
     public static String sessionId = null;
-    // public static String sessionId = "";
+//     public static String sessionId = "";
 
     public static String getSessionId() {
         if (sessionId == null) {
             // Load sessionId from a persistent storage or configuration file
             // For example, you can read it from a JSON file or environment variable
-            File variableFile = new File(Router.class.getResource("variables.json").getFile());
+
+//            File variableFile = new File(Router.class.getResource("variables.json").getFile());
+            File variableFile = new File("src/main/java/com/example/edumeet/variables.json");
+            System.out.println("Entered");
             if (variableFile.exists()) {
+                System.out.println("Entered 2");
                 try (java.io.FileReader reader = new java.io.FileReader(variableFile)) {
                     char[] buffer = new char[(int) variableFile.length()];
                     reader.read(buffer);
@@ -22,6 +26,7 @@ public class SessionTracker {
                     e.printStackTrace();
                 }
                 System.out.println("Session ID loaded: " + sessionId);
+                System.out.println(sessionId);
                 return sessionId;
             }else{
                 System.out.println("variables.json file not found, sessionId is null.");

@@ -77,10 +77,12 @@
 
 .promptBox{
 
-    -fx-background-color: #0e0a0c;
+    -fx-background-color: rgb(25, 20, 23);
     -fx-background-radius: 30;
+    -fx-border-radius: 30;
     -fx-effect: dropshadow(gaussian, #000000, 10, 0.1, 0, 2);
-
+    -fx-border-color: rgb(102, 102, 204) rgb(77, 77, 153) rgb(77, 77, 153)rgb(77, 77, 153)  ;
+    -fx-text-fill: #b9abb4;
 }
 .responseText{
     -fx-text-fill: #b9abb4;
