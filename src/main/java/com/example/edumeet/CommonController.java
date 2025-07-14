@@ -1,12 +1,14 @@
 package com.example.edumeet;
 import com.example.edumeet.models.Course;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Label;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
@@ -110,6 +112,8 @@ public class CommonController implements Initializable {
     @FXML
     private Label profileName;
     @FXML
+    private MenuItem logoutButton;
+    @FXML
     private HBox chatsBox;
     @FXML
     private HBox askBox;
@@ -204,6 +208,16 @@ public class CommonController implements Initializable {
         {
             getPrimaryStage().setX(event.getScreenX() - App.xOffset);
             getPrimaryStage().setY(event.getScreenY() - App.yOffset);
+        }
+    }
+
+    @FXML
+    private void logoutButtonClick(ActionEvent event) {
+        System.out.println("Logout button clicked");
+        try {
+            Router.routToLogin();
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 

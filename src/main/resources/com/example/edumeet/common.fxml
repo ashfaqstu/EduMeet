@@ -5,6 +5,8 @@
 <?import javafx.geometry.Rectangle2D?>
 <?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.effect.Light.Distant?>
 <?import javafx.scene.effect.Lighting?>
@@ -63,7 +65,7 @@
                      </padding>
                   </HBox>
                   <Pane prefHeight="94.0" prefWidth="403.0" HBox.hgrow="ALWAYS" />
-                  <HBox alignment="CENTER_RIGHT" disable="true" prefHeight="94.0" prefWidth="290.0" spacing="25.0">
+                  <HBox alignment="CENTER_RIGHT" prefHeight="94.0" prefWidth="290.0" spacing="25.0">
                      <children>
                         <Label fx:id="profileName" alignment="CENTER_RIGHT" contentDisplay="RIGHT" prefHeight="30.0" prefWidth="164.0" text="Profile Name Placeholder" textFill="WHITE" HBox.hgrow="SOMETIMES">
                            <font>
@@ -75,17 +77,27 @@
                               <Image url="@../../../images/logo.png" />
                            </image>
                         </ImageView>
-                        <ImageView fx:id="idDropDown" fitHeight="6.0" fitWidth="12.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../../../images/arrow.png" />
-                           </image>
-                           <viewport>
-                              <Rectangle2D />
-                           </viewport>
-                           <HBox.margin>
-                              <Insets right="10.0" />
-                           </HBox.margin>
-                        </ImageView>
+                        <StackPane prefHeight="94.0" prefWidth="69.0">
+                           <children>
+                              <ImageView fx:id="idDropDown" fitHeight="6.0" fitWidth="12.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../../../images/arrow.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D />
+                                 </viewport>
+                              </ImageView>
+                              <MenuButton mnemonicParsing="false" prefHeight="42.0" prefWidth="49.0" style="-fx-background-color: transparent;" textFill="WHITE">
+                                <items>
+                                  <MenuItem mnemonicParsing="false" text="Profile" />
+                                  <MenuItem fx:id="logoutButton" mnemonicParsing="false" onAction="#logoutButtonClick" text="Logout" />
+                                </items>
+                                 <StackPane.margin>
+                                    <Insets right="5.0" />
+                                 </StackPane.margin>
+                              </MenuButton>
+                           </children>
+                        </StackPane>
                      </children>
                   </HBox>
                   <VBox alignment="CENTER" prefHeight="94.0" prefWidth="17.0" spacing="10.0">
