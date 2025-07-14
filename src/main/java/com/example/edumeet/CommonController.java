@@ -1,12 +1,14 @@
 package com.example.edumeet;
 import com.example.edumeet.models.Course;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Label;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
@@ -90,6 +92,19 @@ public class CommonController implements Initializable {
         sidebarBoxSet("schedule");
     }
     @FXML
+    void teacherButtonClick(MouseEvent event) {
+        System.out.println("teacher button clicked");
+        FXMLLoader loader = new FXMLLoader();
+        loader.setLocation(getClass().getResource("teacherPanel.fxml"));
+        try {
+            HBox page=loader.load();
+            layout.setCenter(page);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        sidebarBoxSet("teacher");
+    }
+    @FXML
     void ariseButtonClicked(MouseEvent event) {
         AnimatedClipWindow a= new AnimatedClipWindow();
         Thread b= new Thread(a::run);
@@ -103,6 +118,8 @@ public class CommonController implements Initializable {
     @FXML
     private Label profileName;
     @FXML
+    private MenuItem logoutButton;
+    @FXML
     private HBox chatsBox;
     @FXML
     private HBox askBox;
@@ -115,6 +132,8 @@ public class CommonController implements Initializable {
     @FXML
     private HBox scheduleBox;
     @FXML
+    private HBox teacherBox;
+    @FXML
     private HBox currentBox;
     @FXML
     private BorderPane layout;
@@ -124,7 +143,7 @@ public class CommonController implements Initializable {
     }
     //In the sidebar, the box that is currently selected will have a different style class
     public void sidebarBoxSet(String text) {
-        List<HBox> sidebarBoxes = List.of(coursesBox, askBox, chatsBox, classroomBox, dashboardBox, scheduleBox);
+        List<HBox> sidebarBoxes = List.of(coursesBox, askBox, chatsBox, classroomBox, dashboardBox, scheduleBox, teacherBox);
         for (HBox box : sidebarBoxes) {
             box.getStyleClass().remove("sidebarcontainer");
         }
@@ -145,6 +164,9 @@ public class CommonController implements Initializable {
         }
         if(text.equals("schedule")) {
             scheduleBox.getStyleClass().add("sidebarcontainer");
+        }
+        if(text.equals("teacher")) {
+            teacherBox.getStyleClass().add("sidebarcontainer");
         }
 
     }
@@ -195,6 +217,16 @@ public class CommonController implements Initializable {
         }
     }
 
+    @FXML
+    private void logoutButtonClick(ActionEvent event) {
+        System.out.println("Logout button clicked");
+        try {
+            Router.routToLogin();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
 
     @FXML
     Label askButton;
@@ -209,6 +241,8 @@ public class CommonController implements Initializable {
     @FXML
     Label scheduleButton;
     @FXML
+    Label teacherButton;
+    @FXML
     VBox sideBar;
     ArrayList<Label> labels ;
 
@@ -222,6 +256,7 @@ public class CommonController implements Initializable {
         classroomBox.getChildren().add(classroomButton);
         dashboardBox.getChildren().add(dashboardButton);
         scheduleBox.getChildren().add(scheduleButton);
+        teacherBox.getChildren().add(teacherButton);
 
     }
     @FXML
@@ -233,6 +268,7 @@ public class CommonController implements Initializable {
         classroomBox.getChildren().remove(classroomButton);
         dashboardBox.getChildren().remove(dashboardButton);
         scheduleBox.getChildren().remove(scheduleButton);
+        teacherBox.getChildren().remove(teacherButton);
 
 
     }
@@ -265,6 +301,29 @@ public class CommonController implements Initializable {
         classroomBox.getChildren().remove(classroomButton);
         dashboardBox.getChildren().remove(dashboardButton);
         scheduleBox.getChildren().remove(scheduleButton);
+        teacherBox.getChildren().remove(teacherButton);
+
+
+        // if user is not teacher or admin, hide the teacher box
+        try {
+            if(!Router.requestValidate()) {
+                return;
+            }
+            User user = ServerHandler.getUser(SessionTracker.getSessionId());
+            if(user.getRole().equalsIgnoreCase("teacher") || user.getRole().equalsIgnoreCase("admin")) {
+                teacherBox.setVisible(true);
+                teacherBox.setManaged(true);
+            } else {
+                teacherBox.setVisible(false);
+                teacherBox.setManaged(false);
+            }
+        } catch (Exception e) {
+            if(e instanceof UnauthorizedAccessException) {
+                Router.routToLogin();
+                return;
+            }
+            e.printStackTrace();
+        }
 
     }
 }

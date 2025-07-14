@@ -5,6 +5,8 @@
 <?import javafx.geometry.Rectangle2D?>
 <?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.effect.Light.Distant?>
 <?import javafx.scene.effect.Lighting?>
@@ -83,17 +85,27 @@
                               <Image url="@../../../images/logo.png" />
                            </image>
                         </ImageView>
-                        <ImageView fx:id="idDropDown" fitHeight="6.0" fitWidth="12.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../../../images/arrow.png" />
-                           </image>
-                           <viewport>
-                              <Rectangle2D />
-                           </viewport>
-                           <HBox.margin>
-                              <Insets right="10.0" />
-                           </HBox.margin>
-                        </ImageView>
+                        <StackPane prefHeight="94.0" prefWidth="69.0">
+                           <children>
+                              <ImageView fx:id="idDropDown" fitHeight="6.0" fitWidth="12.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../../../images/arrow.png" />
+                                 </image>
+                                 <viewport>
+                                    <Rectangle2D />
+                                 </viewport>
+                              </ImageView>
+                              <MenuButton mnemonicParsing="false" prefHeight="42.0" prefWidth="49.0" style="-fx-background-color: transparent;" textFill="WHITE">
+                                <items>
+                                  <MenuItem mnemonicParsing="false" text="Profile" />
+                                  <MenuItem fx:id="logoutButton" mnemonicParsing="false" onAction="#logoutButtonClick" text="Logout" />
+                                </items>
+                                 <StackPane.margin>
+                                    <Insets right="5.0" />
+                                 </StackPane.margin>
+                              </MenuButton>
+                           </children>
+                        </StackPane>
                      </children>
                   </HBox>
                   <VBox alignment="CENTER" prefHeight="94.0" prefWidth="17.0" spacing="10.0">
@@ -204,6 +216,20 @@
                      </image>
                   </ImageView>
                   <Label fx:id="chatsButton" contentDisplay="CENTER" onMouseClicked="#chatsButtonClick" prefHeight="30.0" prefWidth="85.0" styleClass="text" text="Chats" textFill="WHITE" HBox.hgrow="ALWAYS">
+                     <font>
+                        <Font name="Arial" size="14.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
+            <HBox fx:id="teacherBox" alignment="CENTER" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="44.0" prefWidth="160.0" spacing="10.0">
+               <children>
+                  <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../images/ct.png" />
+                     </image>
+                  </ImageView>
+                  <Label fx:id="teacherButton" contentDisplay="CENTER" onMouseClicked="#teacherButtonClick" prefHeight="30.0" prefWidth="85.0" styleClass="text" text="Teacher" textFill="WHITE" HBox.hgrow="ALWAYS">
                      <font>
                         <Font name="Arial" size="14.0" />
                      </font>

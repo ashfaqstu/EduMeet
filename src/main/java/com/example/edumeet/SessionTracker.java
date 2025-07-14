@@ -62,5 +62,6 @@ public class SessionTracker {
     }
     public static void clearSession() {
         sessionId = null;
+        setSessionId("");
     }
 }

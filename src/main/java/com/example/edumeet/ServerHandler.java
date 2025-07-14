@@ -384,7 +384,7 @@ public class ServerHandler {
     }
 
     public static String createCourse(String sessionId, Course course) throws UnauthorizedAccessException, RuntimeException {
-        return createCourse(sessionId, course.getCourseName(), course.getCourseCode(), "Sessional", course.getCourseYear(), course.getCourseMonth());
+        return createCourse(sessionId, course.getCourseName(), course.getCourseCode(), course.getCourseType(), course.getCourseYear(), course.getCourseMonth());
     }
 
 

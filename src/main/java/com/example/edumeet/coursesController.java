@@ -65,18 +65,21 @@ public class coursesController implements Initializable, CoursesEventHandler {
         // Create a Course object for each iteration or dynamically set it
         String sessionId = SessionTracker.getSessionId();
         System.out.println(sessionId);
-        if (sessionId == null) {
-            try {
-                javafx.scene.Parent loginPane = FXMLLoader.load(getClass().getResource("login.fxml"));
-                Scene scene = new Scene(loginPane);
-                // Apply the login stylesheet if needed
-                // scene.getStylesheets().add(getClass().getResource("/css/Login.css").toExternalForm());
-                getPrimaryStage().setScene(scene);
-                getPrimaryStage().show();
+        // if (sessionId == null) {
+        //     try {
+        //         javafx.scene.Parent loginPane = FXMLLoader.load(getClass().getResource("login.fxml"));
+        //         Scene scene = new Scene(loginPane);
+        //         // Apply the login stylesheet if needed
+        //         // scene.getStylesheets().add(getClass().getResource("/css/Login.css").toExternalForm());
+        //         getPrimaryStage().setScene(scene);
+        //         getPrimaryStage().show();
                 
-            } catch (IOException ie) {
-                throw new RuntimeException("Unable to load login page", ie);
-            }
+        //     } catch (IOException ie) {
+        //         throw new RuntimeException("Unable to load login page", ie);
+        //     }
+        //     return;
+        // }
+        if(!Router.requestValidate()) {
             return;
         }
         List<Course> courses;
@@ -86,20 +89,23 @@ public class coursesController implements Initializable, CoursesEventHandler {
         }catch(UnauthorizedAccessException e){
             System.out.println("Unauthorized access. Please log in again.");
             // Clear the invalid session
-            SessionTracker.clearSession();
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("login.fxml"));
-            try {
-                Parent root = loader.load();
-                Scene scene = new Scene(root);
-                Stage primaryStage = App.getPrimaryStage();
-                primaryStage.setScene(scene);
-                primaryStage.show();
-            } catch (IOException ex) {
-                ex.printStackTrace();
-            }
+            // SessionTracker.clearSession();
+            // FXMLLoader loader = new FXMLLoader(getClass().getResource("login.fxml"));
+            // try {
+            //     Parent root = loader.load();
+            //     Scene scene = new Scene(root);
+            //     Stage primaryStage = App.getPrimaryStage();
+            //     primaryStage.setScene(scene);
+            //     primaryStage.show();
+            // } catch (IOException ex) {
+            //     ex.printStackTrace();
+            // }
+
+            Router.routToLogin();
             return;
             
         } catch (RuntimeException e) {
+            Router.routToLogin();
             System.out.println("Error fetching courses: " + e.getMessage());
             return;
         }

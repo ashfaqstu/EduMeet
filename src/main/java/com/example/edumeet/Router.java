@@ -11,6 +11,7 @@ import javafx.stage.Stage;
 
 public class Router {
     public static void routToLogin() {
+        SessionTracker.clearSession();
         FXMLLoader loader = new FXMLLoader(Router.class.getResource("login.fxml"));
         try {
             Parent root = loader.load();
