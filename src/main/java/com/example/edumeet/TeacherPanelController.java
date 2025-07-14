@@ -1,0 +1,51 @@
+package com.example.edumeet;
+
+import java.io.IOException;
+import java.net.URL;
+import java.util.ResourceBundle;
+
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+
+public class TeacherPanelController implements Initializable{
+    @FXML
+    private VBox teacherContent;
+    @FXML 
+    private Button addCoursesButton;
+
+    @FXML
+    private void addCoursesButtonClick() {
+        System.out.println("Add Courses button clicked");
+        // Handle the button click event
+        loadAddCourses();
+    }
+    
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        // TODO Auto-generated method stub
+        loadAddCourses();
+        System.out.println("TeacherPanelController initialized");
+    }
+
+
+    TeacherAddCoursesController loadAddCourses() {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("teacherAddCourses.fxml"));
+        try {
+            AnchorPane page = loader.load();
+            TeacherAddCoursesController controller = loader.getController();
+            controller.setParentController(this);
+            teacherContent.getChildren().clear();
+            teacherContent.getChildren().setAll(page);
+            return controller;
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+}

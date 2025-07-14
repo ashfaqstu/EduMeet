@@ -6,6 +6,7 @@ public class Course {
     private String courseId;
     private String courseName;
     private String courseCode;
+    private String courseType; 
     private String courseMonth;
     private String courseYear;
     private List<Lesson> lessons;
@@ -28,6 +29,9 @@ public class Course {
     public String getCourseCode() {
         return courseCode;
     }
+    public String getCourseType() {
+        return courseType; // Assuming a default type, can be modified as needed
+    }
 
     public void setCourseId(String courseId) {
         this.courseId = courseId;
@@ -39,6 +43,9 @@ public class Course {
 
     public void setCourseCode(String courseCode) {
         this.courseCode = courseCode;
+    }
+    public void setCourseType(String courseType) {
+        this.courseType = courseType;
     }
 
     public String getCourseMonth() {

@@ -48,7 +48,7 @@
                   <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                </padding>
             </HBox>
-            <ScrollPane hbarPolicy="NEVER" vbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+            <ScrollPane hbarPolicy="NEVER" minHeight="0.0" vbarPolicy="NEVER" VBox.vgrow="ALWAYS">
                <content>
                   <VBox fx:id="cardPane" maxWidth="1.7976931348623157E308" prefHeight="541.0" prefWidth="1246.0" spacing="10.0">
                      <children>

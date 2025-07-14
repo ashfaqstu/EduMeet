@@ -202,6 +202,20 @@
                   </Label>
                </children>
             </HBox>
+            <HBox fx:id="teacherBox" alignment="CENTER" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="44.0" prefWidth="160.0" spacing="10.0">
+               <children>
+                  <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../images/ct.png" />
+                     </image>
+                  </ImageView>
+                  <Label fx:id="teacherButton" contentDisplay="CENTER" onMouseClicked="#teacherButtonClick" prefHeight="30.0" prefWidth="85.0" styleClass="text" text="Teacher" textFill="WHITE" HBox.hgrow="ALWAYS">
+                     <font>
+                        <Font name="Arial" size="14.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
          </children>
          <padding>
             <Insets left="10.0" right="10.0" />

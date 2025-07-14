@@ -42,7 +42,7 @@
       </HBox>
       <HBox fx:id="dropBox" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" spacing="10.0" styleClass="titleBar">
          <children>
-            <Text fx:id="lessonSummary" boundsType="LOGICAL_VERTICAL_CENTER" fill="WHITE" nodeOrientation="LEFT_TO_RIGHT" strokeType="OUTSIDE" strokeWidth="0.0" text="Summary" wrappingWidth="537.8666152954102" />
+            <Text fx:id="lessonSummary" boundsType="LOGICAL_VERTICAL_CENTER" fill="WHITE" nodeOrientation="LEFT_TO_RIGHT" strokeType="OUTSIDE" strokeWidth="0.0" text="Summary" textAlignment="JUSTIFY" wrappingWidth="537.8666152954102" />
             <Pane prefHeight="200.0" prefWidth="139.0" HBox.hgrow="ALWAYS" />
             <MediaView fx:id="video" fitHeight="200.0" fitWidth="300.0" preserveRatio="false" />
          </children>
