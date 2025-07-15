@@ -73,13 +73,19 @@ public class CommonController implements Initializable {
 
     @FXML
     void dashboardButtonClick(MouseEvent event) {
+//        FXMLLoader loader = new FXMLLoader(getClass().getResource("ide_layout.fxml"));
+//        Scene scene = new Scene(loader.load());
+//        primaryStage.setScene(scene);
+//        primaryStage.setTitle("Retro CRT IDE");
+//        primaryStage.show();
+
         System.out.println("Dashboard button clicked");
 
         FXMLLoader loader = new FXMLLoader();
-        loader.setLocation(getClass().getResource("dashboard.fxml"));
+        loader.setLocation(getClass().getResource("ide_layout.fxml"));
         sidebarBoxSet("dashboard");
         try {
-            AnchorPane page=loader.load();
+            BorderPane page=loader.load();
             layout.setCenter(page);
         } catch (IOException e) {
             throw new RuntimeException(e);
