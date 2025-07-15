@@ -15,6 +15,8 @@ module com.example.edumeet {
     requires javafx.graphics;
     requires flexmark;
     requires javafx.web;
+    requires org.fife.RSyntaxTextArea;
+    requires javafx.swing;
 
 
     exports com.example.edumeet;
