@@ -145,7 +145,7 @@
                         <Image url="@../../../images/dash.png" />
                      </image>
                   </ImageView>
-                  <Label fx:id="dashboardButton" contentDisplay="CENTER" onMouseClicked="#dashboardButtonClick" prefHeight="30.0" prefWidth="85.0" styleClass="text" text="Dashboard" textFill="WHITE" HBox.hgrow="ALWAYS">
+                  <Label fx:id="dashboardButton" contentDisplay="CENTER" onMouseClicked="#dashboardButtonClick" prefHeight="30.0" prefWidth="85.0" styleClass="text" text="Lavender" textFill="WHITE" HBox.hgrow="ALWAYS">
                      <font>
                         <Font name="Arial" size="14.0" />
                      </font>
