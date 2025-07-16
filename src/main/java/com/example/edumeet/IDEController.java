@@ -59,7 +59,7 @@ public class IDEController {
         panel.add(editor);
 
         JScrollPane scrollPane = new JScrollPane(panel);
-        scrollPane.setPreferredSize(new java.awt.Dimension(800, 600));
+
         swingNode.setContent(scrollPane);
     }
 

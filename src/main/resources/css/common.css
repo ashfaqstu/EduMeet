@@ -4,7 +4,10 @@
   -fx-alignment: CENTER;
  
 }
-.text:hover{
+.matrixDisplay{
+    -fx-background-radius: 40;
+}
+.Sidetext:hover{
     -fx-text-fill: #b922c7;
     -fx-font-weight: bold;
 }

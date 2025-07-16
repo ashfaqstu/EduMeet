@@ -44,10 +44,6 @@
         <Button fx:id="runButton" text="Run" />
     </right>
    <center>
-      <ScrollPane BorderPane.alignment="CENTER">
-         <content>
-            <SwingNode fx:id="editorSwingNode" />
-         </content>
-      </ScrollPane>
+      <SwingNode fx:id="editorSwingNode" BorderPane.alignment="TOP_LEFT" />
    </center>
 </BorderPane>
