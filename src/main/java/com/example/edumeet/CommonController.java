@@ -12,6 +12,7 @@ import javafx.scene.control.MenuItem;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
 import javafx.scene.shape.Circle;
@@ -23,6 +24,7 @@ import java.util.List;
 import java.util.ResourceBundle;
 
 import com.example.edumeet.models.*;
+import javafx.scene.shape.Rectangle;
 
 import static com.example.edumeet.App.getPrimaryStage;
 
@@ -73,13 +75,19 @@ public class CommonController implements Initializable {
 
     @FXML
     void dashboardButtonClick(MouseEvent event) {
+//        FXMLLoader loader = new FXMLLoader(getClass().getResource("ide_layout.fxml"));
+//        Scene scene = new Scene(loader.load());
+//        primaryStage.setScene(scene);
+//        primaryStage.setTitle("Retro CRT IDE");
+//        primaryStage.show();
+
         System.out.println("Dashboard button clicked");
 
         FXMLLoader loader = new FXMLLoader();
-        loader.setLocation(getClass().getResource("dashboard.fxml"));
+        loader.setLocation(getClass().getResource("ide_layout.fxml"));
         sidebarBoxSet("dashboard");
         try {
-            AnchorPane page=loader.load();
+            BorderPane page=loader.load();
             layout.setCenter(page);
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -272,6 +280,20 @@ public class CommonController implements Initializable {
 
 
     }
+    //MatrixDisplay
+    @FXML private TextField inputField;  // The text field to accept user input
+    private DotMatrixDinoController dotMatrixDinoController;
+    @FXML private HBox matrixDisplay; // The rectangle representing the dot matrix display
+
+    private void handleTextInput(String text) {
+        dotMatrixDinoController.updateBannerText(text);  // Send the text to DotMatrixDinoController for display
+    }
+    @FXML
+    private void inputRealTime(KeyEvent e){
+        handleTextInput(inputField.getText());
+    }
+    @FXML
+    private StackPane Top;
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         try{
@@ -283,6 +305,21 @@ public class CommonController implements Initializable {
             e.printStackTrace();
             profileName.setText("Guest");
         }
+        //clipping the layout to a rectangle with rounded corners
+        Rectangle clip = new Rectangle(layout.getLayoutX(), layout.getLayoutY(), 1440, 800);
+        System.out.println(layout.getWidth()+" "+layout.getHeight());
+        clip.setArcWidth(40);
+        clip.setArcHeight(40);
+        layout.setStyle("-fx-background-color: transparent;");
+        Top.setStyle("-fx-fill: transparent;");
+        //layout.setClip(clip);
+
+
+        dotMatrixDinoController = new DotMatrixDinoController();
+        matrixDisplay.getChildren().add(dotMatrixDinoController.getCanvas());
+        inputField.setOnAction(e -> handleTextInput(inputField.getText()));
+
+
         FXMLLoader loader = new FXMLLoader();
         loader.setLocation(getClass().getResource("courses.fxml"));
 

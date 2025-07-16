@@ -29,15 +29,20 @@ public class App extends Application {
     public void start(Stage primaryStage) {
         primaryStages = primaryStage;
         try {
+
             // FXMLLoader loader = new FXMLLoader(getClass().getResource("common.fxml"));
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("login.fxml"));
-            Parent root = loader.load();
-            Scene scene = new Scene(root);
-            // scene.getStylesheets().add(getClass().getResource("/css/Login.css").toExternalForm());
+//            FXMLLoader loader = new FXMLLoader(getClass().getResource("login.fxml"));
+//            Parent root = loader.load();
+//            Scene scene = new Scene(root);
+//            // scene.getStylesheets().add(getClass().getResource("/css/Login.css").toExternalForm());
             primaryStage.setTitle("EduMeet Application");
             primaryStage.centerOnScreen();
             primaryStage.setResizable(false); // Disable window resizing
             primaryStage.initStyle(StageStyle.UNDECORATED); // Remove window decorations
+//            Rectangle clip = new Rectangle(0, 0, 1144, 940);
+//            clip.setArcWidth(40);  // Radius of 20 for rounded corners
+//            clip.setArcHeight(40); // Radius of 20 for rounded corners
+//            scene.setClip(clip);  // Set the canvas clip
             Router.routToCommon();
             // FXMLLoader loader = new FXMLLoader(getClass().getResource("common.fxml"));
             // // FXMLLoader loader = new FXMLLoader(getClass().getResource("login.fxml"));

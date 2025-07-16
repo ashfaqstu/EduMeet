@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.embed.swing.SwingNode?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="478.0" prefWidth="710.0" stylesheets="@../../../css/ide.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.IDEController">
+    <!-- Menu Bar -->
+    <top>
+        <MenuBar>
+            <Menu text="File">
+                <MenuItem fx:id="newItem" text="New" />
+                <MenuItem fx:id="openItem" text="Open" />
+                <MenuItem fx:id="saveItem" text="Save" />
+            </Menu>
+        </MenuBar>
+    </top>
+
+    <!-- Output console -->
+    <bottom>
+      <VBox>
+         <children>
+            <ScrollPane hbarPolicy="NEVER" vbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+               <content>
+                  <VBox>
+                     <children>
+                          <TextArea fx:id="outputConsole" editable="false" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="74.0" prefWidth="625.0" styleClass="text-area" wrapText="true" VBox.vgrow="ALWAYS" />
+                     </children>
+                  </VBox>
+               </content>
+            </ScrollPane>
+         </children>
+      </VBox>
+    </bottom>
+
+    <!-- Run button -->
+    <right>
+        <Button fx:id="runButton" text="Run" />
+    </right>
+   <center>
+      <SwingNode fx:id="editorSwingNode" BorderPane.alignment="TOP_LEFT" />
+   </center>
+</BorderPane>

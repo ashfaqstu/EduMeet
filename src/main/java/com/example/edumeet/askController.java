@@ -61,7 +61,7 @@ public class askController implements Initializable,askHandling {
             String b;
             if(responseList.size()!=0) b=in+ "\n the followings are past convo so do current prompt by reading the context but dont say the text to provide the context\n " + a;
             else b=in+"";
-            b += "Try to answer in short but if i say details then you will answer me in details and reply casusally";
+            b += " \nTry to answer in short but if i say details then you will answer me in details and reply casusally";
             promptedBoxInsert(in);
             System.out.println(b);
             GenerateTextFromTextInput resopnse = new GenerateTextFromTextInput(this,b);
