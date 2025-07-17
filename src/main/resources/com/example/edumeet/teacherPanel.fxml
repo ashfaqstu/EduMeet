@@ -1,21 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
 
-<HBox prefHeight="345.0" prefWidth="609.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.TeacherPanelController">
-   <children>
-      <VBox prefHeight="346.0" prefWidth="130.0">
+<BorderPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.TeacherPanelController">
+   <left>
+      <VBox prefHeight="346.0" prefWidth="130.0" BorderPane.alignment="CENTER">
          <children>
             <Button fx:id="addCoursesButton" mnemonicParsing="false" onMouseClicked="#addCoursesButtonClick" prefHeight="26.0" prefWidth="205.0" text="Add Courses" />
-            <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="170.0" text="Add Lessons" />
+            <Button fx:id="addLessonsButton" mnemonicParsing="false" onMouseClicked="#addLessonsButtonClick" prefHeight="26.0" prefWidth="170.0" text="Add &amp; Edit Lessons" />
             <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="212.0" text="Make ExamScript" textAlignment="CENTER" />
-            <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="166.0" text="Enroll Requests" />
+            <Button mnemonicParsing="false" onMouseClicked="#enrollRequestsButtonClick" prefHeight="26.0" prefWidth="166.0" text="Enroll Requests" />
             <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="162.0" text="Button" />
             <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="145.0" text="Button" />
          </children>
       </VBox>
-      <VBox fx:id="teacherContent" prefHeight="346.0" prefWidth="482.0" />
-   </children>
-</HBox>
+   </left>
+   <center>
+      <ScrollPane fitToWidth="true" BorderPane.alignment="CENTER">
+         <content>
+            <VBox fx:id="teacherContent" prefWidth="0.0" />
+         </content>
+      </ScrollPane>
+   </center>
+</BorderPane>

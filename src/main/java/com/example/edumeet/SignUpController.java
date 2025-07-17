@@ -61,6 +61,10 @@ public class SignUpController implements javafx.fxml.Initializable {
             e.printStackTrace();
             errMessage.setText("An error occurred while processing your request.");
             return;
+        }catch (CouldNotConnectToServer e) {
+            e.printStackTrace();
+            errMessage.setText("Could not connect to server. Please try again later.");
+            return;
         }
     }
     public String getUserName() {

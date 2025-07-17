@@ -39,11 +39,13 @@ public class TeacherAddCoursesController implements Initializable {
         if(courseName.getText().isEmpty() || courseCode.getText().isEmpty() ||
            courseType.getValue() == null || courseMonth.getValue() == null || courseYear.getValue() == null) {
             popUpMessage.setVisible(true);
+            popUpMessage.setManaged(true);
             popUpMessage.setText("Please fill all fields");
             popUpMessage.setStyle("-fx-text-fill: red;");
             return;
         }
         popUpMessage.setVisible(false);
+        popUpMessage.setManaged(false);
         String courseNameData = courseName.getText();
         String courseCodeData = courseCode.getText();
         String courseTypeData = courseType.getValue();
@@ -63,6 +65,7 @@ public class TeacherAddCoursesController implements Initializable {
             TeacherAddCoursesController newController = parentController.loadAddCourses();
             System.out.println("came here");
             newController.popUpMessage.setVisible(true);
+            newController.popUpMessage.setManaged(true);
             newController.popUpMessage.setStyle("-fx-text-fill: green;");
             newController.popUpMessage.setText("Course created successfully!");
 
@@ -72,6 +75,7 @@ public class TeacherAddCoursesController implements Initializable {
                 return;
             }
             popUpMessage.setVisible(true);
+            popUpMessage.setManaged(true);
             popUpMessage.setStyle("-fx-text-fill: red;");
             popUpMessage.setText("Error creating course: " + e.getMessage());
             e.printStackTrace();
@@ -96,6 +100,7 @@ public class TeacherAddCoursesController implements Initializable {
         System.out.println("TeacherAddCoursesController initialized");
 
         popUpMessage.setVisible(false);
+        popUpMessage.setManaged(false);
 
         // Populate courseType, courseMonth, and courseYear with appropriate values
         courseType.getItems().addAll("Theory", "Sessional");

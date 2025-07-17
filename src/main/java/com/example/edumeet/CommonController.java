@@ -105,7 +105,7 @@ public class CommonController implements Initializable {
         FXMLLoader loader = new FXMLLoader();
         loader.setLocation(getClass().getResource("teacherPanel.fxml"));
         try {
-            HBox page=loader.load();
+            BorderPane page=loader.load();
             layout.setCenter(page);
         } catch (IOException e) {
             throw new RuntimeException(e);

@@ -115,9 +115,11 @@ public class LoginController implements Initializable {
             field.setVisible(true);
             setErrorMessage(e.getMessage());
             e.printStackTrace();
+        }catch (CouldNotConnectToServer e) {
+            System.out.println("Could not connect to server: " + e.getMessage());
+            field.setVisible(true);
+            setErrorMessage("Could not connect to server. Please try again later.");
         }
-        
-        
 
     }
 
