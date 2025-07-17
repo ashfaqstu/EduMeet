@@ -5,6 +5,28 @@
     -fx-border-color:  #c42dff, #6b1b99, #6b1b99, #6b1b99;
     -fx-effect: dropshadow(gaussian, #000000, 20, 0.1, 5, 5);
 }
+.button{
+    -fx-background-radius: 60;
+    -fx-background-color: #7a2476;
+    -fx-text-fill: #191417;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-padding: 5px 5px;
+    -fx-border-radius: 60;
+    -fx-transition: all 0.3s ease-in-out;
+}
+/* Animation keyframes for floating effect */
+
+.button:hover{
+    -fx-background-radius: 60;
+    -fx-background-color: #451a79;
+    -fx-text-fill: #792475;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-padding: 5px 5px;
+    -fx-border-radius: 60;
+
+}
 
 .rounded-rectangle{
     -fx-border-radius: 50px;

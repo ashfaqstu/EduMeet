@@ -10,26 +10,26 @@
 
 <StackPane alignment="BOTTOM_CENTER" prefWidth="458.0" stylesheets="@../../../css/coursesCard.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.CoursesCardAllController">
    <children>
-      <VBox fx:id="courseCard" maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="185.0" prefWidth="351.0" styleClass="containerBackground" stylesheets="@../../../css/coursesCard.css">
+      <VBox fx:id="courseCard" maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="130.0" prefWidth="458.0" styleClass="containerBackground" stylesheets="@../../../css/coursesCard.css">
          <children>
-            <AnchorPane prefHeight="118.0" prefWidth="458.0">
+            <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="84.0" prefWidth="458.0">
                <children>
-                  <Label fx:id="courseCode" layoutX="63.0" layoutY="40.0" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="45.0" prefWidth="170.0" text="CSE 107" textFill="#faebf4">
+                  <Label fx:id="courseCode" layoutX="63.0" layoutY="14.0" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="45.0" prefWidth="170.0" text="CSE 107" textFill="#faebf4">
                      <font>
                         <Font name="Arial Black" size="37.0" />
                      </font>
                   </Label>
-                  <Label fx:id="courseName" layoutX="63.0" layoutY="90.4000015258789" text="Object Oriented Programming" textFill="#b9abb4">
+                  <Label fx:id="courseName" layoutX="63.0" layoutY="59.0" maxHeight="-Infinity" minHeight="-Infinity" text="Object Oriented Programming" textFill="#b9abb4">
                      <font>
                         <Font name="Arial Unicode MS" size="14.0" />
                      </font>
                   </Label>
-                  <Label fx:id="month" alignment="CENTER_RIGHT" layoutX="268.0" layoutY="19.0" prefHeight="55.0" prefWidth="138.0" text="JAN" textAlignment="CENTER" textFill="#c130bc96">
+                  <Label fx:id="month" alignment="CENTER_RIGHT" layoutX="268.0" layoutY="9.0" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="55.0" prefWidth="138.0" text="JAN" textAlignment="CENTER" textFill="#c130bc96">
                      <font>
                         <Font name="Arial Black" size="37.0" />
                      </font>
                   </Label>
-                  <Label fx:id="year" layoutX="337.0" layoutY="59.0" prefHeight="32.0" prefWidth="71.0" text="2 0 2 5" textFill="#731fd996">
+                  <Label fx:id="year" layoutX="337.0" layoutY="48.0" prefHeight="32.0" prefWidth="71.0" text="2 0 2 5" textFill="#731fd996">
                      <font>
                         <Font name="Arial Unicode MS" size="22.0" />
                      </font>
@@ -38,17 +38,20 @@
             </AnchorPane>
             <StackPane maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="35.0" prefWidth="462.0">
                <children>
-                  <StackPane alignment="CENTER_LEFT" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="66.0" prefWidth="346.0">
+                  <StackPane alignment="CENTER_LEFT" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="32.0" prefWidth="346.0">
                      <children>
-                        <Button mnemonicParsing="false" onMouseClicked="#enrollButtonClicked" prefHeight="40.0" prefWidth="130.0" text="Enroll" />
-                        <Button mnemonicParsing="false" onMouseClicked="#unenrollButtonClicked" prefHeight="40.0" prefWidth="130.0" text="Unenroll">
+                        <Button fx:id="enrollButton" maxHeight="-Infinity" mnemonicParsing="false" onMouseClicked="#enrollButtonClicked" prefHeight="30.0" prefWidth="148.0" text="Enroll">
                            <StackPane.margin>
-                              <Insets left="150.0" />
+                              <Insets right="10.0" />
+                           </StackPane.margin></Button>
+                        <Button fx:id="cancelButton" maxHeight="-Infinity" mnemonicParsing="false" onMouseClicked="#unenrollButtonClicked" prefHeight="30.0" prefWidth="152.0" text="Cancel">
+                           <StackPane.margin>
+                              <Insets left="200.0" />
                            </StackPane.margin>
                         </Button>
                      </children>
                      <StackPane.margin>
-                        <Insets top="10.0" />
+                        <Insets />
                      </StackPane.margin>
                   </StackPane>
                </children>

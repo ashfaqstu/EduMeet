@@ -2,6 +2,7 @@ package com.example.edumeet;
 
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -48,7 +49,31 @@ public class CoursesCardAllController extends coursesController implements Initi
     
 
     //Button Handling
-    
+    @FXML
+    public void initialize(URL location, ResourceBundle resources) {
+        initializeButtonAnimations();
+        // Image gifImage = new Image("D:\\Javafx\\f\\EduMeet\\src\\main\\resources\\images\\exam.gif");
+        // Image gifImage = new Image("D:\\UserRagib\\Works\\Programming\\CSE108\\javafx_project\\project\\Online_edu_platform\\edumeetClient\\EduMeet\\src\\main\\resources\\images\\exam.gif");
+    }
+    @FXML
+    private Button enrollButton, cancelButton;
+
+    // Add animation to buttons after initialization
+    @FXML
+    private void initializeButtonAnimations() {
+        addButtonHoverAnimation(enrollButton);
+        addButtonHoverAnimation(cancelButton);
+    }
+
+    private void addButtonHoverAnimation(Button button) {
+        button.setOnMouseEntered(e -> {
+            button.setRotate(6);
+
+        });
+        button.setOnMouseExited(e -> {
+            button.setRotate(0);
+        });
+    }
     
     @FXML
     public void enrollButtonClicked(MouseEvent event) {
@@ -84,11 +109,5 @@ public class CoursesCardAllController extends coursesController implements Initi
 
 
 
-    @Override
-    public void initialize(URL location, ResourceBundle resources) {
 
-        // Image gifImage = new Image("D:\\Javafx\\f\\EduMeet\\src\\main\\resources\\images\\exam.gif");
-        // Image gifImage = new Image("D:\\UserRagib\\Works\\Programming\\CSE108\\javafx_project\\project\\Online_edu_platform\\edumeetClient\\EduMeet\\src\\main\\resources\\images\\exam.gif");
-
-    }
 }
