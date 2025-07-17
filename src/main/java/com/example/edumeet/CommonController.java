@@ -313,8 +313,7 @@ public class CommonController implements Initializable {
         layout.setStyle("-fx-background-color: transparent;");
         Top.setStyle("-fx-fill: transparent;");
         //layout.setClip(clip);
-
-
+       // sideBar.setEffect(null);
         dotMatrixDinoController = new DotMatrixDinoController();
         matrixDisplay.getChildren().add(dotMatrixDinoController.getCanvas());
         inputField.setOnAction(e -> handleTextInput(inputField.getText()));

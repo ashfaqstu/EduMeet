@@ -1,10 +1,24 @@
 .containerBackground{
     -fx-background-radius: 60;
-    -fx-background-color:#191417;
+    -fx-background-color: transparent;
     -fx-border-radius: 60;
     -fx-border-color:  #c42dff, #6b1b99, #6b1b99, #6b1b99;
     -fx-effect: dropshadow(gaussian, #000000, 20, 0.1, 5, 5);
 }
+
+.stack-pane-background {
+    -fx-background-color: #191417; /* Set background color to Tomato */
+    -fx-background-radius: 60;
+    -fx-effect: dropshadow(gaussian, #191417, 20, 0.1, 8, 8);
+    -fx-effect: dropshadow(gaussian, #000000, 10, 0.1, 4, 4);
+}
+.stack-pane-background2{
+    -fx-background-color: #fff3ff; /* Set background color to Tomato */
+    -fx-background-radius: 60;
+    -fx-effect: dropshadow(gaussian, #191417, 20, 0.1, 8, 8);
+    -fx-effect: dropshadow(gaussian, #000000, 10, 0.1, 4, 4);
+}
+
 .button{
     -fx-background-radius: 60;
     -fx-background-color: #7a2476;
