@@ -10,6 +10,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import org.json.JSONObject;
@@ -31,6 +32,15 @@ public class LoginController implements Initializable {
     private AnchorPane field;
     @FXML
     private TextField userPassField;
+
+ //Connect
+    @FXML
+    private TextField ipAddress;
+    @FXML
+    private void connectClicked(MouseEvent event) {
+        System.out.println("Connect clicked");
+    }
+
     @FXML
     public void setErrorMessage(String message) {
         g.setText(message);

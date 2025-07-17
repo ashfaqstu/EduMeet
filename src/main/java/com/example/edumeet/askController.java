@@ -61,7 +61,7 @@ public class askController implements Initializable,askHandling {
             String b;
             if(responseList.size()!=0) b=in+ "\n the followings are past convo so do current prompt by reading the context but dont say the text to provide the context\n " + a;
             else b=in+"";
-            b += " \nTry to answer in short but if i say details then you will answer me in details and reply casusally";
+            //b += " \nTry to answer in short but if i say details then you will answer me in details and reply casusally";
             promptedBoxInsert(in);
             System.out.println(b);
             GenerateTextFromTextInput resopnse = new GenerateTextFromTextInput(this,b);
@@ -115,8 +115,10 @@ void promptedBoxInsert(String Text) throws IOException {
     public void responseBoxInsert(String Text) throws IOException {
         FXMLLoader promptLoader = new FXMLLoader(getClass().getResource("response.fxml"));
         VBox node = promptLoader.load();
+
         addToResponseList("convo "+Text);
         response controller = promptLoader.getController();
+        controller.redirectScroll(scrollPaned);
         controller.setPromptedText(Text);
         responseBox.getChildren().add(node);
         scrollPaned.setVvalue(1);

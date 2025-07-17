@@ -1,18 +1,104 @@
 package com.example.edumeet;
 
+import javafx.application.Platform;
+import javafx.concurrent.Worker;
 import javafx.fxml.FXML;
-import javafx.scene.control.TextArea;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.VBox;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.input.ScrollEvent;
 import javafx.scene.text.Text;
+import javafx.scene.web.WebEngine;
+import javafx.scene.web.WebView;
+
+import com.vladsch.flexmark.html.HtmlRenderer;
+import com.vladsch.flexmark.parser.Parser;
+
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 
 public class response {
 
+    //@FXML private Text    responseText;
+    @FXML private WebView webView;
 
-    @FXML
-    private Text responseText;
-    public void setPromptedText(String text) {
-        responseText.setText(text);
 
+    private Parser       parser;
+    private HtmlRenderer renderer;
+
+    private static final String TEMPLATE = loadTemplate();
+
+    private static String loadTemplate() {
+        try (InputStream in = response.class
+                .getResourceAsStream("template.html")) {
+            return new String(in.readAllBytes(), StandardCharsets.UTF_8);
+        } catch (Exception ex) {
+            throw new ExceptionInInitializerError("template.html not found: " + ex);
+        }
+    }
+
+
+
+    public void redirectScroll(ScrollPane scrollPane) {
+        webView.addEventFilter(ScrollEvent.SCROLL, e -> {
+            if (e.getDeltaY() == 0 && e.getDeltaX() == 0) return;     // nothing to do
+            double height   = scrollPane.getContent().getBoundsInLocal().getHeight();
+            double width    = scrollPane.getContent().getBoundsInLocal().getWidth();
+            double vDelta   = e.getDeltaY() / height;                 // normalize
+            double hDelta   = e.getDeltaX() / width;
+
+            /* Adjust the scroll bar values (clamped 0‥1) */
+            scrollPane.setVvalue(clamp(scrollPane.getVvalue() - vDelta));
+            scrollPane.setHvalue(clamp(scrollPane.getHvalue() - hDelta));
+            e.consume();                                              // stop WebView
+        });
+    }
+    private static double clamp(double v) { return Math.max(0, Math.min(1, v)); }
+    public void setPromptedText(String rawText) {
+
+
+        if (parser == null) {
+            parser   = Parser.builder().build();
+            renderer = HtmlRenderer.builder().escapeHtml(true).build();
+        }
+
+        //responseText.setText(rawText);
+
+
+        String htmlBody = renderer.render(parser.parse(rawText));
+        String htmlPage = TEMPLATE.replace("{{content}}", htmlBody);
+
+
+        webView.setMinSize(700, 20);
+        webView.setPrefSize(700, 20);
+        String cssUrl = response.class.getResource("robot.css").toExternalForm();   // NEW
+        webView.getEngine().setUserStyleSheetLocation(cssUrl);
+        WebEngine engine = webView.getEngine();
+        final boolean[] measured = { false };
+
+        engine.getLoadWorker().stateProperty().addListener((obs, oldS, newS) -> {
+            if (newS == Worker.State.SUCCEEDED && !measured[0]) {
+                measured[0] = true;
+                Platform.runLater(() -> {
+
+                    Object hObj = engine.executeScript(
+                            "document.documentElement.scrollHeight");
+                    double pageHeight = (hObj instanceof Number n)
+                            ? n.doubleValue()
+                            : 20;
+
+
+                    engine.loadContent("<html></html>");
+
+
+                    webView.setMinHeight(pageHeight);
+                    webView.setPrefHeight(pageHeight);
+
+                    Platform.runLater(
+                            () -> engine.loadContent(htmlPage, "text/html"));
+                });
+            }
+        });
+
+        /* 1st load */
+        Platform.runLater(() -> engine.loadContent(htmlPage, "text/html"));
     }
 }
