@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
@@ -10,6 +11,10 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.paint.LinearGradient?>
+<?import javafx.scene.paint.Stop?>
+<?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
@@ -37,14 +42,14 @@
             <Font size="13.0" />
          </font>
       </Label>
-      <Label fx:id="signupText" layoutX="514.0" layoutY="513.0" text="Don't have an account?">
+      <Label fx:id="signupText" layoutX="564.0" layoutY="721.0" text="Don't have an account?">
          <font>
             <Font size="19.0" />
          </font>
       </Label>
-      <Label fx:id="signUpButton" layoutX="721.0" layoutY="513.0" onMouseClicked="#routeSignUp" text="Sign Up" textFill="#e254ff">
+      <Label fx:id="signUpButton" layoutX="626.0" layoutY="749.0" onMouseClicked="#routeSignUp" text="Sign Up" textFill="#e254ff">
          <font>
-            <Font size="19.0" />
+            <Font name="System Bold" size="19.0" />
          </font>
       </Label>
       <AnchorPane fx:id="field" layoutX="526.0" layoutY="310.0" prefHeight="41.0" prefWidth="272.0">
@@ -67,5 +72,27 @@
             </Lighting>
          </effect>
       </Label>
+      <Circle fx:id="connectButton" fill="#f11fff" layoutX="568.0" layoutY="67.0" onMouseClicked="#connectClicked" radius="9.0" strokeType="INSIDE" strokeWidth="0.0">
+         <stroke>
+            <LinearGradient endX="1.0" endY="1.0">
+               <stops>
+                  <Stop>
+                     <color>
+                        <Color />
+                     </color>
+                  </Stop>
+                  <Stop offset="1.0">
+                     <color>
+                        <Color red="1.0" green="1.0" blue="1.0" />
+                     </color>
+                  </Stop>
+               </stops>
+            </LinearGradient>
+         </stroke>
+         <cursor>
+            <Cursor fx:constant="OPEN_HAND" />
+         </cursor>
+      </Circle>
+      <TextField fx:id="ipAddress" layoutX="581.0" layoutY="54.0" />
    </children>
 </AnchorPane>
