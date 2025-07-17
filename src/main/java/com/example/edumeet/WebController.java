@@ -39,7 +39,7 @@ public class WebController implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
 
-        Image ima = new Image("D:\\Javafx\\new\\src\\main\\resources\\images\\arise.png");
+        Image ima = new Image(getClass().getResource("/images/arise.png").toExternalForm());
         image.setImage(ima);
     }
 

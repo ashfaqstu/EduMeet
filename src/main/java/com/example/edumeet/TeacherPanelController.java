@@ -35,6 +35,13 @@ public class TeacherPanelController implements Initializable{
         loadAddLessons();
         System.out.println("loadAddLessons called");
     }
+    @FXML
+    private void enrollRequestsButtonClick() {
+        System.out.println("Enroll Requests button clicked");
+        // Handle the button click event
+        loadEnrollRequests();
+        System.out.println("loadEnrollRequests called");
+    }
 
     
     @Override
@@ -76,4 +83,18 @@ public class TeacherPanelController implements Initializable{
         return null;
     }
 
+    TeacherEnrollRequestsController loadEnrollRequests(){
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("teacherEnrollRequests.fxml"));
+        try {
+            VBox page = loader.load();
+            TeacherEnrollRequestsController controller = loader.getController();
+            controller.setParentController(this);
+            teacherContent.getChildren().clear();
+            teacherContent.getChildren().setAll(page);
+            return controller;
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
 }

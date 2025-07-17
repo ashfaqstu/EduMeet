@@ -37,7 +37,12 @@
                      <children>
                         <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" prefHeight="52.0" prefWidth="1298.0" spacing="10.0" styleClass="body-background">
                            <children>
-                              <Label text="My Courses" textFill="WHITE">
+                              <Label onMouseClicked="#myCoursesClicked" prefHeight="26.0" prefWidth="150.0" text="My Courses" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="16.0" />
+                                 </font>
+                              </Label>
+                              <Label onMouseClicked="#allCoursesClicked" prefHeight="26.0" prefWidth="162.0" text="All Courses" textFill="WHITE">
                                  <font>
                                     <Font name="System Bold" size="16.0" />
                                  </font>

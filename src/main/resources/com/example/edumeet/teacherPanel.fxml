@@ -10,9 +10,9 @@
       <VBox prefHeight="346.0" prefWidth="130.0" BorderPane.alignment="CENTER">
          <children>
             <Button fx:id="addCoursesButton" mnemonicParsing="false" onMouseClicked="#addCoursesButtonClick" prefHeight="26.0" prefWidth="205.0" text="Add Courses" />
-            <Button fx:id="addLessonsButton" mnemonicParsing="false" onMouseClicked="#addLessonsButtonClick" prefHeight="26.0" prefWidth="170.0" text="Add Lessons" />
+            <Button fx:id="addLessonsButton" mnemonicParsing="false" onMouseClicked="#addLessonsButtonClick" prefHeight="26.0" prefWidth="170.0" text="Add &amp; Edit Lessons" />
             <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="212.0" text="Make ExamScript" textAlignment="CENTER" />
-            <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="166.0" text="Enroll Requests" />
+            <Button mnemonicParsing="false" onMouseClicked="#enrollRequestsButtonClick" prefHeight="26.0" prefWidth="166.0" text="Enroll Requests" />
             <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="162.0" text="Button" />
             <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="145.0" text="Button" />
          </children>

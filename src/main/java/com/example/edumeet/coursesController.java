@@ -42,6 +42,7 @@ public class coursesController implements Initializable, CoursesEventHandler {
         coursesOverlayPane.getChildren().add(node);
     }
 
+    
     @Override
     public void removeOverlayPane(StackPane pane) {
         coursesOverlayPane.getChildren().remove(pane);
@@ -56,9 +57,106 @@ public class coursesController implements Initializable, CoursesEventHandler {
         controller.init(a, i, this);
         coursesContainer.getChildren().add(node);
     }
+    //All courses card Loader
+    private void cardAllLoader(Course a, double i) throws IOException {
+        FXMLLoader coursesLoader = new FXMLLoader(getClass().getResource("coursesCardAll.fxml"));
+        StackPane node = coursesLoader.load();
+
+        CoursesCardAllController controller = coursesLoader.getController();
+        controller.init(a, i, this);
+        coursesContainer.getChildren().add(node);
+    }
 
     @FXML
     private FlowPane coursesContainer;
+
+
+
+    @FXML
+    private void myCoursesClicked(){
+        String sessionId = SessionTracker.getSessionId();
+        System.out.println(sessionId);
+        if(!Router.requestValidate()) {
+            return;
+        }
+        List<Course> courses;
+        try{
+            System.out.println("Fetching courses for session ID: " + sessionId);
+            courses = ServerHandler.getMyCourses(sessionId);
+        }catch(UnauthorizedAccessException e){
+            System.out.println("Unauthorized access. Please log in again.");
+            Router.routToLogin();
+            return;
+            
+        } catch (RuntimeException e) {
+            Router.routToLogin();
+            System.out.println("Error fetching courses: " + e.getMessage());
+            return;
+        }catch (CouldNotConnectToServer e) {
+            System.out.println("Could not connect to server: " + e.getMessage());
+            Router.routToLogin();
+            return;
+        }
+        try {
+            System.out.println(courses.size() + " courses found.");
+            coursesContainer.getChildren().clear();
+            for (Course course : courses) {
+                try{
+
+                    cardLoader(course, 0.5);
+                }catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+
+        } catch (Exception e) {
+            throw new RuntimeException("Error loading course cards", e);
+        }
+    }
+
+
+    @FXML
+    private void allCoursesClicked(){
+        String sessionId = SessionTracker.getSessionId();
+        System.out.println(sessionId);
+        if(!Router.requestValidate()) {
+            return;
+        }
+        List<Course> courses;
+        try{
+            System.out.println("Fetching courses for session ID: " + sessionId);
+            courses = ServerHandler.getAllCourses(sessionId);
+        }catch(UnauthorizedAccessException e){
+            System.out.println("Unauthorized access. Please log in again.");
+            Router.routToLogin();
+            return;
+            
+        } catch (RuntimeException e) {
+            Router.routToLogin();
+            System.out.println("Error fetching courses: " + e.getMessage());
+            return;
+        }catch (CouldNotConnectToServer e) {
+            System.out.println("Could not connect to server: " + e.getMessage());
+            Router.routToLogin();
+            return;
+        }
+        try {
+            System.out.println(courses.size() + " courses found.");
+            coursesContainer.getChildren().clear();
+            for (Course course : courses) {
+                try{
+
+                    cardAllLoader(course, 0.5);
+                }catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+
+        } catch (Exception e) {
+            throw new RuntimeException("Error loading course cards", e);
+        }
+    }
+
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -85,7 +183,7 @@ public class coursesController implements Initializable, CoursesEventHandler {
         List<Course> courses;
         try{
             System.out.println("Fetching courses for session ID: " + sessionId);
-            courses = ServerHandler.getAllCourses(sessionId);
+            courses = ServerHandler.getMyCourses(sessionId);
         }catch(UnauthorizedAccessException e){
             System.out.println("Unauthorized access. Please log in again.");
             // Clear the invalid session

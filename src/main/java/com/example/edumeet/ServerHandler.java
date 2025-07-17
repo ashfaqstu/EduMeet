@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -329,9 +330,19 @@ public class ServerHandler {
         }
     }
 
+    public static void deleteEnrollRequest(String sessionId, String requestId) throws UnauthorizedAccessException, RuntimeException,CouldNotConnectToServer {
+        Map<String, Object> data = Map.of("requestId", requestId);
+        JSONObject response = sendRequest("deleteEnrollRequest", sessionId, data);
+        if (!response.optString("status").equals("ok")) {
+            if (response.optString("message").equals("Unauthorized"))
+                throw new UnauthorizedAccessException("Unauthorized access");
+            else
+                throw new RuntimeException("Course enrollment failed: " + response.optString("message"));
+        }
+    }
     
-    public static List<String> getEnrollRequests(String sessionId, String courseId) throws UnauthorizedAccessException, RuntimeException,CouldNotConnectToServer {
-        Map<String, Object> data = Map.of("courseId", courseId);
+    public static List<EnrollRequest> getEnrollRequests(String sessionId) throws UnauthorizedAccessException, RuntimeException,CouldNotConnectToServer {
+        Map<String, Object> data = Map.of();
         JSONObject response = sendRequest("getEnrollRequests", sessionId, data);
         if (!response.optString("status").equals("ok")) {
             if (response.optString("message").equals("Unauthorized"))
@@ -341,11 +352,26 @@ public class ServerHandler {
         }
 
         JSONArray requestsArray = response.optJSONObject("data").optJSONArray("requests");
-        List<String> userIds = new ArrayList<>();
+        List<EnrollRequest> enrollRequests = new ArrayList<>();
         for (int i = 0; i < requestsArray.length(); i++) {
-            userIds.add(requestsArray.getString(i));
+            JSONObject req = (JSONObject)requestsArray.get(i);
+            EnrollRequest enrollRequest = new EnrollRequest(req.optString("requestId"));
+
+            Course course = new Course(
+                req.optString("courseName"),
+                req.optString("courseCode"),
+                req.optString("courseMonth"),
+                req.optString("courseYear")
+            );
+
+            User user = new User(req.optString("userId"));
+            user.setName(req.optString("userName"));
+            enrollRequest.setCourse(course);
+            enrollRequest.setUser(user);
+            enrollRequest.setRequestedAt(LocalDateTime.parse(req.optString("requestedAt")));
+            enrollRequests.add(enrollRequest);
         }
-        return userIds;
+        return enrollRequests;
     }
 
     public static void sendEnrollRequest(String sessionId, String courseId) throws UnauthorizedAccessException, RuntimeException,CouldNotConnectToServer {
@@ -356,6 +382,17 @@ public class ServerHandler {
                 throw new UnauthorizedAccessException("Unauthorized access");
             else
                 throw new RuntimeException("Enroll request failed: " + response.optString("message"));
+        }
+    }
+
+    public static void sendUnenrollRequest(String sessionId, String courseId) throws UnauthorizedAccessException, RuntimeException,CouldNotConnectToServer {
+        Map<String, Object> data = Map.of("courseId", courseId);
+        JSONObject response = sendRequest("sendUnenrollRequest", sessionId, data);
+        if (!response.optString("status").equals("ok")) {
+            if (response.optString("message").equals("Unauthorized"))
+                throw new UnauthorizedAccessException("Unauthorized access");
+            else
+                throw new RuntimeException("Unenroll request failed: " + response.optString("message"));
         }
     }
 
