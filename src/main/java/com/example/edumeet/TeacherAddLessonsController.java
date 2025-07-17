@@ -168,8 +168,8 @@ public class TeacherAddLessonsController implements Initializable {
             }
             FileContent fileContent = new FileContent(fileId);
             fileContent.setFileName(selectedFile.getName());
-            AttachmentFiles attachmentFiles = new AttachmentFiles(fileContent);
-            attachmentFiles.addAttachment();
+            AttachmentFile attachmentFile = new AttachmentFile(fileContent);
+            attachmentFile.addAttachment();
         }
     }
 
@@ -257,15 +257,15 @@ public class TeacherAddLessonsController implements Initializable {
             return;
         }
         for(FileContent file:lesson.getFiles()){
-            AttachmentFiles attachmentFiles = new AttachmentFiles(file);
-            attachmentFiles.addAttachment();
+            AttachmentFile attachmentFile = new AttachmentFile(file);
+            attachmentFile.addAttachment();
         }
     }
 
 
-    class AttachmentFiles{
+    class AttachmentFile{
         FileContent fileContent;
-        public AttachmentFiles(FileContent fileContent) {
+        public AttachmentFile(FileContent fileContent) {
             this.fileContent = fileContent;
         }
         @FXML

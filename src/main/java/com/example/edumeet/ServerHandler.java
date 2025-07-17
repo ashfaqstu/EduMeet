@@ -638,7 +638,19 @@ public class ServerHandler {
 
 
 
+    public static byte[] getFile(String sessionId, String fileId) throws UnauthorizedAccessException, RuntimeException, CouldNotConnectToServer {
+        Map<String, Object> data = Map.of("fileId", fileId);
+        JSONObject response = sendRequest("getFile", sessionId, data);
+        if (!response.optString("status").equals("ok")) {
+            if (response.optString("message").equals("Unauthorized"))
+                throw new UnauthorizedAccessException("Unauthorized access");
+            else
+                throw new RuntimeException("Failed to get file: " + response.optString("message"));
+        }
 
+        String fileContentBase64 = response.optJSONObject("data").optString("fileContent");
+        return java.util.Base64.getDecoder().decode(fileContentBase64);
+    }
 
     public static String uploadFile(String sessionId, String fileName, byte[] fileContent) throws UnauthorizedAccessException, RuntimeException, CouldNotConnectToServer {
         String fileContentBase64 = java.util.Base64.getEncoder().encodeToString(fileContent);
