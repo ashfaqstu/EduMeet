@@ -22,6 +22,11 @@ public class TeacherEnrollRequestsController implements Initializable{
     @FXML
     private VBox requestsContainer;
 
+    @FXML
+    private Pane noRequestFoundLayer;
+
+    private int requestCount = 0;
+
     TeacherPanelController parentController;
     void setParentController(TeacherPanelController parentController) {
         // Set the parent controller if needed for further interactions
@@ -96,6 +101,14 @@ public class TeacherEnrollRequestsController implements Initializable{
                 try {
                     ServerHandler.courseEnroll(SessionTracker.getSessionId(), enrollRequest.getRequestId());
                     requestsContainer.getChildren().remove(enrollReqPane);
+                    requestCount--;
+                    if(requestCount==0){
+                        noRequestFoundLayer.setVisible(true);
+                        noRequestFoundLayer.setManaged(true);
+                    }else{
+                        noRequestFoundLayer.setVisible(false);
+                        noRequestFoundLayer.setManaged(false);
+                    }
 
                 } catch (UnauthorizedAccessException e) {
                     e.printStackTrace();
@@ -111,6 +124,12 @@ public class TeacherEnrollRequestsController implements Initializable{
             try {
                 ServerHandler.deleteEnrollRequest(SessionTracker.getSessionId(), enrollRequest.getRequestId());
                 requestsContainer.getChildren().remove(enrollReqPane);
+                requestCount--;
+                if(requestCount==0){
+                    noRequestFoundLayer.setVisible(true);
+                    noRequestFoundLayer.setManaged(true);
+                }
+
 
             } catch (UnauthorizedAccessException e) {
                 e.printStackTrace();
@@ -132,6 +151,15 @@ public class TeacherEnrollRequestsController implements Initializable{
                 EnrollRequestInner enrollRequestInner = new EnrollRequestInner(enrollRequest);
                 enrollRequestInner.addEnrollRequest();
             }
+            requestCount = enrollRequests.size();
+            if(enrollRequests.isEmpty()){
+                noRequestFoundLayer.setVisible(true);
+                noRequestFoundLayer.setManaged(true);
+            }else{
+                noRequestFoundLayer.setVisible(false);
+                noRequestFoundLayer.setManaged(false);
+            }
+
             
         } catch (UnauthorizedAccessException e) {
             Router.routToLogin();
