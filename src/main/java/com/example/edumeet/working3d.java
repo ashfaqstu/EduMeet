@@ -1,9 +1,14 @@
 package com.example.edumeet;
 
+import javafx.application.Application;
 import javafx.application.Platform;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import javafx.scene.web.WebEngine;
 import javafx.scene.web.WebView;
+import javafx.stage.Stage;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -13,24 +18,50 @@ import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
 
-public class ThreeDViewerController {
+public class working3d extends Application {
 
+    // Sketchfab API token (replace with your actual token)
     private static final String API_TOKEN = "fa016b16eb27434a9a05df1845c9ebe6"; // Replace with your Sketchfab API Token
     private static final String SEARCH_URL = "https://api.sketchfab.com/v3/search?type=models&q=";
 
-    private WebView webView;
-
-    public ThreeDViewerController() {
-        this.webView = new WebView(); // WebView to display the Sketchfab model
+    public static void main(String[] args) {
+        launch(args);
     }
 
-    // Method to create the WebView and load the model
-    public WebView getWebView() {
-        return webView;
+    @Override
+    public void start(Stage primaryStage) {
+        // JavaFX WebView to display the Sketchfab Viewer
+        WebView webView = new WebView();
+        WebEngine webEngine = webView.getEngine();
+
+        // Create a text field for model name search
+        TextField modelNameField = new TextField();
+        modelNameField.setPromptText("Enter model name");
+
+        // Create a button to search and load the model
+        Button searchButton = new Button("Search and Preview Model");
+
+        // Add an event handler to search for the model when the button is clicked
+        searchButton.setOnAction(event -> {
+            String modelName = modelNameField.getText().trim();
+            if (!modelName.isEmpty()) {
+                searchAndPreviewModel(modelName, webEngine);
+            }
+        });
+
+        // Use VBox layout for stacking UI components vertically
+        VBox vbox = new VBox(10, modelNameField, searchButton, webView);
+        vbox.setStyle("-fx-padding: 20; -fx-alignment: center;");
+
+        // Set up the scene and stage
+        Scene scene = new Scene(vbox, 800, 600);
+        primaryStage.setTitle("Sketchfab Viewer in JavaFX");
+        primaryStage.setScene(scene);
+        primaryStage.show();
     }
 
-    // Method to search and preview model based on the passed model name
-    public void loadModel(String modelName) {
+    // Method to search for a model and preview it
+    private void searchAndPreviewModel(String modelName, WebEngine webEngine) {
         new Thread(() -> {
             try {
                 // Construct the API search URL with the model name
@@ -76,7 +107,6 @@ public class ThreeDViewerController {
                                     "       api.start();" +
                                     "       api.addEventListener('viewerready', function() {" +
                                     "           console.log('Viewer is ready');" +
-                                    "           api.play(); // Ensure animations start playing" +
                                     "       });" +
                                     "   }," +
                                     "   error: function() {" +
@@ -88,7 +118,7 @@ public class ThreeDViewerController {
                                     "</html>";
 
                     // Load the viewer HTML in the WebEngine (WebView) on the FX application thread
-                    Platform.runLater(() -> webView.getEngine().loadContent(sketchfabViewerHTML));
+                    Platform.runLater(() -> webEngine.loadContent(sketchfabViewerHTML));
 
                 } else {
                     System.out.println("No models found");
