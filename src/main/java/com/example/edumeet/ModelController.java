@@ -24,6 +24,7 @@ public class ModelController {
         // JavaFX WebView to display the Sketchfab Viewer
 
         WebEngine webEngine = webView.getEngine();
+
         String modelName = modelNameField.trim();
         if (!modelName.isEmpty()) {
             searchAndPreviewModel(modelName, webEngine);

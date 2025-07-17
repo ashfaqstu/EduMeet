@@ -103,6 +103,14 @@
             <artifactId>lwjgl-opengl</artifactId>
             <version>3.3.6</version>
         </dependency>
+        <!-- https://mvnrepository.com/artifact/com.vladsch.flexmark/flexmark -->
+        <!-- https://mvnrepository.com/artifact/com.vladsch.flexmark/flexmark-all -->
+        <!-- https://mvnrepository.com/artifact/com.vladsch.flexmark/flexmark-util-ast -->
+        <dependency>
+            <groupId>com.vladsch.flexmark</groupId>
+            <artifactId>flexmark-all</artifactId>
+            <version>0.64.8</version>
+        </dependency>
 
         <!-- jMonkeyEngine Effects library -->
         <dependency>
