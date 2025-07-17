@@ -1,6 +1,7 @@
 package com.example.edumeet;
 
 import java.io.BufferedReader;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
@@ -17,6 +18,11 @@ import com.example.edumeet.models.*;
 
 class UnauthorizedAccessException extends Exception {
     public UnauthorizedAccessException(String message) {
+        super(message);
+    }
+}
+class CouldNotConnectToServer extends Exception{
+    public CouldNotConnectToServer(String message){
         super(message);
     }
 }
@@ -103,7 +109,7 @@ public class ServerHandler {
     //     }
     // }
 
-    private static JSONObject sendRequest(String action, String sessionId, Map<String, Object> data) {
+    private static JSONObject sendRequest(String action, String sessionId, Map<String, Object> data) throws CouldNotConnectToServer {
         try (
             Socket socket = new Socket("localhost", 9999);
             BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
@@ -141,20 +147,20 @@ public class ServerHandler {
 
         } catch (IOException e) {
             e.printStackTrace();
-            throw new RuntimeException("Failed to connect to server: " + e.getMessage(), e);
+            throw new CouldNotConnectToServer("Failed to connect to server: " + e.getMessage());
         }
         // return null;
     }
 
-    private static JSONObject sendRequest(String action, Map<String, Object> data) {
+    private static JSONObject sendRequest(String action, Map<String, Object> data) throws CouldNotConnectToServer {
         return sendRequest(action, null, data);
     }
 
-    private static JSONObject sendRequest(String action) {
+    private static JSONObject sendRequest(String action) throws CouldNotConnectToServer {
         return sendRequest(action, null, Map.of());
     }
 
-    private static JSONObject sendRequest(String action, String sessionId) {
+    private static JSONObject sendRequest(String action, String sessionId) throws CouldNotConnectToServer {
         return sendRequest(action, sessionId, Map.of());
     }
 
@@ -162,7 +168,7 @@ public class ServerHandler {
     
     
     
-    public static List<User> getAllUsers(String sessionId) throws UnauthorizedAccessException, RuntimeException {
+    public static List<User> getAllUsers(String sessionId) throws UnauthorizedAccessException, RuntimeException, CouldNotConnectToServer {
         JSONObject response = sendRequest("getAllUsers", sessionId);
         if (response == null || !response.optString("status").equals("ok")) {
             if (response != null && response.optString("message").equals("Unauthorized")) {
@@ -185,7 +191,7 @@ public class ServerHandler {
     }
     
     // takes sessionId and returns a User object containing userId, name, email, and role
-    public static User getUser(String sessionId) throws UnauthorizedAccessException, RuntimeException{
+    public static User getUser(String sessionId) throws UnauthorizedAccessException, RuntimeException, CouldNotConnectToServer {
         JSONObject response = sendRequest("getUser", sessionId);
         JSONObject datajson = response.optJSONObject("data");
         if (response == null || !response.optString("status").equals("ok")) {
@@ -206,7 +212,7 @@ public class ServerHandler {
 
 
     // Registers a new user and returns the sessionId
-    public static String registerUser(String userId, String name, String email, String password) throws RuntimeException {
+    public static String registerUser(String userId, String name, String email, String password) throws RuntimeException, CouldNotConnectToServer {
         Map<String, Object> data = Map.of(
             "userId", userId,
             "name", name,
@@ -229,7 +235,7 @@ public class ServerHandler {
     // Logs in a user and returns the sessionId
     // If the login fails, it throws a RuntimeException with an appropriate message
     // If the userId or password is incorrect, it throws a RuntimeException with "Unauthorized access: Invalid userId or password"
-    public static String loginUser(String userId, String password) throws RuntimeException{
+    public static String loginUser(String userId, String password) throws RuntimeException, CouldNotConnectToServer {
         Map<String, Object> data = Map.of(
             "userId", userId,
             "password", password
@@ -253,7 +259,7 @@ public class ServerHandler {
     // If sessionId is invalid or unauthorized, it throws an UnauthorizedAccessException
     // If the request fails for any other reason, it throws a RuntimeException with an appropriate message
     // If no courses are found, it returns an empty list
-    public static List<Course> getAllCourses(String sessionId) throws UnauthorizedAccessException, RuntimeException {
+    public static List<Course> getAllCourses(String sessionId) throws UnauthorizedAccessException, RuntimeException, CouldNotConnectToServer {
         JSONObject response = sendRequest("getAllCourses", sessionId);
         if (response == null || !response.optString("status").equals("ok")) {
             if(response != null && response.optString("message").equals("Unauthorized")) {
@@ -285,7 +291,7 @@ public class ServerHandler {
     // If sessionId is invalid or unauthorized, it throws an UnauthorizedAccessException
     // If the request fails for any other reason, it throws a RuntimeException with an appropriate message
     // If no courses are found, it returns an empty list
-    public static List<Course> getMyCourses(String sessionId) throws UnauthorizedAccessException, RuntimeException {
+    public static List<Course> getMyCourses(String sessionId) throws UnauthorizedAccessException, RuntimeException, CouldNotConnectToServer {
         JSONObject response = sendRequest("getMyCourses", sessionId);
         if (response == null || !response.optString("status").equals("ok")) {
             if(response != null && response.optString("message").equals("Unauthorized")) {
@@ -312,7 +318,7 @@ public class ServerHandler {
         return courses;
     }
 
-    public static void courseEnroll(String sessionId, String requestId) throws UnauthorizedAccessException, RuntimeException {
+    public static void courseEnroll(String sessionId, String requestId) throws UnauthorizedAccessException, RuntimeException,CouldNotConnectToServer {
         Map<String, Object> data = Map.of("requestId", requestId);
         JSONObject response = sendRequest("courseEnroll", sessionId, data);
         if (!response.optString("status").equals("ok")) {
@@ -324,7 +330,7 @@ public class ServerHandler {
     }
 
     
-    public static List<String> getEnrollRequests(String sessionId, String courseId) throws UnauthorizedAccessException, RuntimeException {
+    public static List<String> getEnrollRequests(String sessionId, String courseId) throws UnauthorizedAccessException, RuntimeException,CouldNotConnectToServer {
         Map<String, Object> data = Map.of("courseId", courseId);
         JSONObject response = sendRequest("getEnrollRequests", sessionId, data);
         if (!response.optString("status").equals("ok")) {
@@ -342,7 +348,7 @@ public class ServerHandler {
         return userIds;
     }
 
-    public static void sendEnrollRequest(String sessionId, String courseId) throws UnauthorizedAccessException, RuntimeException {
+    public static void sendEnrollRequest(String sessionId, String courseId) throws UnauthorizedAccessException, RuntimeException,CouldNotConnectToServer {
         Map<String, Object> data = Map.of("courseId", courseId);
         JSONObject response = sendRequest("sendEnrollRequest", sessionId, data);
         if (!response.optString("status").equals("ok")) {
@@ -356,7 +362,7 @@ public class ServerHandler {
 
 
 
-    public static String createCourse(String sessionId, String courseName, String courseCode, String courseType, String year, String month) throws UnauthorizedAccessException, RuntimeException {
+    public static String createCourse(String sessionId, String courseName, String courseCode, String courseType, String year, String month) throws UnauthorizedAccessException, RuntimeException,CouldNotConnectToServer {
         Map<String, Object> data = Map.of(
             "courseName", courseName,
             "courseCode", courseCode,
@@ -383,14 +389,14 @@ public class ServerHandler {
         }
     }
 
-    public static String createCourse(String sessionId, Course course) throws UnauthorizedAccessException, RuntimeException {
+    public static String createCourse(String sessionId, Course course) throws UnauthorizedAccessException, RuntimeException,CouldNotConnectToServer {
         return createCourse(sessionId, course.getCourseName(), course.getCourseCode(), course.getCourseType(), course.getCourseYear(), course.getCourseMonth());
     }
 
 
     
     
-    public static Course getCourse(String sessionId, String courseId) throws UnauthorizedAccessException, RuntimeException {
+    public static Course getCourse(String sessionId, String courseId) throws UnauthorizedAccessException, RuntimeException,CouldNotConnectToServer {
         Map<String, Object> data = Map.of("courseId", courseId);
         JSONObject response = sendRequest("getCourse", sessionId, data);
         if (!response.optString("status").equals("ok")) {
@@ -421,7 +427,8 @@ public class ServerHandler {
         return course;
     }
 
-    public static String createExamScript(String sessionId, String courseId, String title) throws UnauthorizedAccessException, RuntimeException {
+
+    public static String createExamScript(String sessionId, String courseId, String title) throws UnauthorizedAccessException, RuntimeException,CouldNotConnectToServer {
         Map<String, Object> data = Map.of("courseId", courseId, "title", title);
         JSONObject response = sendRequest("createExamScript", sessionId, data);
         if (!response.optString("status").equals("ok")) {
@@ -433,7 +440,7 @@ public class ServerHandler {
         return response.optJSONObject("data").getString("examScriptId");
     }
 
-    public static void addQuestionToExamScript(String sessionId, String scriptId, String question) throws UnauthorizedAccessException, RuntimeException {
+    public static void addQuestionToExamScript(String sessionId, String scriptId, String question) throws UnauthorizedAccessException, RuntimeException ,CouldNotConnectToServer{
         Map<String, Object> data = Map.of("examScriptId", scriptId, "question", question);
         JSONObject response = sendRequest("addQuestionToExamScript", sessionId, data);
         if (!response.optString("status").equals("ok")) {
@@ -444,7 +451,7 @@ public class ServerHandler {
         }
     }
 
-    public static JSONObject getExamScript(String sessionId, String scriptId) throws UnauthorizedAccessException, RuntimeException {
+    public static JSONObject getExamScript(String sessionId, String scriptId) throws UnauthorizedAccessException, RuntimeException ,CouldNotConnectToServer{
         Map<String, Object> data = Map.of("examScriptId", scriptId);
         JSONObject response = sendRequest("getExamScript", sessionId, data);
         if (!response.optString("status").equals("ok")) {
@@ -457,7 +464,7 @@ public class ServerHandler {
     }
 
     
-    public static void takeExam(String sessionId, String examScriptId, Map<String, String> answers) throws UnauthorizedAccessException, RuntimeException {
+    public static void takeExam(String sessionId, String examScriptId, Map<String, String> answers) throws UnauthorizedAccessException, RuntimeException ,CouldNotConnectToServer{
         Map<String, Object> data = new HashMap<>();
         data.put("examScriptId", examScriptId);
         data.put("answers", answers);
@@ -470,7 +477,7 @@ public class ServerHandler {
         }
     }
 
-    public static JSONObject viewResult(String sessionId, String examScriptId) throws UnauthorizedAccessException, RuntimeException {
+    public static JSONObject viewResult(String sessionId, String examScriptId) throws UnauthorizedAccessException, RuntimeException ,CouldNotConnectToServer{
         Map<String, Object> data = Map.of("examScriptId", examScriptId);
         JSONObject response = sendRequest("viewResult", sessionId, data);
         if (!response.optString("status").equals("ok")) {
@@ -483,8 +490,36 @@ public class ServerHandler {
     }
 
 
+    
+    public static String addLessonToCourse(String sessionId, Lesson lesson, String courseId) throws UnauthorizedAccessException, RuntimeException,CouldNotConnectToServer {
+        Map<String, Object> data = Map.of(
+            "courseId", courseId,
+            "lessonName", lesson.getLessonName(),
+            "lessonContent", lesson.getLessonContent(),
+            "isPublic", lesson.isPublic()
+        );
+        JSONObject response = sendRequest("addLessonToCourse", sessionId, data);
 
-    public static Lesson getLesson(String sessionId, String lessonId) throws UnauthorizedAccessException, RuntimeException {
+        if(response.optString("status").equals("ok")){
+            JSONObject datajson = response.optJSONObject("data");
+            if(datajson != null && datajson.has("lessonId")) {
+                lesson.setLessonId(datajson.getString("lessonId"));
+                return datajson.getString("lessonId");
+            } else {
+                throw new RuntimeException("Lesson add failed: No Lesson ID returned.");
+            }
+            
+        } else {
+            if(response.optString("message").equals("Unauthorized")){
+                throw new UnauthorizedAccessException("Unauthorized access");
+            } else {
+                throw new RuntimeException("Failed to create course: " + response.optString("message"));
+            }
+        }
+    }
+
+
+    public static Lesson getLesson(String sessionId, String lessonId) throws UnauthorizedAccessException, RuntimeException ,CouldNotConnectToServer{
         Map<String, Object> data = Map.of("lessonId", lessonId);
         JSONObject response = sendRequest("getLesson", sessionId, data);
         if (!response.optString("status").equals("ok")) {
@@ -499,12 +534,69 @@ public class ServerHandler {
         lesson.setLessonName(l.getString("lessonName"));
         lesson.setCreatedBy(l.getString("createdBy"));
         lesson.setLessonContent(l.getString("lessonContent"));
+        lesson.setPublic(l.getBoolean("isPublic"));
+
+        JSONArray attachments = l.optJSONArray("attachedFiles");
+        List<FileContent> files = new ArrayList<>();
+        if(attachments!=null){
+            for(int i = 0; i<attachments.length(); i++){
+                JSONObject attFile = attachments.getJSONObject(i);
+                FileContent newfile = new FileContent(attFile.getString("fileId"));
+                newfile.setFileName(attFile.getString("fileName"));
+                files.add(newfile);
+            }
+        }
+        lesson.setFiles(files);
         
         return lesson;
     }
 
+        
+    public static void editLesson(String sessionId, Lesson lesson) throws UnauthorizedAccessException, RuntimeException,CouldNotConnectToServer {
+        Map<String, Object> data = Map.of(
+            "lessonId", lesson.getLessonId(),
+            "lessonName", lesson.getLessonName(),
+            "lessonContent", lesson.getLessonContent(),
+            "isPublic", lesson.isPublic()
+        );
+        JSONObject response = sendRequest("editLesson", sessionId, data);
 
-    public static String createBlog(String sessionId, String title, String content) throws UnauthorizedAccessException, RuntimeException {
+        if(response.optString("status").equals("ok")){
+            JSONObject datajson = response.optJSONObject("data");
+            return;
+            
+        } else {
+            if(response.optString("message").equals("Unauthorized")){
+                throw new UnauthorizedAccessException("Unauthorized access");
+            } else {
+                throw new RuntimeException("Failed to edit lesson: " + response.optString("message"));
+            }
+        }
+    }
+
+    public static void deleteAttachmentsByFileIdInLesson(String sessionId, String lessonId, List<String> fileIds) throws UnauthorizedAccessException, RuntimeException, CouldNotConnectToServer {
+        Map<String, Object> data = Map.of("lessonId", lessonId, "fileIds", fileIds);
+        JSONObject response = sendRequest("deleteAttachmentsByFileIdInLesson", sessionId, data);
+        if (!response.optString("status").equals("ok")) {
+            if (response.optString("message").equals("Unauthorized"))
+                throw new UnauthorizedAccessException("Unauthorized access");
+            else
+                throw new RuntimeException("Failed to delete attachments: " + response.optString("message"));
+        }
+    }
+
+    public static void addAttachmentsByFileIdInLesson(String sessionId, String lessonId, List<String> fileIds) throws UnauthorizedAccessException, RuntimeException, CouldNotConnectToServer {
+        Map<String, Object> data = Map.of("lessonId", lessonId, "fileIds", fileIds);
+        JSONObject response = sendRequest("addAttachmentsByFileIdInLesson", sessionId, data);
+        if (!response.optString("status").equals("ok")) {
+            if (response.optString("message").equals("Unauthorized"))
+                throw new UnauthorizedAccessException("Unauthorized access");
+            else
+                throw new RuntimeException("Failed to add attachments: " + response.optString("message"));
+        }
+    }
+
+    public static String createBlog(String sessionId, String title, String content) throws UnauthorizedAccessException, RuntimeException ,CouldNotConnectToServer{
         Map<String, Object> data = Map.of("title", title, "content", content);
         JSONObject response = sendRequest("createBlog", sessionId, data);
         if (!response.optString("status").equals("ok")) {
@@ -516,7 +608,7 @@ public class ServerHandler {
         return response.optJSONObject("data").getString("blogId");
     }
 
-    public static void commentInBlog(String sessionId, String blogId, String commentText) throws UnauthorizedAccessException, RuntimeException {
+    public static void commentInBlog(String sessionId, String blogId, String commentText) throws UnauthorizedAccessException, RuntimeException ,CouldNotConnectToServer{
         Map<String, Object> data = Map.of("blogId", blogId, "comment", commentText);
         JSONObject response = sendRequest("commentInBlog", sessionId, data);
         if (!response.optString("status").equals("ok")) {
@@ -527,7 +619,7 @@ public class ServerHandler {
         }
     }
 
-    public static List<JSONObject> getBlogList(String sessionId) throws UnauthorizedAccessException, RuntimeException {
+    public static List<JSONObject> getBlogList(String sessionId) throws UnauthorizedAccessException, RuntimeException ,CouldNotConnectToServer{
         JSONObject response = sendRequest("getBlogList", sessionId);
         if (!response.optString("status").equals("ok")) {
             if (response.optString("message").equals("Unauthorized"))
@@ -541,6 +633,36 @@ public class ServerHandler {
             blogList.add(blogs.getJSONObject(i));
         }
         return blogList;
+    }
+
+
+
+
+
+
+    public static String uploadFile(String sessionId, String fileName, byte[] fileContent) throws UnauthorizedAccessException, RuntimeException, CouldNotConnectToServer {
+        String fileContentBase64 = java.util.Base64.getEncoder().encodeToString(fileContent);
+        
+        Map<String, Object> data = Map.of(
+            "fileName", fileName,
+            "fileContent", fileContentBase64
+        );
+        JSONObject response = sendRequest("uploadFile", sessionId, data);
+
+        if (response.optString("status").equals("ok")) {
+            JSONObject datajson = response.optJSONObject("data");
+            if (datajson != null && datajson.has("fileId")) {
+                return datajson.getString("fileId");
+            } else {
+                throw new RuntimeException("File upload failed: No file ID returned.");
+            }
+        } else {
+            if (response.optString("message").equals("Unauthorized")) {
+                throw new UnauthorizedAccessException("Unauthorized access");
+            } else {
+                throw new RuntimeException("Failed to upload file: " + response.optString("message"));
+            }
+        }
     }
 
 

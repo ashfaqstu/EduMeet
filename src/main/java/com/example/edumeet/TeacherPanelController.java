@@ -8,6 +8,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -17,6 +18,9 @@ public class TeacherPanelController implements Initializable{
     private VBox teacherContent;
     @FXML 
     private Button addCoursesButton;
+    @FXML 
+    private Button addLessonsButton;
+
 
     @FXML
     private void addCoursesButtonClick() {
@@ -24,6 +28,14 @@ public class TeacherPanelController implements Initializable{
         // Handle the button click event
         loadAddCourses();
     }
+    @FXML
+    private void addLessonsButtonClick() {
+        System.out.println("Add Lesson button clicked");
+        // Handle the button click event
+        loadAddLessons();
+        System.out.println("loadAddLessons called");
+    }
+
     
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -35,9 +47,25 @@ public class TeacherPanelController implements Initializable{
 
     TeacherAddCoursesController loadAddCourses() {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("teacherAddCourses.fxml"));
+        System.out.println("Loading teacherAddCourses.fxml");
         try {
-            AnchorPane page = loader.load();
+            VBox page = loader.load();
             TeacherAddCoursesController controller = loader.getController();
+            controller.setParentController(this);
+            teacherContent.getChildren().clear();
+            teacherContent.getChildren().setAll(page);
+            return controller;
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    TeacherAddLessonsController loadAddLessons() {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("teacherAddLessons.fxml"));
+        try {
+            VBox page = loader.load();
+            TeacherAddLessonsController controller = loader.getController();
             controller.setParentController(this);
             teacherContent.getChildren().clear();
             teacherContent.getChildren().setAll(page);

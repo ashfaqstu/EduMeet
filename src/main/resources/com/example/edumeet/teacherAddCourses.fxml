@@ -1,56 +1,70 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Rectangle?>
 
-<AnchorPane prefHeight="461.0" prefWidth="694.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.TeacherAddCoursesController">
+
+<VBox alignment="TOP_CENTER" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.TeacherAddCoursesController">
    <children>
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#d0d2ff" height="287.0" layoutX="102.0" layoutY="80.0" stroke="BLACK" strokeType="INSIDE" width="507.0" />
-      <VBox layoutX="163.0" layoutY="117.0" prefHeight="230.0" prefWidth="374.0" spacing="15.0">
+      <StackPane prefWidth="504.0">
          <children>
-            <HBox>
+            <StackPane maxHeight="700.0" maxWidth="700.0" style="-fx-background-color: #d0d0d0;">
                <children>
-                  <Label prefHeight="18.0" prefWidth="147.0" text="Course Name" />
-                  <TextField fx:id="courseName" prefHeight="26.0" prefWidth="229.0" />
+                  <VBox alignment="TOP_CENTER" prefHeight="230.0" prefWidth="374.0" spacing="15.0">
+                     <children>
+                        <HBox alignment="CENTER">
+                           <children>
+                              <Label minWidth="200.0" text="Course Name" />
+                              <TextField fx:id="courseName" minWidth="200.0" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER">
+                           <children>
+                              <Label minWidth="200.0" text="Course Code" />
+                              <TextField fx:id="courseCode" minWidth="200.0" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER">
+                           <children>
+                              <Label minWidth="200.0" text="Course Type" />
+                              <ChoiceBox fx:id="courseType" minWidth="200.0" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER">
+                           <children>
+                              <Label minWidth="200.0" text="Course Month" />
+                              <ChoiceBox fx:id="courseMonth" minWidth="200.0" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER">
+                           <children>
+                              <Label minWidth="200.0" text="Course Year" />
+                              <ChoiceBox fx:id="courseYear" minWidth="200.0" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER" prefHeight="26.0" prefWidth="574.0">
+                           <children>
+                              <Button fx:id="addButton" alignment="CENTER" mnemonicParsing="false" onMouseClicked="#addButtonClick" prefHeight="26.0" prefWidth="88.0" text="Add" />
+                           </children>
+                        </HBox>
+                        <Label fx:id="popUpMessage" alignment="CENTER" prefHeight="18.0" prefWidth="492.0" text="Label" textAlignment="CENTER" textFill="#e40000" />
+                     </children>
+                     <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                     </padding>
+                  </VBox>
                </children>
-            </HBox>
-            <HBox>
-               <children>
-                  <Label prefHeight="18.0" prefWidth="150.0" text="Course Code" />
-                  <TextField fx:id="courseCode" prefHeight="26.0" prefWidth="230.0" />
-               </children>
-            </HBox>
-            <HBox>
-               <children>
-                  <Label prefHeight="18.0" prefWidth="154.0" text="Course Type" />
-                  <ChoiceBox fx:id="courseType" prefHeight="26.0" prefWidth="234.0" />
-               </children>
-            </HBox>
-            <HBox>
-               <children>
-                  <Label prefHeight="18.0" prefWidth="156.0" text="Course Month" />
-                  <ChoiceBox fx:id="courseMonth" prefHeight="26.0" prefWidth="234.0" />
-               </children>
-            </HBox>
-            <HBox>
-               <children>
-                  <Label prefHeight="18.0" prefWidth="162.0" text="Course Year" />
-                  <ChoiceBox fx:id="courseYear" prefHeight="26.0" prefWidth="234.0" />
-               </children>
-            </HBox>
-            <HBox alignment="TOP_RIGHT">
-               <children>
-                  <Button fx:id="addButton" mnemonicParsing="false" onMouseClicked="#addButtonClick" text="Add" />
-               </children>
-            </HBox>
+            </StackPane>
          </children>
-      </VBox>
-      <Label fx:id="popUpMessage" layoutX="224.0" layoutY="402.0" prefHeight="18.0" prefWidth="306.0" text="Label" textAlignment="CENTER" textFill="#e40000" />
+      </StackPane>
    </children>
-</AnchorPane>
+   <padding>
+      <Insets top="50.0" />
+   </padding>
+</VBox>

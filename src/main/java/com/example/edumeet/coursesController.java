@@ -108,6 +108,10 @@ public class coursesController implements Initializable, CoursesEventHandler {
             Router.routToLogin();
             System.out.println("Error fetching courses: " + e.getMessage());
             return;
+        }catch (CouldNotConnectToServer e) {
+            System.out.println("Could not connect to server: " + e.getMessage());
+            Router.routToLogin();
+            return;
         }
 
         
