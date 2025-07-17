@@ -17,6 +17,7 @@ module com.example.edumeet {
     requires javafx.web;
     requires org.fife.RSyntaxTextArea;
     requires javafx.swing;
+    requires webcam.capture;
 
 
     exports com.example.edumeet;

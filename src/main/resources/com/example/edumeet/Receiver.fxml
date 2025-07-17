@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.WebController">
+   <children>
+      <ImageView fx:id="image" fitHeight="314.0" fitWidth="400.0" layoutX="78.0" layoutY="47.0" onMouseClicked="#onClick" pickOnBounds="true" preserveRatio="true" />
+   </children>
+</AnchorPane>
