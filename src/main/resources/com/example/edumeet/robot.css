@@ -1,0 +1,90 @@
+/* -------------- Global palette ---------------- */
+:root{
+    --bg‑page:          #0f0f12;   /* almost‑black backdrop */
+    --bg‑panel:         #1a1a1e;   /* slightly lighter for side bar */
+    --bg‑card:          #18181c;   /* chat area background */
+    --border‑glow:      #5d4bff;   /* violet outline */
+    --text‑primary:     #d9d9e3;   /* light gray */
+    --text‑accent: #c663ff;   /* neon pink */
+}
+
+/* -------------- Base reset -------------------- */
+html,body{
+    margin:0;
+    padding:0;
+    font-family:"Segoe UI",Roboto,sans-serif;
+    background: #191417;
+    color: #e2c5fa;
+    -webkit-font-smoothing:antialiased;
+}
+
+/* -------------- Chat frame -------------------- */
+.article-card{
+
+
+}
+
+/* -------------- Message bubble ---------------- */
+.article-card .bubble{
+
+
+
+}
+/* Sender‑colour accents (add .assistant or .user class) - bolded text styling */ /* Sender‑colour accents (add .assistant or .user class) */
+.article-card .assistant{ border-color:var(--text‑accent); }
+.article-card .assistant strong{ color:var(--text‑accent); }
+
+/* -------------- Headings & emphasis ----------- */
+h1,h2{
+    color:var(--text‑accent);
+    margin:0.4em 0 0.3em;
+    font-weight:600;
+}
+b{
+    font-weight: 600;        /* keep it bold (normal = 400)   */
+    color: #dd63ff;        /* neon‑pink accent (example)    */
+    text-shadow: 0 0 4px rgba(255, 99, 185, .45);  /* optional glow */
+}
+strong{ color:var(--text‑accent); }
+
+/* -------------- Lists ------------------------- */
+ol,ul{ padding-left:1.4rem; }
+ol li,ul li{ margin:0.35rem 0; }
+
+/* -------------- Callout / tips --------------- */
+.callout{
+    background:rgba(93,75,255,0.12);
+    border-left:4px solid var(--text‑accent);
+    padding:0.9rem 1rem;
+    border-radius:10px;
+    margin:1.2rem 0;
+}
+
+/* -------------- Search bar mock‑up ----------- */
+.search-bar{
+    display:flex;
+    align-items:center;
+    gap:0.6rem;
+    border:2px solid var(--border‑glow);
+    border-radius:40px;
+    padding:0.6rem 1rem;
+    width:100%;
+    max-width:600px;
+    margin:2rem auto 0;
+}
+.search-bar input{
+    flex:1;
+    background:transparent;
+    border:none;
+    outline:none;
+    color:var(--text‑primary);
+    font-size:1rem;
+}
+
+/* -------------- Scrollbars (WebKit) ---------- */
+::-webkit-scrollbar{ width:6px; }
+::-webkit-scrollbar-track{ background:transparent; }
+::-webkit-scrollbar-thumb{
+    background:var(--border‑glow);
+    border-radius:3px;
+}

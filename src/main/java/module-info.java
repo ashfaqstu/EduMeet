@@ -14,6 +14,7 @@ module com.example.edumeet {
     requires google.genai;
     requires javafx.graphics;
     requires flexmark;
+    requires flexmark.util;
     requires javafx.web;
     requires org.fife.RSyntaxTextArea;
     requires javafx.swing;

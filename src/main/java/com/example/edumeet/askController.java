@@ -115,8 +115,10 @@ void promptedBoxInsert(String Text) throws IOException {
     public void responseBoxInsert(String Text) throws IOException {
         FXMLLoader promptLoader = new FXMLLoader(getClass().getResource("response.fxml"));
         VBox node = promptLoader.load();
+
         addToResponseList("convo "+Text);
         response controller = promptLoader.getController();
+        controller.redirectScroll(scrollPaned);
         controller.setPromptedText(Text);
         responseBox.getChildren().add(node);
         scrollPaned.setVvalue(1);

@@ -3,6 +3,8 @@ package com.example.edumeet;
 import javafx.application.Platform;
 import javafx.concurrent.Worker;
 import javafx.fxml.FXML;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.input.ScrollEvent;
 import javafx.scene.text.Text;
 import javafx.scene.web.WebEngine;
 import javafx.scene.web.WebView;
@@ -10,69 +12,93 @@ import javafx.scene.web.WebView;
 import com.vladsch.flexmark.html.HtmlRenderer;
 import com.vladsch.flexmark.parser.Parser;
 
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.net.URL;
 
 public class response {
 
-    @FXML private Text    responseText;
+    //@FXML private Text    responseText;
     @FXML private WebView webView;
 
-    /* Markdown → HTML pipeline */
-    private static final Parser       PARSER  = Parser.builder().build();
-    private static final HtmlRenderer RENDER  =
-            HtmlRenderer.builder().escapeHtml(true).build();
 
-    private static final String TEMPLATE;
-    static {
-        try {
-            URL tpl = response.class.getResource("/com/example/edumeet/template.html");
-            TEMPLATE = Files.readString(java.nio.file.Path.of(tpl.toURI()),
-                    StandardCharsets.UTF_8);
+    private Parser       parser;
+    private HtmlRenderer renderer;
+
+    private static final String TEMPLATE = loadTemplate();
+
+    private static String loadTemplate() {
+        try (InputStream in = response.class
+                .getResourceAsStream("template.html")) {
+            return new String(in.readAllBytes(), StandardCharsets.UTF_8);
         } catch (Exception ex) {
-            throw new ExceptionInInitializerError("Template load failed: " + ex);
+            throw new ExceptionInInitializerError("template.html not found: " + ex);
         }
     }
+       // add field
 
-    /* ------------------------------------------------------------------ */
 
+    public void redirectScroll(ScrollPane scrollPane) {
+        webView.addEventFilter(ScrollEvent.SCROLL, e -> {
+            if (e.getDeltaY() == 0 && e.getDeltaX() == 0) return;     // nothing to do
+            double height   = scrollPane.getContent().getBoundsInLocal().getHeight();
+            double width    = scrollPane.getContent().getBoundsInLocal().getWidth();
+            double vDelta   = e.getDeltaY() / height;                 // normalize
+            double hDelta   = e.getDeltaX() / width;
+
+            /* Adjust the scroll bar values (clamped 0‥1) */
+            scrollPane.setVvalue(clamp(scrollPane.getVvalue() - vDelta));
+            scrollPane.setHvalue(clamp(scrollPane.getHvalue() - hDelta));
+            e.consume();                                              // stop WebView
+        });
+    }
+    private static double clamp(double v) { return Math.max(0, Math.min(1, v)); }
     public void setPromptedText(String rawText) {
-        responseText.setText(rawText);                       // optional echo
 
-        // 1 ‑ build final HTML
-        final String htmlBody  = RENDER.render(PARSER.parse(rawText));
-        final String htmlPage  = TEMPLATE.replace("{{content}}", htmlBody);
 
-        // 2 ‑ guard against 0 × 0 before the first load
-        webView.setMinSize(200, 600);
-        webView.setPrefSize(200, 200);
+        if (parser == null) {
+            parser   = Parser.builder().build();
+            renderer = HtmlRenderer.builder().escapeHtml(true).build();
+        }
 
+        //responseText.setText(rawText);
+
+
+        String htmlBody = renderer.render(parser.parse(rawText));
+        String htmlPage = TEMPLATE.replace("{{content}}", htmlBody);
+
+
+        webView.setMinSize(700, 20);
+        webView.setPrefSize(700, 20);
+        String cssUrl = response.class.getResource("robot.css").toExternalForm();   // NEW
+        webView.getEngine().setUserStyleSheetLocation(cssUrl);
         WebEngine engine = webView.getEngine();
-        final boolean[] measured = { false };               // mutable flag
+        final boolean[] measured = { false };
 
         engine.getLoadWorker().stateProperty().addListener((obs, oldS, newS) -> {
             if (newS == Worker.State.SUCCEEDED && !measured[0]) {
-                measured[0] = true;                         // only first real page
+                measured[0] = true;
                 Platform.runLater(() -> {
-                    // 3a ‑ measure height
-                    Object hObj = engine.executeScript("document.documentElement.scrollHeight");
-                    double pageHeight = (hObj instanceof Number n ? n.doubleValue() : 200) + 20;
 
-                    // 3b ‑ clear content
+                    Object hObj = engine.executeScript(
+                            "document.documentElement.scrollHeight");
+                    double pageHeight = (hObj instanceof Number n)
+                            ? n.doubleValue()
+                            : 20;
+
+
                     engine.loadContent("<html></html>");
 
-                    // 4 ‑ apply size based on measurement
+
                     webView.setMinHeight(pageHeight);
                     webView.setPrefHeight(pageHeight);
 
-                    // 5 ‑ reload the real page (no scroll‑bar this time)
-                    Platform.runLater(() -> engine.loadContent(htmlPage, "text/html"));
+                    Platform.runLater(
+                            () -> engine.loadContent(htmlPage, "text/html"));
                 });
             }
         });
 
-        /* initial load (step 1 of the sequence) */
+        /* 1st load */
         Platform.runLater(() -> engine.loadContent(htmlPage, "text/html"));
     }
 }
