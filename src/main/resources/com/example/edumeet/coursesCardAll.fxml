@@ -11,7 +11,7 @@
 
 <StackPane alignment="BOTTOM_CENTER" prefWidth="458.0" stylesheets="@../../../css/coursesCard.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.CoursesCardAllController">
    <children>
-      <VBox fx:id="courseCard" maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="122.0" prefWidth="458.0" styleClass="stack-pane-background" stylesheets="@../../../css/coursesCard.css">
+      <VBox fx:id="courseCard" maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="135.0" prefWidth="458.0" spacing="5.0" styleClass="stack-pane-background" stylesheets="@../../../css/coursesCard.css">
          <children>
             <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="78.0" prefWidth="458.0">
                <children>
@@ -41,11 +41,11 @@
                <children>
                   <StackPane alignment="CENTER_LEFT" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="20.0" prefWidth="346.0">
                      <children>
-                        <Button fx:id="enrollButton" maxHeight="-Infinity" minHeight="-Infinity" mnemonicParsing="false" onMouseClicked="#enrollButtonClicked" prefHeight="26.0" prefWidth="148.0" text="Enroll">
+                        <Button fx:id="enrollButton" maxHeight="-Infinity" minHeight="-Infinity" mnemonicParsing="false" onMouseClicked="#enrollButtonClicked" prefHeight="34.0" prefWidth="148.0" text="Enroll">
                            <StackPane.margin>
                               <Insets right="10.0" />
                            </StackPane.margin></Button>
-                        <Button fx:id="cancelButton" maxHeight="-Infinity" minHeight="-Infinity" mnemonicParsing="false" onMouseClicked="#unenrollButtonClicked" prefHeight="26.0" prefWidth="146.0" text="Cancel">
+                        <Button fx:id="cancelButton" maxHeight="-Infinity" minHeight="-Infinity" mnemonicParsing="false" onMouseClicked="#unenrollButtonClicked" prefHeight="34.0" prefWidth="146.0" text="Cancel">
                            <StackPane.margin>
                               <Insets left="200.0" />
                            </StackPane.margin>
