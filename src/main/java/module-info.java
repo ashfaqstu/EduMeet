@@ -19,6 +19,9 @@ module com.example.edumeet {
     requires org.fife.RSyntaxTextArea;
     requires javafx.swing;
     requires webcam.capture;
+    requires jme3.core;
+    requires org.lwjgl.opengl;
+    requires org.lwjgl.glfw;
 
 
     exports com.example.edumeet;

@@ -1,10 +1,13 @@
 .commonBack{
-    -fx-background-color: #1c1a1b;
+    -fx-background-color: #191417;
 }
 .scroll-pane{
-    -fx-background-color: #1d1d1d;
+    -fx-background-color: transparent;
     -fx-background-insets: 0;
-    -fx-background: #1c1a1b;
+    -fx-background: transparent;
+}
+.stack-pane-background {
+    -fx-background-color: #191417; /* Set background color to Tomato */
 }
 .searchBar{
     -fx-background-color: rgb(25, 20, 23);

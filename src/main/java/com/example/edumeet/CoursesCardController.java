@@ -3,6 +3,7 @@ package com.example.edumeet;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
+import javafx.scene.effect.BlendMode;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
@@ -25,6 +26,10 @@ public class CoursesCardController extends coursesController implements Initiali
     private Label year;
     @FXML
     private Rectangle progressBar;
+    @FXML
+    private ImageView patternImage;
+    @FXML
+    private ImageView pattern2;
 
     private Course course;
     private CoursesEventHandler listener;
@@ -52,6 +57,7 @@ public class CoursesCardController extends coursesController implements Initiali
     @FXML
     public void cardHoverEnter(MouseEvent event) {
         cardHover.setVisible(true);
+
     }
     @FXML
     public void cardHoverExit(MouseEvent event) {
@@ -82,6 +88,14 @@ public class CoursesCardController extends coursesController implements Initiali
         // Image gifImage = new Image("D:\\Javafx\\f\\EduMeet\\src\\main\\resources\\images\\exam.gif");
         // Image gifImage = new Image("D:\\UserRagib\\Works\\Programming\\CSE108\\javafx_project\\project\\Online_edu_platform\\edumeetClient\\EduMeet\\src\\main\\resources\\images\\exam.gif");
         Image gifImage = new Image(getClass().getResource("/images/exam.gif").toExternalForm());
+        Rectangle clip = new Rectangle(457, 186);
+        clip.setArcWidth(100);
+        clip.setArcHeight(100);
+        patternImage.setClip(clip);
+        Rectangle clip2 = new Rectangle(457, 186);
+        clip2.setArcWidth(100);
+        clip2.setArcHeight(100);
+        pattern2.setClip(clip2);
 
         gifImageView.setImage(gifImage);
         cardHover.setVisible(false);

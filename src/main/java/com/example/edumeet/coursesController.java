@@ -5,6 +5,9 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
@@ -20,7 +23,11 @@ import com.example.edumeet.models.*;
 public class coursesController implements Initializable, CoursesEventHandler {
     // Lessons Management
     @FXML
+    private Label allCoursesButton,myCoursesButton;
+    @FXML
     private StackPane coursesOverlayPane;
+    @FXML
+    private ImageView animatedBackground;
 
     @Override
     public void onLessonSelected(Course course) throws IOException {
@@ -74,6 +81,8 @@ public class coursesController implements Initializable, CoursesEventHandler {
 
     @FXML
     private void myCoursesClicked(){
+        myCoursesButton.setStyle(" -fx-text-fill: #f4c7ff");
+        allCoursesButton.setStyle(" -fx-text-fill: #635673");
         String sessionId = SessionTracker.getSessionId();
         System.out.println(sessionId);
         if(!Router.requestValidate()) {
@@ -117,6 +126,8 @@ public class coursesController implements Initializable, CoursesEventHandler {
 
     @FXML
     private void allCoursesClicked(){
+        allCoursesButton.setStyle(" -fx-text-fill: #f4c7ff ");
+        myCoursesButton.setStyle(" -fx-text-fill: #635673");
         String sessionId = SessionTracker.getSessionId();
         System.out.println(sessionId);
         if(!Router.requestValidate()) {
@@ -160,7 +171,12 @@ public class coursesController implements Initializable, CoursesEventHandler {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        // Create a Course object for each iteration or dynamically set it
+        //stylize
+        allCoursesButton.setStyle(" -fx-text-fill: #635673");
+
+        Image gifImage= new Image(App.class.getResourceAsStream("/images/roundGif.gif"));
+        animatedBackground.setImage(gifImage);
+
         String sessionId = SessionTracker.getSessionId();
         System.out.println(sessionId);
         // if (sessionId == null) {

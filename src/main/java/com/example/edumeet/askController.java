@@ -8,18 +8,21 @@ import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.input.ScrollEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.input.KeyCode;
 
 import javafx.scene.input.KeyEvent;
-import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.web.WebView;
 
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
+
+import static com.example.edumeet.CommonController.dotMatrixDinoController;
 
 public class askController implements Initializable,askHandling {
     private ArrayList<String> responseList = new ArrayList<>();
@@ -41,7 +44,7 @@ public class askController implements Initializable,askHandling {
         }
 
     }
-    void query() throws IOException {
+    void queryForAI() throws IOException {
         if (ifAsked == false) {
             String in= getIn();
             if(in.equals("") || getIn().isBlank()) {
@@ -70,18 +73,61 @@ public class askController implements Initializable,askHandling {
         }
 
     }
-     @FXML
+    void queryForModel(){
+        String text= getIn();
+        WebView webView = new WebView();
+        webView.prefHeight(600);
+        webView.prefWidth(800);
+        webView.minHeight(600);
+        webView.minWidth(800);
+        ModelController modelController = new ModelController();
+        modelController.initialize(webView, text);
+        VBox node = new VBox();
+        node.setPrefWidth(800);
+        node.setPrefHeight(600);
+        node.setMinWidth(800);
+        node.setMinHeight(600);
+        node.prefHeight(800);
+        webView.addEventFilter(ScrollEvent.SCROLL, e -> {
+            if (e.getDeltaY() == 0 && e.getDeltaX() == 0) return;
+            double height   = scrollPaned.getContent().getBoundsInLocal().getHeight();
+            double width    = scrollPaned.getContent().getBoundsInLocal().getWidth();
+            double vDelta   = e.getDeltaY() / height;
+            double hDelta   = e.getDeltaX() / width;
+
+            /* Adjust the scroll bar values (clamped 0‥1) */
+            scrollPaned.setVvalue(clamp(scrollPaned.getVvalue() - vDelta));
+            scrollPaned.setHvalue(clamp(scrollPaned.getHvalue() - hDelta));
+            e.consume();
+        });
+        node.getChildren().add(webView);
+        responseBox.getChildren().add(node);
+        scrollPaned.setVvalue(1);
+
+    }
+    private static double clamp(double v) { return Math.max(0, Math.min(1, v)); }
+    @FXML
     void enterPressed(MouseEvent event) throws IOException {
-        query();
+        if(mode==0)queryForAI();
+        if(mode==1)queryForModel();
+        if(mode==2){
+            System.out.println("imag");
+        }
     }
     @FXML
     void enterPressedKey(KeyEvent event) throws IOException {
         if(event.getCode() != KeyCode.ENTER) {
             return;
         }
-        query();
-
+        if(mode==0)queryForAI();
+        if(mode==1)queryForModel();
+        if(mode==2){
+            System.out.println("imag");
+        }
     }
+
+
+
     @FXML
     private HBox loadContainer;
     private void disable(){
@@ -137,6 +183,35 @@ void promptedBoxInsert(String Text) throws IOException {
         timeline.getKeyFrames().add(keyFrame);
         timeline.play();
     }
+    int mode =0;
+    @FXML
+    private ImageView modeIcon;
+   @FXML
+   private void toggleMode(ScrollEvent event) {
+       String text;
+       if (event.getDeltaY() > 0) {
+           mode = (mode + 1) % 3;
+
+
+           System.out.println(mode);
+       } else if (event.getDeltaY() < 0) {
+           mode = (mode - 1 + 3) % 3;
+           System.out.println(mode);
+       }
+       if(mode==2) {
+           text= new String("Image");
+           modeIcon.setImage(new Image(getClass().getResource("/images/imageMode2.png").toExternalForm()));
+       } else if (mode == 1) {
+           text= new String("Model");
+           modeIcon.setImage(new Image(getClass().getResource("/images/3dView.png").toExternalForm()));
+       } else {
+           text= new String("AI");
+           modeIcon.setImage(new Image(getClass().getResource("/images/ai.png").toExternalForm()));
+       }
+       dotMatrixDinoController.updateBannerText(text);
+       // Add logic to update UI based on mode
+   }
+
     @FXML
     private ImageView load;
 

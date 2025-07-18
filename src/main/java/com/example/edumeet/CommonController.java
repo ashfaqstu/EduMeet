@@ -313,7 +313,7 @@ public class CommonController implements Initializable {
     }
     //MatrixDisplay
     @FXML private TextField inputField;  // The text field to accept user input
-    private DotMatrixDinoController dotMatrixDinoController;
+    public static DotMatrixDinoController dotMatrixDinoController;
     @FXML private HBox matrixDisplay; // The rectangle representing the dot matrix display
 
     private void handleTextInput(String text) {
@@ -349,8 +349,7 @@ public class CommonController implements Initializable {
         layout.setStyle("-fx-background-color: transparent;");
         Top.setStyle("-fx-fill: transparent;");
         //layout.setClip(clip);
-
-
+       // sideBar.setEffect(null);
         dotMatrixDinoController = new DotMatrixDinoController();
         matrixDisplay.getChildren().add(dotMatrixDinoController.getCanvas());
         inputField.setOnAction(e -> handleTextInput(inputField.getText()));
