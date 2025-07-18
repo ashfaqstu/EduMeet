@@ -13,6 +13,7 @@ public class Blog {
     private List<String> files = new ArrayList<>();
     private List<Comment> comments = new ArrayList<>();
 
+    public Blog(){}
 
     public Blog(String BlogId) {
         this.blogId = BlogId;

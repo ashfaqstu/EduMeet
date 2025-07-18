@@ -113,10 +113,32 @@ public class CommonController implements Initializable {
         sidebarBoxSet("teacher");
     }
     @FXML
+    void forumButtonClick(MouseEvent event) {
+        System.out.println("forum button clicked");
+        getLayout().setCenter(getForumPanel());
+        sidebarBoxSet("forum");
+    }
+    @FXML
     void ariseButtonClicked(MouseEvent event) {
         AnimatedClipWindow a= new AnimatedClipWindow();
         Thread b= new Thread(a::run);
         b.start();
+    }
+
+
+
+    //helper loader
+    public Pane getForumPanel() {
+        FXMLLoader loader = new FXMLLoader();
+        loader.setLocation(getClass().getResource("forumPanel.fxml"));
+        try {
+            VBox page=loader.load();
+            ForumPanelController forumPanelController = loader.getController();
+            forumPanelController.setCommonController(this); // Set the common controller reference
+            return page;
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     //UI Management
@@ -142,6 +164,8 @@ public class CommonController implements Initializable {
     @FXML
     private HBox teacherBox;
     @FXML
+    private HBox forumBox;
+    @FXML
     private HBox currentBox;
     @FXML
     private BorderPane layout;
@@ -151,7 +175,7 @@ public class CommonController implements Initializable {
     }
     //In the sidebar, the box that is currently selected will have a different style class
     public void sidebarBoxSet(String text) {
-        List<HBox> sidebarBoxes = List.of(coursesBox, askBox, chatsBox, classroomBox, dashboardBox, scheduleBox, teacherBox);
+        List<HBox> sidebarBoxes = List.of(coursesBox, askBox, chatsBox, classroomBox, dashboardBox, scheduleBox, teacherBox, forumBox);
         for (HBox box : sidebarBoxes) {
             box.getStyleClass().remove("sidebarcontainer");
         }
@@ -175,6 +199,9 @@ public class CommonController implements Initializable {
         }
         if(text.equals("teacher")) {
             teacherBox.getStyleClass().add("sidebarcontainer");
+        }
+        if(text.equals("forum")) {
+            forumBox.getStyleClass().add("sidebarcontainer");
         }
 
     }
@@ -251,6 +278,8 @@ public class CommonController implements Initializable {
     @FXML
     Label teacherButton;
     @FXML
+    Label forumButton;
+    @FXML
     VBox sideBar;
     ArrayList<Label> labels ;
 
@@ -265,6 +294,7 @@ public class CommonController implements Initializable {
         dashboardBox.getChildren().add(dashboardButton);
         scheduleBox.getChildren().add(scheduleButton);
         teacherBox.getChildren().add(teacherButton);
+        forumBox.getChildren().add(forumButton);
 
     }
     @FXML
@@ -277,6 +307,7 @@ public class CommonController implements Initializable {
         dashboardBox.getChildren().remove(dashboardButton);
         scheduleBox.getChildren().remove(scheduleButton);
         teacherBox.getChildren().remove(teacherButton);
+        forumBox.getChildren().remove(forumButton);
 
 
     }
@@ -294,6 +325,11 @@ public class CommonController implements Initializable {
     }
     @FXML
     private StackPane Top;
+
+    public BorderPane getLayout() {
+        return layout;
+    }
+
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         try{
@@ -339,6 +375,7 @@ public class CommonController implements Initializable {
         dashboardBox.getChildren().remove(dashboardButton);
         scheduleBox.getChildren().remove(scheduleButton);
         teacherBox.getChildren().remove(teacherButton);
+        forumBox.getChildren().remove(forumButton);
 
 
         // if user is not teacher or admin, hide the teacher box

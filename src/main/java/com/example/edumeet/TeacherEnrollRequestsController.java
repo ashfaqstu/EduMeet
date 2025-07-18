@@ -59,7 +59,7 @@ public class TeacherEnrollRequestsController implements Initializable{
                     reqName.setText(user.getName());
                     reqCourse.setText(courseInfo);
                     reqCourseTitle.setText(course.getCourseName());
-                    requestedAt.setText(enrollRequest.getRequestedAt().toString());
+                    requestedAt.setText(enrollRequest.getRequestedAt().format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")));
                 }else{
                     System.out.println(reqUserId==null);
                     System.out.println(reqName==null);

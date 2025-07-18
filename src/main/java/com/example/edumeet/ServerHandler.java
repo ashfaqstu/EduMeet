@@ -634,7 +634,7 @@ public class ServerHandler {
     }
 
     public static String createBlog(String sessionId, String title, String content) throws UnauthorizedAccessException, RuntimeException ,CouldNotConnectToServer{
-        Map<String, Object> data = Map.of("title", title, "content", content);
+        Map<String, Object> data = Map.of("blogTitle", title, "blogContent", content);
         JSONObject response = sendRequest("createBlog", sessionId, data);
         if (!response.optString("status").equals("ok")) {
             if (response.optString("message").equals("Unauthorized"))
@@ -645,8 +645,8 @@ public class ServerHandler {
         return response.optJSONObject("data").getString("blogId");
     }
 
-    public static void commentInBlog(String sessionId, String blogId, String commentText) throws UnauthorizedAccessException, RuntimeException ,CouldNotConnectToServer{
-        Map<String, Object> data = Map.of("blogId", blogId, "comment", commentText);
+    public static void commentInBlog(String sessionId, String blogId, String commentText, String parentCommentId) throws UnauthorizedAccessException, RuntimeException ,CouldNotConnectToServer{
+        Map<String, Object> data = Map.of("blogId", blogId, "commentText", commentText, "parentCommentId", parentCommentId);
         JSONObject response = sendRequest("commentInBlog", sessionId, data);
         if (!response.optString("status").equals("ok")) {
             if (response.optString("message").equals("Unauthorized"))
@@ -656,7 +656,7 @@ public class ServerHandler {
         }
     }
 
-    public static List<JSONObject> getBlogList(String sessionId) throws UnauthorizedAccessException, RuntimeException ,CouldNotConnectToServer{
+    public static List<Blog> getBlogList(String sessionId) throws UnauthorizedAccessException, RuntimeException ,CouldNotConnectToServer{
         JSONObject response = sendRequest("getBlogList", sessionId);
         if (!response.optString("status").equals("ok")) {
             if (response.optString("message").equals("Unauthorized"))
@@ -664,15 +664,51 @@ public class ServerHandler {
             else
                 throw new RuntimeException("Failed to get blogs: " + response.optString("message"));
         }
-        JSONArray blogs = response.optJSONObject("data").optJSONArray("blogs");
-        List<JSONObject> blogList = new ArrayList<>();
-        for (int i = 0; i < blogs.length(); i++) {
-            blogList.add(blogs.getJSONObject(i));
+        JSONArray blogsJson = response.optJSONObject("data").optJSONArray("blogs");
+        List<Blog> blogList = new ArrayList<>();
+        for (int i = 0; i < blogsJson.length(); i++) {
+            Blog blog = new Blog(blogsJson.getJSONObject(i).optString("blogId"));
+            blog.setBlogTitle(blogsJson.getJSONObject(i).optString("blogTitle"));
+            blog.setCreatedBy(blogsJson.getJSONObject(i).optString("createdBy"));
+            blog.setCreatedAt(LocalDateTime.parse(blogsJson.getJSONObject(i).optString("createdAt")));
+            blogList.add(blog);
         }
         return blogList;
     }
 
+    public static Blog getBlog(String sessionId, String blogId) throws UnauthorizedAccessException, RuntimeException ,CouldNotConnectToServer{
+        Map<String, Object> data = Map.of("blogId", blogId);
+        JSONObject response = sendRequest("getBlog", sessionId, data);
+        if (!response.optString("status").equals("ok")) {
+            if (response.optString("message").equals("Unauthorized"))
+                throw new UnauthorizedAccessException("Unauthorized access");
+            else
+                throw new RuntimeException("Failed to get blog: " + response.optString("message"));
+        }
+        JSONObject blogJson = response.optJSONObject("data");
+        Blog blog = new Blog(blogJson.getString("blogId"));
+        blog.setBlogTitle(blogJson.getString("blogTitle"));
+        blog.setBlogContent(blogJson.getString("blogContent"));
+        blog.setCreatedBy(blogJson.getString("createdBy"));
+        blog.setCreatedAt(LocalDateTime.parse(blogJson.getString("createdAt")));
 
+        JSONArray commentsArray = blogJson.optJSONArray("comments");
+        List<Comment> comments = new ArrayList<>();
+        if (commentsArray != null) {
+            for (int i = 0; i < commentsArray.length(); i++) {
+                JSONObject commentJson = commentsArray.optJSONObject(i);
+                Comment comment = new Comment(commentJson.optString("commentId"));
+                comment.setCommentText(commentJson.optString("commentText"));
+                comment.setCreatedBy(commentJson.optString("createdBy"));
+                comment.setCreatedAt(LocalDateTime.parse(commentJson.optString("createdAt")));
+                comment.setParentCommentId(commentJson.optString("parentCommentId", null));
+                comments.add(comment);
+            }
+        }
+        blog.setComments(comments);
+        
+        return blog;
+    }
 
 
     public static byte[] getFile(String sessionId, String fileId) throws UnauthorizedAccessException, RuntimeException, CouldNotConnectToServer {
