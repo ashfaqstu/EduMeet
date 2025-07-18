@@ -1,8 +1,11 @@
 package com.example.edumeet;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.geometry.Bounds;
+import javafx.scene.Node;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
@@ -44,37 +47,25 @@ public class askController implements Initializable,askHandling {
         }
 
     }
-    void queryForAI() throws IOException {
-        if (ifAsked == false) {
-            String in= getIn();
-            if(in.equals("") || getIn().isBlank()) {
-                return;
-            }
-            if (moved == false) {
-                moveSearchBox();
-                moved = true;
-            }
-            enable();
-
-            String a="";
-            for(String s: responseList) {
-                a += s;
-
-            }
-            String b;
-            if(responseList.size()!=0) b=in+ "\n the followings are past convo so do current prompt by reading the context but dont say the text to provide the context\n " + a;
-            else b=in+"";
-            //b += " \nTry to answer in short but if i say details then you will answer me in details and reply casusally";
-            promptedBoxInsert(in);
-            System.out.println(b);
-            GenerateTextFromTextInput resopnse = new GenerateTextFromTextInput(this,b);
-            resopnse.start();
+    void queryForAI(String in) throws IOException {
+        String a="";
+        for(String s: responseList) {
+            a += s;
 
         }
+        String b;
+        if(responseList.size()!=0) b=in+ "\n the followings are past convo so do current prompt by reading the context but dont say the text to provide the context\n " + a;
+        else b=in+"";
+        //b += " \nTry to answer in short but if i say details then you will answer me in details and reply casusally";
+        promptedBoxInsert(in);
+        System.out.println(b);
+        GenerateTextFromTextInput resopnse = new GenerateTextFromTextInput(this,b);
+        resopnse.start();
+
 
     }
-    void queryForModel(){
-        String text= getIn();
+    void queryForModel(String text){
+
         WebView webView = new WebView();
         webView.prefHeight(600);
         webView.prefWidth(800);
@@ -82,7 +73,7 @@ public class askController implements Initializable,askHandling {
         webView.minWidth(800);
         ModelController modelController = new ModelController();
         modelController.initialize(webView, text);
-        VBox node = new VBox();
+        HBox node = new HBox();
         node.setPrefWidth(800);
         node.setPrefHeight(600);
         node.setMinWidth(800);
@@ -100,33 +91,57 @@ public class askController implements Initializable,askHandling {
             scrollPaned.setHvalue(clamp(scrollPaned.getHvalue() - hDelta));
             e.consume();
         });
+        disable();
+        responseBox.getChildren().removeIf(child -> child instanceof HBox);
         node.getChildren().add(webView);
         responseBox.getChildren().add(node);
         scrollPaned.setVvalue(1);
 
     }
     private static double clamp(double v) { return Math.max(0, Math.min(1, v)); }
+
+
+     void queryForImage(String in) {
+        System.out.println("Image query for: " + in);
+    }
+
+
+
     @FXML
     void enterPressed(MouseEvent event) throws IOException {
-        if(mode==0)queryForAI();
-        if(mode==1)queryForModel();
-        if(mode==2){
-            System.out.println("imag");
-        }
+        promptHandling();
+
     }
+
     @FXML
     void enterPressedKey(KeyEvent event) throws IOException {
         if(event.getCode() != KeyCode.ENTER) {
             return;
         }
-        if(mode==0)queryForAI();
-        if(mode==1)queryForModel();
-        if(mode==2){
-            System.out.println("imag");
-        }
+        promptHandling();
+
     }
 
+    private void promptHandling() throws IOException {
+        if (!ifAsked) {
+            String in= getIn();
+            if(in.equals("") || getIn().isBlank()) {
+                return;
+            }
+            if (!moved) {
+                moveSearchBox();
+                moved = true;
+            }
+            enable();
+            if(mode==0)queryForAI(in);
+            if(mode==1)queryForModel(in);
+            if(mode==2){
+                queryForImage(in);
+            }
 
+
+        }
+    }
 
     @FXML
     private HBox loadContainer;
@@ -167,10 +182,25 @@ void promptedBoxInsert(String Text) throws IOException {
         controller.redirectScroll(scrollPaned);
         controller.setPromptedText(Text);
         responseBox.getChildren().add(node);
-        scrollPaned.setVvalue(1);
+        scrollNodeToTop(scrollPaned, node);
         disable();
     }
+    public static void scrollNodeToTop(ScrollPane sp, Node node) {
+        // runLater → wait for JavaFX to finish its layout pass
+        Platform.runLater(() -> {
+            Bounds contentBounds  = sp.getContent().getLayoutBounds();   // entire VBox
+            Bounds viewportBounds = sp.getViewportBounds();              // visible area
+            Bounds nodeBounds     = node.getBoundsInParent();            // node ↳ VBox
 
+            double contentHeight  = contentBounds.getHeight();
+            double viewportHeight = viewportBounds.getHeight();
+            double nodeTop        = nodeBounds.getMinY();                // px from content top
+
+            // scrollbar value in [0 … 1]
+            double v = nodeTop / (contentHeight - viewportHeight);
+            sp.setVvalue(Math.max(0, Math.min(1, v)));                   // clamp for safety
+        });
+    }
     private int afterh = 104;
     @FXML
 

@@ -11,8 +11,11 @@ import com.example.edumeet.models.Blog;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.geometry.Pos;
 import javafx.scene.control.Label;
+import javafx.scene.effect.GaussianBlur;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
 public class ForumPanelController implements Initializable {
@@ -22,12 +25,19 @@ public class ForumPanelController implements Initializable {
     private Pane noBlogFoundLayer;
 
     private CommonController commonController;
-
+    @FXML
+    private StackPane panelStackPane;
+    @FXML
+    private VBox mainVbox;
     @FXML
     private void createBlogButtonClicked() {
-        commonController.getLayout().setCenter(getBlogCreatePage());
+        mainVbox.setEffect(new GaussianBlur(10));
+
+        panelStackPane.getChildren().add(getBlogCreatePage());
+
     }
-    
+
+
 
     //helper loader
     public Pane getBlogCreatePage() {
@@ -36,6 +46,7 @@ public class ForumPanelController implements Initializable {
             Pane createBlogPane = loader.load();
             BlogCreatePageController blogCreatePageController = loader.getController();
             blogCreatePageController.setCommonController(commonController);
+            blogCreatePageController.setVariables(panelStackPane,mainVbox);
             return createBlogPane;
         } catch (IOException e) {
             e.printStackTrace();
@@ -72,12 +83,17 @@ public class ForumPanelController implements Initializable {
                 blogsContainer.getChildren().add(blogPane);
                 blogPane.setOnMouseClicked(event -> {
                     try {
+
                         FXMLLoader loader = new FXMLLoader(getClass().getResource("blogDetailsPage.fxml"));
-                        Pane blogDetailsPane = loader.load();
+                        VBox blogDetailsPane = loader.load();
+                        blogDetailsPane.setAlignment(Pos.CENTER );
                         BlogDetailsPageController blogDetailsController = loader.getController();
                         blogDetailsController.init(blog, ForumPanelController.this);
                         blogDetailsController.setCommonController(commonController);
-                        commonController.getLayout().setCenter(blogDetailsPane);
+//                        commonController.getLayout().setCenter(blogDetailsPane);
+                        mainVbox.setEffect(new GaussianBlur(10));
+                        blogDetailsController.setVariables(panelStackPane,mainVbox);
+                        panelStackPane.getChildren().add(blogDetailsPane);
                     } catch (IOException e) {
                         e.printStackTrace();
                     }

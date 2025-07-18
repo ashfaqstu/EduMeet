@@ -10,8 +10,10 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import org.fife.ui.rsyntaxtextarea.RSyntaxTextArea;
 import org.fife.ui.rsyntaxtextarea.SyntaxConstants;
+import org.fife.ui.rsyntaxtextarea.Theme;
 
 import javax.swing.*;
+import java.awt.*;
 import java.io.*;
 
 public class IDEController {
@@ -39,8 +41,17 @@ public class IDEController {
         editor.setSyntaxEditingStyle(SyntaxConstants.SYNTAX_STYLE_JAVA);
         editor.setCodeFoldingEnabled(true);
         editor.setWrapStyleWord(true);
-        editor.setFont(new java.awt.Font("Monospaced", java.awt.Font.PLAIN, 14));
+        editor.setFont(new java.awt.Font("Monospaced", java.awt.Font.PLAIN, 18));
+        editor.setBackground(Color.BLACK);
 
+        try (InputStream in = RSyntaxTextArea.class
+                .getResourceAsStream("/org/fife/ui/rsyntaxtextarea/themes/monokai.xml")) {
+            Theme theme = Theme.load(in);    // parses the XML
+            theme.apply(editor);           // paints everything
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        editor.setFont(editor.getFont().deriveFont(18f));
         // Embed the RSyntaxTextArea inside SwingNode
         SwingNode swingNode = editorSwingNode;
         createSwingContent(swingNode);
@@ -57,6 +68,11 @@ public class IDEController {
     private void createSwingContent(SwingNode swingNode) {
         JPanel panel = new JPanel();
         panel.add(editor);
+
+        panel.setLayout(new BorderLayout());
+        panel.add(editor, BorderLayout.CENTER);
+        panel.setBackground(Color.BLACK);
+
 
         JScrollPane scrollPane = new JScrollPane(panel);
 

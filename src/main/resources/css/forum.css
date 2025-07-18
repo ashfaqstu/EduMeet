@@ -1,0 +1,73 @@
+.panelButton{
+ -fx-background-color: rgb(101, 101, 202);
+    -fx-background-radius: 60;
+    -fx-effect: dropshadow(gaussian, #000000, 10, 0.1, 0, 2);
+    -fx-text-fill: #191417;
+}
+
+.panelButton:hover{
+    -fx-background-color: rgb(76, 76, 152);
+    -fx-background-radius: 60;
+    -fx-effect: dropshadow(gaussian, #000000, 10, 0.1, 0, 2);
+    -fx-text-fill: #191417;
+}
+
+.upPanel{
+    -fx-background-color: rgb(25, 20, 23);
+
+}
+.scroll-pane {
+    -fx-background-color: #000000;  /* Light gray background for the ScrollPane */
+    -fx-border-color: #000000;         /* Border color */
+    -fx-border-width: 1px;          /* Border width */
+}
+
+/* Style the viewport (the area where the content is placed) */
+.scroll-pane .viewport {
+    -fx-background-color: linear-gradient(to bottom, #0e0a0c, #191417, #0e0a0c);  /* Gradient background for the content area */
+}
+
+.blogCreatePanel{
+    -fx-background-color: #191417;
+    -fx-background-radius: 20;
+    -fx-padding: 20;
+
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, #000000, 10, 0.1, 0, 2);
+
+}
+
+.textFill{
+    -fx-text-fill: #b9abb4;
+    -fx-fill:#191417FF ;
+    -fx-background-color: #352a31;
+    -fx-background-radius: 30;
+
+}
+.textarea {
+    -fx-background-color: #352a31;
+    -fx-background-radius: 20;
+    -fx-fill: black;
+    -fx-text-fill: #b9abb4;
+    -fx-font-size: 14px;
+
+
+    -fx-control-inner-background: #352a31; /* Background color for the inner area where text is typed */
+}
+.overview{
+    -fx-background-color: #191417;
+    -fx-background-radius: 20;
+
+
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, #000000, 10, 0.1, 0, 2);
+}
+
+.blogComment{
+    -fx-background-color: #191417;
+    -fx-background-radius: 20;
+    -fx-padding: 20;
+
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, #000000, 10, 0.1, 0, 2);
+}

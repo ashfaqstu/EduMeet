@@ -10,6 +10,8 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 
 public class BlogCreatePageController implements Initializable{
     @FXML
@@ -18,8 +20,12 @@ public class BlogCreatePageController implements Initializable{
     TextArea blogTextArea;
     @FXML
     Button createButton;
-
-    
+    private VBox vBox;
+    private StackPane stackPane;
+    public void setVariables(StackPane stackPane, VBox vBox) {
+        this.stackPane = stackPane;
+        this.vBox = vBox;
+    }
     @Override
     public void initialize(URL location, ResourceBundle resources) {
 
@@ -30,7 +36,8 @@ public class BlogCreatePageController implements Initializable{
     }
     @FXML
     void backClicked() {
-        commonController.getLayout().setCenter(commonController.getForumPanel());
+        stackPane.getChildren().remove(this.stackPane.getChildren().size() - 1);
+        vBox.setEffect(null);
     }
     @FXML
     void createButtonClicked() {

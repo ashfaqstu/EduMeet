@@ -7,10 +7,12 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
@@ -25,6 +27,7 @@ import java.util.ResourceBundle;
 
 import com.example.edumeet.models.*;
 import javafx.scene.shape.Rectangle;
+import javafx.stage.Stage;
 
 import static com.example.edumeet.App.getPrimaryStage;
 
@@ -132,7 +135,7 @@ public class CommonController implements Initializable {
         FXMLLoader loader = new FXMLLoader();
         loader.setLocation(getClass().getResource("forumPanel.fxml"));
         try {
-            VBox page=loader.load();
+            StackPane page=loader.load();
             ForumPanelController forumPanelController = loader.getController();
             forumPanelController.setCommonController(this); // Set the common controller reference
             return page;
@@ -318,6 +321,18 @@ public class CommonController implements Initializable {
 
     private void handleTextInput(String text) {
         dotMatrixDinoController.updateBannerText(text);  // Send the text to DotMatrixDinoController for display
+//        if(text.equals("HT")) {
+//            Stage stage = new Stage();
+//            Image image = new Image("D:\\Javafx\\new\\src\\main\\resources\\images\\falling.gif");
+//            ImageView imageView = new ImageView(image);
+//            Parent root = new StackPane(imageView);
+//            Scene scene = new Scene(root);
+//            stage.setScene(scene);
+//            stage.setTitle("Gwendoline's Falling");
+//            stage.setResizable(false);
+//            stage.show();
+//
+//        }
     }
     @FXML
     private void inputRealTime(KeyEvent e){

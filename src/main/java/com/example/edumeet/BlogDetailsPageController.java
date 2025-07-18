@@ -19,6 +19,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 
@@ -44,19 +45,26 @@ public class BlogDetailsPageController implements Initializable {
     private Map<String, Comment> commentMap = new HashMap<>();
     private Map<Comment, List<Comment>> commentAdjacencyList = new HashMap<>();
     
-
+    private StackPane stackPane;
+    private VBox vBox;
     @FXML
     void backClicked(){
-        FXMLLoader loader = new FXMLLoader();
-        loader.setLocation(getClass().getResource("forumPanel.fxml"));
-        try {
-            VBox page=loader.load();
-            ForumPanelController forumPanelController = loader.getController();
-            forumPanelController.setCommonController(commonController); // Set the common controller reference
-            commonController.getLayout().setCenter(page);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        stackPane.getChildren().remove(this.stackPane.getChildren().size() - 1);
+        vBox.setEffect(null);
+//        FXMLLoader loader = new FXMLLoader();
+//        loader.setLocation(getClass().getResource("forumPanel.fxml"));
+//        try {
+//            StackPane page=loader.load();
+//            ForumPanelController forumPanelController = loader.getController();
+//            forumPanelController.setCommonController(commonController); // Set the common controller reference
+//            commonController.getLayout().setCenter(page);
+//        } catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
+    }
+    void setVariables( StackPane stackPane,VBox vbox) {
+        this.stackPane = stackPane;
+        this.vBox = vbox;
     }
 
     
@@ -125,18 +133,18 @@ public class BlogDetailsPageController implements Initializable {
                                 }
                                 try {
                                     ServerHandler.commentInBlog(SessionTracker.getSessionId(), blogId, commentingText.getText(), comment.getCommentId());
-                                    FXMLLoader loader = new FXMLLoader(getClass().getResource("blogDetailsPage.fxml"));
-                                    Pane blogDetailsPane;
-                                    try {
-                                        blogDetailsPane = loader.load();
-                                    } catch (IOException e) {
-                                        e.printStackTrace();
-                                        return;
-                                    }
-                                    BlogDetailsPageController blogDetailsController = loader.getController();
-                                    blogDetailsController.init(blog, parentController);
-                                    blogDetailsController.setCommonController(commonController);
-                                    commonController.getLayout().setCenter(blogDetailsPane);
+//                                    FXMLLoader loader = new FXMLLoader(getClass().getResource("blogDetailsPage.fxml"));
+//                                    Pane blogDetailsPane;
+//                                    try {
+//                                        blogDetailsPane = loader.load();
+//                                    } catch (IOException e) {
+//                                        e.printStackTrace();
+//                                        return;
+//                                    }
+//                                    BlogDetailsPageController blogDetailsController = loader.getController();
+//                                    blogDetailsController.init(blog, parentController);
+//                                    blogDetailsController.setCommonController(commonController);
+//                                    commonController.getLayout().setCenter(blogDetailsPane);
 
                                 } catch (UnauthorizedAccessException e) {
                                     Router.routToLogin();
@@ -191,18 +199,18 @@ public class BlogDetailsPageController implements Initializable {
                 }
                 try {
                     ServerHandler.commentInBlog(SessionTracker.getSessionId(), blogId, commentingText.getText(), "");
-                    FXMLLoader loader = new FXMLLoader(getClass().getResource("blogDetailsPage.fxml"));
-                    Pane blogDetailsPane;
-                    try {
-                        blogDetailsPane = loader.load();
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                        return;
-                    }
-                    BlogDetailsPageController blogDetailsController = loader.getController();
-                    blogDetailsController.init(blog, parentController);
-                    blogDetailsController.setCommonController(commonController);
-                    commonController.getLayout().setCenter(blogDetailsPane);
+//                    FXMLLoader loader = new FXMLLoader(getClass().getResource("blogDetailsPage.fxml"));
+//                    Pane blogDetailsPane;
+//                    try {
+//                        blogDetailsPane = loader.load();
+//                    } catch (IOException e) {
+//                        e.printStackTrace();
+//                        return;
+//                    }
+//                    BlogDetailsPageController blogDetailsController = loader.getController();
+//                    blogDetailsController.init(blog, parentController);
+//                    blogDetailsController.setCommonController(commonController);
+//                    commonController.getLayout().setCenter(blogDetailsPane);
 
                 } catch (UnauthorizedAccessException e) {
                     Router.routToLogin();

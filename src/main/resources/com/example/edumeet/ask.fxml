@@ -16,7 +16,7 @@
          <content>
             <VBox fx:id="responseBox" layoutX="83.0" prefHeight="286.0" prefWidth="844.0" spacing="20.0">
                <padding>
-                  <Insets bottom="90.0" left="20.0" right="20.0" top="20.0" />
+                  <Insets bottom="120.0" left="20.0" right="20.0" top="20.0" />
                </padding>
             </VBox>
          </content>

@@ -5,19 +5,18 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<VBox prefHeight="95.0" prefWidth="547.0" style="-fx-background-color: e0e0e0; -fx-border-radius: 50;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox prefHeight="95.0" prefWidth="547.0" styleClass="overview" stylesheets="@../../../css/forum.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <Pane prefHeight="96.0" prefWidth="547.0" style="-fx-background-color: transparent;" VBox.vgrow="ALWAYS">
+      <Pane prefHeight="96.0" prefWidth="547.0" style="-fx-background-color: transparent; -fx-background-radius: 30;" VBox.vgrow="ALWAYS">
          <children>
-            <Label fx:id="blogTitle" layoutX="60.0" layoutY="9.0" text="Title">
+            <Label fx:id="blogTitle" layoutX="60.0" layoutY="9.0" text="Title" textFill="#b072b0">
                <font>
                   <Font name="System Bold" size="30.0" />
                </font>
             </Label>
-            <Label fx:id="blogCreatedBy" layoutX="131.0" layoutY="46.0" text="Creator's name" />
-            <Label layoutX="64.0" layoutY="45.0" text="Created by" />
-            <Label fx:id="blogCreatedAt" layoutX="64.0" layoutY="63.0" text="Created At">
+            <Label fx:id="blogCreatedBy" layoutX="131.0" layoutY="46.0" text="Creator's name" textFill="#881fc4" />
+            <Label layoutX="64.0" layoutY="45.0" text="Created by" textFill="#881fc4" />
+            <Label fx:id="blogCreatedAt" layoutX="64.0" layoutY="63.0" text="Created At" textFill="#881fc4">
                <font>
                   <Font name="System Italic" size="12.0" />
                </font>

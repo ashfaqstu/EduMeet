@@ -6,16 +6,15 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" stylesheets="@../../../css/forum.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <VBox spacing="5.0">
+      <VBox spacing="5.0" styleClass="blogComment">
          <children>
-            <TextField fx:id="blogCommentingText" minHeight="30.0" minWidth="300.0" promptText="Write your comment" />
+            <TextField fx:id="blogCommentingText" minHeight="30.0" minWidth="300.0" promptText="Write your comment" styleClass="textFill" />
             <HBox spacing="5.0">
                <children>
-                  <Button fx:id="blogCommentSendButton" mnemonicParsing="false" text="Send" />
-                  <Button fx:id="blogCommentCancelButton" mnemonicParsing="false" text="Cancel" />
+                  <Button fx:id="blogCommentSendButton" mnemonicParsing="false" styleClass="panelButton" text="Send" />
+                  <Button fx:id="blogCommentCancelButton" mnemonicParsing="false" styleClass="panelButton" text="Cancel" />
                </children>
             </HBox>
          </children>
