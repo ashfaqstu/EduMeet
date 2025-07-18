@@ -135,7 +135,7 @@ public class CommonController implements Initializable {
         FXMLLoader loader = new FXMLLoader();
         loader.setLocation(getClass().getResource("forumPanel.fxml"));
         try {
-            StackPane page=loader.load();
+            Pane page=loader.load();
             ForumPanelController forumPanelController = loader.getController();
             forumPanelController.setCommonController(this); // Set the common controller reference
             return page;
