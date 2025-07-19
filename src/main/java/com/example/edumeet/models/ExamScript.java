@@ -10,6 +10,7 @@ public class ExamScript {
     private List<Question> questions;
     private boolean isPublic;
     private boolean isResultPublished;
+    private boolean isExamAllowed;
 
     public ExamScript(String examScriptId) {
         this.examScriptId = examScriptId;
@@ -64,7 +65,13 @@ public class ExamScript {
         this.isResultPublished = isResultPublished;
     }
 
-    
+    public boolean isExamAllowed() {
+        return isExamAllowed;
+    }
+
+    public void setExamAllowed(boolean isExamAllowed) {
+        this.isExamAllowed = isExamAllowed;
+    }
 
 
 }

@@ -1,12 +1,13 @@
 package com.example.edumeet.models;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class Question {
     public String questionId;
     private String createdBy;
     private String question;
-    private ArrayList<String> options = new ArrayList<>();
+    private List<String> options = new ArrayList<>();
     private int correctOptionIndex;
     private String explanation;
 
@@ -38,11 +39,11 @@ public class Question {
         this.question = question;
     }
 
-    public ArrayList<String> getOptions() {
+    public List<String> getOptions() {
         return options;
     }
 
-    public void setOptions(ArrayList<String> options) {
+    public void setOptions(List<String> options) {
         this.options = options;
     }
 

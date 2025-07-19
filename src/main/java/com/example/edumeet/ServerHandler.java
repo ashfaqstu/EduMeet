@@ -14,6 +14,7 @@ import java.util.Map;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
+import org.lwjgl.system.CallbackI.J;
 
 import com.example.edumeet.models.*;
 
@@ -461,12 +462,44 @@ public class ServerHandler {
             }
         }
         course.setLessons(lessons);
+
+
+        JSONArray examScriptsArray = c.optJSONArray("examScripts");
+        List<ExamScript> examScripts = new ArrayList<>();
+        if (examScriptsArray != null) {
+            for (int i = 0; i < examScriptsArray.length(); i++) {
+                JSONObject examScriptJson = examScriptsArray.optJSONObject(i);
+                if (examScriptJson != null) {
+                    ExamScript examScript = new ExamScript(examScriptJson.optString("examScriptId"));
+                    examScript.setTopicName(examScriptJson.optString("topicName"));
+                    examScript.setCreatedBy(examScriptJson.optString("createdBy"));
+                    examScripts.add(examScript);
+                }
+            }
+        }
+
+        course.setExamScriptList(examScripts);
+
         return course;
     }
 
 
-    public static String createExamScript(String sessionId, String courseId, String title) throws UnauthorizedAccessException, RuntimeException,CouldNotConnectToServer {
-        Map<String, Object> data = Map.of("courseId", courseId, "title", title);
+    public static String createExamScript(String sessionId, String courseId, ExamScript examScript) throws UnauthorizedAccessException, RuntimeException,CouldNotConnectToServer {
+
+        Map<String, Object> data = Map.of("courseId", courseId, 
+            "topicName", examScript.getTopicName(),
+            "isPublic", examScript.isPublic(),
+            "isExamAllowed", examScript.isExamAllowed(),
+            "isResultPublished", examScript.isResultPublished(),
+            "questions", examScript.getQuestions().stream().map(q -> {
+                Map<String, Object> questionData = new HashMap<>();
+                questionData.put("questionText", q.getQuestion());
+                questionData.put("options", q.getOptions());
+                questionData.put("correctOptionIndex", q.getCorrectOptionIndex());
+                questionData.put("explanation", q.getExplanation());
+                return questionData;
+            }).toList()
+        );
         JSONObject response = sendRequest("createExamScript", sessionId, data);
         if (!response.optString("status").equals("ok")) {
             if (response.optString("message").equals("Unauthorized"))
@@ -475,6 +508,32 @@ public class ServerHandler {
                 throw new RuntimeException("Failed to create exam script: " + response.optString("message"));
         }
         return response.optJSONObject("data").getString("examScriptId");
+    }
+
+    public static void updateExamScript(String SessionId, ExamScript examScript) throws UnauthorizedAccessException, RuntimeException, CouldNotConnectToServer {
+        Map<String, Object> data = Map.of(
+            "examScriptId", examScript.getExamScriptId(),
+            "topicName", examScript.getTopicName(),
+            "isPublic", examScript.isPublic(),
+            "isExamAllowed", examScript.isExamAllowed(),
+            "isResultPublished", examScript.isResultPublished(),
+            "questions", examScript.getQuestions().stream().map(q -> {
+                Map<String, Object> questionData = new HashMap<>();
+                questionData.put("questionText", q.getQuestion());
+                questionData.put("options", q.getOptions());
+                questionData.put("correctOptionIndex", q.getCorrectOptionIndex());
+                questionData.put("explanation", q.getExplanation());
+                return questionData;
+            }).toList()
+        );
+        JSONObject response = sendRequest("updateExamScript", SessionId, data);
+        if (!response.optString("status").equals("ok")) {
+            if (response.optString("message").equals("Unauthorized"))
+                throw new UnauthorizedAccessException("Unauthorized access");
+            else
+                throw new RuntimeException("Failed to update exam script: " + response.optString("message"));
+        }
+        
     }
 
     public static void addQuestionToExamScript(String sessionId, String scriptId, String question) throws UnauthorizedAccessException, RuntimeException ,CouldNotConnectToServer{
@@ -488,7 +547,7 @@ public class ServerHandler {
         }
     }
 
-    public static JSONObject getExamScript(String sessionId, String scriptId) throws UnauthorizedAccessException, RuntimeException ,CouldNotConnectToServer{
+    public static ExamScript getExamScript(String sessionId, String scriptId) throws UnauthorizedAccessException, RuntimeException ,CouldNotConnectToServer{
         Map<String, Object> data = Map.of("examScriptId", scriptId);
         JSONObject response = sendRequest("getExamScript", sessionId, data);
         if (!response.optString("status").equals("ok")) {
@@ -497,7 +556,38 @@ public class ServerHandler {
             else
                 throw new RuntimeException("Failed to get exam script: " + response.optString("message"));
         }
-        return response.optJSONObject("data");
+        JSONObject examScriptJson = response.optJSONObject("data");
+        ExamScript examScript = new ExamScript(examScriptJson.getString("examScriptId"));
+        examScript.setTopicName(examScriptJson.getString("topicName"));
+        examScript.setCreatedBy(examScriptJson.getString("createdBy"));
+        JSONArray questionsArray = examScriptJson.optJSONArray("questions");
+        List<Question> questions = new ArrayList<>();
+        if (questionsArray != null) {
+            for (int i = 0; i < questionsArray.length(); i++) {
+                JSONObject questionJson = questionsArray.optJSONObject(i);
+                if (questionJson != null) {
+                    Question question = new Question(questionJson.optString("questionId"));
+                    question.setQuestion(questionJson.optString("questionText"));
+                    JSONArray optionsArray = questionJson.optJSONArray("options");
+                    List<String> options = new ArrayList<>();
+                    if (optionsArray != null) {
+                        for (int j = 0; j < optionsArray.length(); j++) {
+                            options.add(optionsArray.optString(j));
+                        }
+                    }
+                    question.setOptions(options);
+                    question.setCorrectOptionIndex(questionJson.optInt("correctOptionIndex", -1));
+                    question.setExplanation(questionJson.optString("explanation"));
+                    questions.add(question);
+                }
+            }
+        }
+        examScript.setQuestions(questions);
+        examScript.setPublic(examScriptJson.optBoolean("isPublic", false));
+        examScript.setExamAllowed(examScriptJson.optBoolean("isExamAllowed", false));
+        examScript.setResultPublished(examScriptJson.optBoolean("isResultPublished", false));
+
+        return examScript;
     }
 
     

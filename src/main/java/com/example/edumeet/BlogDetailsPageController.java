@@ -141,6 +141,7 @@ public class BlogDetailsPageController implements Initializable {
                                     commentAdjacencyList.get(comment).add(newComment);
                                     loadCommentTree(newComment, thisCommentsContainer);
                                     thisCommentsContainer.getChildren().remove(commentingPane);
+                                    isReplyActive = false;
 //                                    FXMLLoader loader = new FXMLLoader(getClass().getResource("blogDetailsPage.fxml"));
 //                                    Pane blogDetailsPane;
 //                                    try {
@@ -162,6 +163,7 @@ public class BlogDetailsPageController implements Initializable {
                                 } catch (CouldNotConnectToServer e) {
                                     e.printStackTrace();
                                 }
+                                
                             });
                             commentCancelButton.setOnAction(cancelEvent -> {
                                 // Logic to handle cancel button click
@@ -211,6 +213,7 @@ public class BlogDetailsPageController implements Initializable {
                     commentMap.put(newComment.getCommentId(), newComment);
                     loadCommentTree(newComment, blogCommentsContainer);
                     blogCommentsContainer.getChildren().remove(commentingPane);
+                    isCommentActive = false;
 
 //                    FXMLLoader loader = new FXMLLoader(getClass().getResource("blogDetailsPage.fxml"));
 //                    Pane blogDetailsPane;

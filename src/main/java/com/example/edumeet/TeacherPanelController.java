@@ -11,6 +11,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 
 public class TeacherPanelController implements Initializable{
@@ -20,6 +21,7 @@ public class TeacherPanelController implements Initializable{
     private Button addCoursesButton;
     @FXML 
     private Button addLessonsButton;
+    
 
 
     @FXML
@@ -42,8 +44,37 @@ public class TeacherPanelController implements Initializable{
         loadEnrollRequests();
         System.out.println("loadEnrollRequests called");
     }
+    @FXML
+    private void examManagerButtonClick() {
+        System.out.println("Exam Manager button clicked");
+        // Handle the button click event
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("teacherExamManager.fxml"));
+        try {
+            Pane page = loader.load();
+            TeacherExamManagerController controller = loader.getController();
+            controller.setParentController(this);
+            teacherContent.getChildren().clear();
+            teacherContent.getChildren().setAll(page);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    public TeacherExamManagerController loadTeacherExamManager() {
+        System.out.println("Loading Teacher Exam Manager");
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("teacherExamManager.fxml"));
+        try {
+            Pane page = loader.load();
+            TeacherExamManagerController controller = loader.getController();
+            controller.setParentController(this);
+            teacherContent.getChildren().clear();
+            teacherContent.getChildren().setAll(page);
+            return controller;
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
 
-    
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         // TODO Auto-generated method stub

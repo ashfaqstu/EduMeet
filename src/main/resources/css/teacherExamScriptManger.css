@@ -1,0 +1,57 @@
+.background{
+    -fx-background-color: #231D2B;
+}
+
+
+.choice-box {
+    -fx-text-fill: #FFFFFF;
+}
+
+
+.choice-box .arrow {
+    -fx-background-color: #FFFFFF;
+
+    /* -fx-shape: "M0,0 L8,0 L4,6 Z"; */
+    /* -fx-stroke: #FFFFFF; */
+    /* -fx-stroke-width: 2;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0; */
+    /* -fx-padding: 0; */
+    /* -fx-padding: 0 8 0 0; */
+    -fx-scale-x: 1.5;
+    -fx-scale-y: 1.5;
+}
+
+
+.question-element {
+    -fx-text-fill: #FFFFFF;
+
+}
+
+.question-element * {
+    -fx-text-fill: #FFFFFF;
+    
+}
+
+.question-element .question-text {
+    -fx-control-inner-background: #6B00A9;
+    -fx-background-color: #6B00A9;
+    -fx-highlight-fill: #ffffff;
+    -fx-highlight-text-fill: #000000;
+    -fx-prompt-text-fill: #B39DDB;
+    -fx-border-color: #E3C2F8;
+    
+}
+
+
+.purple-elements{
+    -fx-background-color: #6B00A9;
+    -fx-background-radius: 20;
+    -fx-text-fill: #FFFFFF;
+    
+}
+.light-purple-elements{
+    -fx-background-color: #E3C2F8;
+    -fx-background-radius: 20;
+    -fx-text-fill: #000000;
+}
