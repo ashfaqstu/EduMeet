@@ -59,6 +59,7 @@ public class response {
         if (parser == null) {
             parser   = Parser.builder().build();
             renderer = HtmlRenderer.builder().escapeHtml(true).build();
+
         }
 
         //responseText.setText(rawText);
