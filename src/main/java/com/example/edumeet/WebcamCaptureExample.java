@@ -23,7 +23,7 @@ public class WebcamCaptureExample {
 
         WebCamRun webCamRun = new WebCamRun(outputStream);
         webCamRun.start();
-    }
+}
 }
 
 class WebCamRun extends Thread {

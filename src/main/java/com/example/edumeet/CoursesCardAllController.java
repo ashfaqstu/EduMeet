@@ -4,18 +4,14 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
-import javafx.scene.shape.Rectangle;
 
-import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import com.example.edumeet.models.*;
 
-public class CoursesCardAllController extends coursesController implements Initializable {
+public class CoursesCardAllController extends CoursesController implements Initializable {
     @FXML
     private Label courseCode;
     @FXML

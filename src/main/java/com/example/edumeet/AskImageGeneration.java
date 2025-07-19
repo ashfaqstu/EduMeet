@@ -10,7 +10,7 @@ import java.io.*;
 import java.net.HttpURLConnection;
 import java.net.URL;
 
-public class ImageGeneration {
+public class AskImageGeneration {
     @FXML
     private TextField promptTextField;
     @FXML
@@ -168,7 +168,7 @@ public class ImageGeneration {
     private static void generateImage(String promptText) {
         try {
             // Read the JSON file from resources
-            InputStream inputStream = ImageGeneration.class.getResourceAsStream("/a.json");
+            InputStream inputStream = AskImageGeneration.class.getResourceAsStream("/a.json");
 
             if (inputStream == null) {
                 System.out.println("Error: a.json file not found in resources.");

@@ -38,7 +38,9 @@ public class ClientUIController {
             // new Thread(new VideoSender(out)).start();
             new Thread(new AudioSender(out)).start();
             System.out.println("Audio Sender started");
-            new Thread(new ScreenSender(out)).start();
+//            new Thread(new ScreenSender(out)).start();
+//            System.out.println("SS sender started");
+            new Thread(new VideoSender(out)).start();
             System.out.println("SS sender started");
 
             new Thread(() -> receiveStream()).start();

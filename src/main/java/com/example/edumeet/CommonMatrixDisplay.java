@@ -1,6 +1,5 @@
 package com.example.edumeet;
 
-import javafx.animation.AnimationTimer;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
@@ -8,13 +7,11 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.control.TextField;
-import javafx.animation.PauseTransition;
-import javafx.util.Duration;
 import javafx.application.Platform;
 
 import java.util.*;
 
-public class DotMatrixDinoController {
+public class CommonMatrixDisplay {
 
     private static final int CANVAS_W = 200;
     private static final int CANVAS_H = 66;
@@ -55,7 +52,7 @@ public class DotMatrixDinoController {
     // Define custom emoticons using 5x7 pixel grid
     private static final Map<String, boolean[][]> EMOTICONS = new HashMap<>();
 
-    public DotMatrixDinoController() {
+    public CommonMatrixDisplay() {
         this.canvas = new Canvas(CANVAS_W, CANVAS_H);
         buildFont();  // Build the font when DotMatrixDinoController is created
         buildEmoticons();  // Define the custom emoticons

@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane focusTraversable="true" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="650.0" prefWidth="1248.0" styleClass="commonBack" stylesheets="@../../../css/ask.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.askController">
+<StackPane focusTraversable="true" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="650.0" prefWidth="1248.0" styleClass="commonBack" stylesheets="@../../../css/ask.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.AskController">
    <children>
       <ScrollPane fx:id="scrollPaned" hbarPolicy="NEVER" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="847.0" vbarPolicy="NEVER" StackPane.alignment="CENTER">
          <content>

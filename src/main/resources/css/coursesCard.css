@@ -21,8 +21,8 @@
 
 .button{
     -fx-background-radius: 60;
-    -fx-background-color: linear-gradient(to bottom right, #d8bbff, #b98aff);;
-    -fx-text-fill: #191417;
+    -fx-background-color: #482175;
+    -fx-text-fill: #b224ab;
     -fx-font-weight: bold;
     -fx-font-size: 14px;
     -fx-padding: 5px 5px;
@@ -33,8 +33,9 @@
 
 .button:hover{
     -fx-background-radius: 60;
-    -fx-background-color: linear-gradient(to bottom right, #f3e8ff, #e0c8ff);
-    -fx-text-fill: #3f2f38;
+    -fx-background-color: #b224ab;
+    -fx-text-fill: #482175;
+
     -fx-font-weight: bold;
     -fx-font-size: 14px;
     -fx-padding: 5px 5px;

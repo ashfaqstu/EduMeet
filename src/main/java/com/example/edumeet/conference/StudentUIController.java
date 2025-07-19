@@ -2,10 +2,14 @@ package com.example.edumeet.conference;
 
 import com.example.edumeet.conference.ScreenSender;
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.ToggleButton;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.image.WritableImage;
+import javafx.stage.Stage;
 
 import javax.sound.sampled.*;
 import java.awt.image.BufferedImage;
@@ -15,12 +19,16 @@ import javax.imageio.ImageIO;
 
 public class StudentUIController {
     @FXML
-    private ImageView videoView;
+    private ImageView screenPanel;
     @FXML
-    private ImageView screenView;
+    private ImageView videoPanel;
 
     private DataInputStream in;
     private DataOutputStream out;
+
+    @FXML
+    private ToggleButton audioButton;
+    private Thread audioThread,streamThread;
 
     public void initialize() {
         try {
@@ -28,26 +36,51 @@ public class StudentUIController {
             BufferedInputStream bis = new BufferedInputStream(socket.getInputStream());
             in = new DataInputStream(bis);
             out = new DataOutputStream(socket.getOutputStream());
-            // Use try-with-resources for the socket and streams if possible
-            // However, since 'in' and 'out' are used in other threads and class methods,
-            // you cannot use try-with-resources directly here without refactoring.
-            // If you want to use try-with-resources, you would need to refactor the code
-            // so that all usage of 'in', 'out', and 'socket' are within the try block's scope.
-            // For now, ensure you close them in closeResources().
 
-            // new Thread(new VideoSender(out)).start();
-            new Thread(new AudioSender(out)).start();
-            System.out.println("Audio Sender started");
-//            new Thread(new ScreenSender(out)).start();
-//            System.out.println("SS sender started");
-            new Thread(new VideoSender(out)).start();
-            System.out.println("SS sender started");
 
-            new Thread(() -> receiveStream()).start();
-        } catch (IOException e) {
+            streamThread= new Thread(() -> receiveStream());
+            streamThread.start();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+    }
+    @FXML
+    public void leaveAction(){
+        try{
+            if (streamThread != null && streamThread.isAlive()) {
+                streamThread.interrupt();
+            }
+            if (audioThread != null && audioThread.isAlive()) {
+                audioThread.interrupt();
+            }
+            closeResources();
+            Stage stage = (Stage) audioButton.getScene().getWindow();
+            stage.close();
+        } catch (Exception e) {
             e.printStackTrace();
         }
+        Stage stage = (Stage) audioButton.getScene().getWindow();
+        if (stage != null) {
+            stage.close(); // Close the current stage
+        }
     }
+    @FXML
+    private void onClickAudio(ActionEvent event) {
+        if(audioButton.isSelected()){
+            audioButton.setText("Stop Audio");
+            audioThread = new Thread(new AudioSender(out));
+            audioThread.start();
+            System.out.println("Audio Sender started");
+        }
+        else {
+            audioButton.setText("Start Audio");
+            if (audioThread != null && audioThread.isAlive()) {
+                audioThread.interrupt();
+                System.out.println("Audio Sender stopped");
+            }
+        }
+    }
+
 
     // Add a method to close resources when done
     public void closeResources() {
@@ -77,11 +110,11 @@ public class StudentUIController {
                 switch (type) {
                     case "VIDEO":
                         BufferedImage vImg = ImageIO.read(new ByteArrayInputStream(data));
-                        updateImageView(videoView, vImg);
+                        updateImageView(videoPanel, vImg);
                         break;
                     case "SCREEN":
                         BufferedImage sImg = ImageIO.read(new ByteArrayInputStream(data));
-                        updateImageView(screenView, sImg);
+                        updateImageView(screenPanel, sImg);
                         break;
                     case "AUDIO":
                         speaker.write(data, 0, len);

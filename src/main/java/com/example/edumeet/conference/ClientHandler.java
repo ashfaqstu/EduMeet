@@ -1,4 +1,6 @@
-package com.example;
+package com.example.edumeet.conference;
+
+import com.example.edumeet.conference.StreamRouter;
 
 import java.io.*;
 import java.net.Socket;

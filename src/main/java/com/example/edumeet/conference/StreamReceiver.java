@@ -1,4 +1,4 @@
-package com.example;
+package com.example.edumeet.conference;
 
 
 import javax.sound.sampled.*;
@@ -31,8 +31,9 @@ public class StreamReceiver implements Runnable {
 
                 switch (type) {
                     case "VIDEO":
-                    case "SCREEN":
                         BufferedImage img = ImageIO.read(new ByteArrayInputStream(data));
+                    case "SCREEN":
+                        //BufferedImage img = ImageIO.read(new ByteArrayInputStream(data));
                         // TODO: Update ImageView in JavaFX on FX thread
                         break;
                     case "AUDIO":

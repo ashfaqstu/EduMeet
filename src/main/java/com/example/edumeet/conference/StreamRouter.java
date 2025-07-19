@@ -1,4 +1,4 @@
-package com.example;
+package com.example.edumeet.conference;
 
 import java.io.DataOutputStream;
 import java.io.IOException;

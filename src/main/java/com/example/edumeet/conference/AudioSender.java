@@ -1,20 +1,27 @@
-package com.example;
+package com.example.edumeet.conference;
 
 import javax.sound.sampled.*;
 import java.io.DataOutputStream;
 
 public class AudioSender implements Runnable {
     private final DataOutputStream out;
-
+    TargetDataLine mic;
     public AudioSender(DataOutputStream out) {
         this.out = out;
     }
+    public void closeFunction(Thread t){
+        t.interrupt();
+        if (mic != null && mic.isOpen()) {
+            mic.close();
+        }
 
+    }
     @Override
     public void run() {
         AudioFormat format = new AudioFormat(44100.0f, 16, 1, true, true);
+
         try {
-            TargetDataLine mic = AudioSystem.getTargetDataLine(format);
+            mic = AudioSystem.getTargetDataLine(format);
             mic.open(format);
             mic.start();
 
@@ -32,6 +39,7 @@ public class AudioSender implements Runnable {
             }
         } catch (Exception e) {
             e.printStackTrace();
+            mic.close();
         }
     }
 }

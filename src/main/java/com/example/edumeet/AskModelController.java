@@ -1,10 +1,6 @@
 package com.example.edumeet;
 
 import javafx.application.Platform;
-import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.TextField;
-import javafx.scene.layout.VBox;
 import javafx.scene.web.WebEngine;
 import javafx.scene.web.WebView;
 import org.json.JSONArray;
@@ -16,7 +12,7 @@ import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
 
-public class ModelController {
+public class AskModelController {
     private static final String API_TOKEN = "fa016b16eb27434a9a05df1845c9ebe6";
     private static final String SEARCH_URL = "https://api.sketchfab.com/v3/search?type=models&q=";
 

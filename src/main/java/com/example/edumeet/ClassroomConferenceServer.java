@@ -1,12 +1,12 @@
 package com.example.edumeet;
 
 import com.example.edumeet.conference.ClientHandler;
-import com.example.edumeet.conference.*;
+
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
 
-public class MainServer {
+public class ClassroomConferenceServer {
     private static final int PORT = 12345;
 
     public static void main(String[] args) {

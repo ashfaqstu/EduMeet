@@ -9,10 +9,10 @@ import javafx.application.Platform;
 import java.io.IOException;
 
 
-class GenerateTextFromTextInput extends Thread {
-    private askHandling listener;
+class AskTextGeneration extends Thread {
+    private AskHandling listener;
     private String input;
-    public GenerateTextFromTextInput(askHandling listener,String input) {
+    public AskTextGeneration(AskHandling listener, String input) {
         this.listener = listener;
         this.input = input;
     }

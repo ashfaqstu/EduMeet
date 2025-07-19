@@ -5,19 +5,12 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuItem;
-import javafx.scene.control.SplitPane;
 import javafx.scene.control.TextField;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
-import javafx.scene.shape.Circle;
 
 import java.io.IOException;
 import java.net.URL;
@@ -27,7 +20,6 @@ import java.util.ResourceBundle;
 
 import com.example.edumeet.models.*;
 import javafx.scene.shape.Rectangle;
-import javafx.stage.Stage;
 
 import static com.example.edumeet.App.getPrimaryStage;
 
@@ -57,6 +49,15 @@ public class CommonController implements Initializable {
     void classroomButtonClick(MouseEvent event) {
         System.out.println("Classroom button clicked");
         sidebarBoxSet("classroom");
+
+        FXMLLoader loader = new FXMLLoader();
+        loader.setLocation(getClass().getResource("classroom.fxml"));
+        try {
+            StackPane page=loader.load();
+            layout.setCenter(page);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     private Course a ;
@@ -316,11 +317,11 @@ public class CommonController implements Initializable {
     }
     //MatrixDisplay
     @FXML private TextField inputField;  // The text field to accept user input
-    public static DotMatrixDinoController dotMatrixDinoController;
+    public static CommonMatrixDisplay commonMatrixDisplay;
     @FXML private HBox matrixDisplay; // The rectangle representing the dot matrix display
 
     private void handleTextInput(String text) {
-        dotMatrixDinoController.updateBannerText(text);  // Send the text to DotMatrixDinoController for display
+        commonMatrixDisplay.updateBannerText(text);  // Send the text to DotMatrixDinoController for display
 //        if(text.equals("HT")) {
 //            Stage stage = new Stage();
 //            Image image = new Image("D:\\Javafx\\new\\src\\main\\resources\\images\\falling.gif");
@@ -365,8 +366,8 @@ public class CommonController implements Initializable {
         Top.setStyle("-fx-fill: transparent;");
         //layout.setClip(clip);
        // sideBar.setEffect(null);
-        dotMatrixDinoController = new DotMatrixDinoController();
-        matrixDisplay.getChildren().add(dotMatrixDinoController.getCanvas());
+        commonMatrixDisplay = new CommonMatrixDisplay();
+        matrixDisplay.getChildren().add(commonMatrixDisplay.getCanvas());
         inputField.setOnAction(e -> handleTextInput(inputField.getText()));
 
 

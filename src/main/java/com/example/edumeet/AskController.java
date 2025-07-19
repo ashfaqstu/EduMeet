@@ -25,9 +25,9 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 
-import static com.example.edumeet.CommonController.dotMatrixDinoController;
+import static com.example.edumeet.CommonController.commonMatrixDisplay;
 
-public class askController implements Initializable,askHandling {
+public class AskController implements Initializable, AskHandling {
     private ArrayList<String> responseList = new ArrayList<>();
     private boolean ifAsked;
     private boolean moved = false;
@@ -59,7 +59,7 @@ public class askController implements Initializable,askHandling {
         //b += " \nTry to answer in short but if i say details then you will answer me in details and reply casusally";
         promptedBoxInsert(in);
         System.out.println(b);
-        GenerateTextFromTextInput resopnse = new GenerateTextFromTextInput(this,b);
+        AskTextGeneration resopnse = new AskTextGeneration(this,b);
         resopnse.start();
 
 
@@ -71,7 +71,7 @@ public class askController implements Initializable,askHandling {
         webView.prefWidth(800);
         webView.minHeight(600);
         webView.minWidth(800);
-        ModelController modelController = new ModelController();
+        AskModelController modelController = new AskModelController();
         modelController.initialize(webView, text);
         HBox node = new HBox();
         node.setPrefWidth(800);
@@ -86,7 +86,7 @@ public class askController implements Initializable,askHandling {
             double vDelta   = e.getDeltaY() / height;
             double hDelta   = e.getDeltaX() / width;
 
-            /* Adjust the scroll bar values (clamped 0‥1) */
+
             scrollPaned.setVvalue(clamp(scrollPaned.getVvalue() - vDelta));
             scrollPaned.setHvalue(clamp(scrollPaned.getHvalue() - hDelta));
             e.consume();
@@ -167,7 +167,7 @@ void promptedBoxInsert(String Text) throws IOException {
         FXMLLoader promptLoader = new FXMLLoader(getClass().getResource("prompt.fxml"));
         VBox node = promptLoader.load();
         addToResponseList("convo "+Text);
-        prompt controller = promptLoader.getController();
+        AskPromptController controller = promptLoader.getController();
         controller.setPromptedText(Text);
         responseBox.getChildren().add(node);
         scrollPaned.setVvalue(1);
@@ -178,7 +178,7 @@ void promptedBoxInsert(String Text) throws IOException {
         VBox node = promptLoader.load();
 
         addToResponseList("convo "+Text);
-        response controller = promptLoader.getController();
+        AskResponseController controller = promptLoader.getController();
         controller.redirectScroll(scrollPaned);
         controller.setPromptedText(Text);
         responseBox.getChildren().add(node);
@@ -238,7 +238,7 @@ void promptedBoxInsert(String Text) throws IOException {
            text= new String("AI");
            modeIcon.setImage(new Image(getClass().getResource("/images/ai.png").toExternalForm()));
        }
-       dotMatrixDinoController.updateBannerText(text);
+       commonMatrixDisplay.updateBannerText(text);
        // Add logic to update UI based on mode
    }
 

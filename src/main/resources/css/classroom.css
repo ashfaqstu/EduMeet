@@ -12,16 +12,26 @@
 .searchBar{
     -fx-background-color: rgb(25, 20, 23);
     -fx-background-radius: 30;
-
+    -fx-border-color: #a956d6;
+    -fx-border-radius: 30;
     -fx-effect: dropshadow(gaussian, #000000, 10, 0.1, 0, 2);
+}
 
-    -fx-text-fill: #b9abb4;
+.buttonsJoin{
+    -fx-background-color: #482175;
+    -fx-background-radius: 60;
+    -fx-text-fill: #b224ab;
+}
+.buttonsJoin:hover{
+    -fx-background-color: #b224ab;
+    -fx-background-radius: 60;
+    -fx-text-fill:#482175 ;
 }
 
 .searchText{
-    -fx-font-size: 16px;
+
     -fx-text-fill: #b8aab3;
-    -fx-background-color: rgba(255, 255, 255, 0);
+
 }
 
 

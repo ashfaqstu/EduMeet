@@ -22,11 +22,14 @@ module com.example.edumeet {
     requires jme3.core;
     requires org.lwjgl.opengl;
     requires org.lwjgl.glfw;
+    requires javafx.media;
 
 
     exports com.example.edumeet;
     exports com.example.edumeet.models;
 
     opens com.example.edumeet to javafx.fxml;
+    exports com.example.edumeet.conference;
+    opens com.example.edumeet.conference to javafx.fxml;
 
 }

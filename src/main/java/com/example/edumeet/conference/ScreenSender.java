@@ -1,4 +1,4 @@
-package com.example;
+package com.example.edumeet.conference;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;

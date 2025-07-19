@@ -3,7 +3,6 @@ package com.example.edumeet;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
-import javafx.scene.effect.BlendMode;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
@@ -15,7 +14,7 @@ import java.net.URL;
 import java.util.ResourceBundle;
 import com.example.edumeet.models.*;
 
-public class CoursesCardController extends coursesController implements Initializable {
+public class CoursesCardController extends CoursesController implements Initializable {
     @FXML
     private Label courseCode;
     @FXML

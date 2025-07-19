@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<StackPane fx:id="coursesOverlayPane" prefHeight="650.0" prefWidth="1248.0" styleClass="stack-pane-background" stylesheets="@../../../css/courses.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.coursesController">
+<StackPane fx:id="coursesOverlayPane" prefHeight="650.0" prefWidth="1248.0" styleClass="stack-pane-background" stylesheets="@../../../css/courses.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.CoursesController">
    <children>
       <AnchorPane>
          <children>
