@@ -30,12 +30,14 @@
             <artifactId>rsyntaxtextarea</artifactId>
             <version>3.6.0</version>
         </dependency>
+
         <!-- https://mvnrepository.com/artifact/org.openjfx/javafx-swing -->
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-swing</artifactId>
             <version>17.0.6</version>
         </dependency>
+
         <dependency>
             <groupId>com.google.genai</groupId>
             <artifactId>google-genai</artifactId>

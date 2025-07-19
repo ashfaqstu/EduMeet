@@ -5,7 +5,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<VBox fx:id="promptContainer" alignment="TOP_RIGHT" maxWidth="-Infinity" nodeOrientation="LEFT_TO_RIGHT" prefHeight="34.0" prefWidth="840.0" stylesheets="@../../../css/ask.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.prompt">
+<VBox fx:id="promptContainer" alignment="TOP_RIGHT" maxWidth="-Infinity" nodeOrientation="LEFT_TO_RIGHT" prefHeight="34.0" prefWidth="840.0" stylesheets="@../../../css/ask.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.AskPromptController">
    <children>
       <VBox fx:id="promptContainer1" alignment="TOP_RIGHT" maxWidth="-Infinity" nodeOrientation="LEFT_TO_RIGHT" prefHeight="35.0" prefWidth="718.0" styleClass="promptBox" stylesheets="@../../../css/ask.css">
          <children>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+
+<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: black;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.conference.StudentUIController">
+   <children>
+      <VBox alignment="CENTER" spacing="10.0">
+         <children>
+            <ImageView fx:id="videoPanel" fitHeight="153.0" fitWidth="281.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../images/backgrounddoodle.png" />
+               </image>
+               <VBox.margin>
+                  <Insets top="20.0" />
+               </VBox.margin>
+            </ImageView>
+            <ImageView fx:id="screenPanel" fitHeight="153.0" fitWidth="281.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../images/backgrounddoodle.png" />
+               </image>
+            </ImageView>
+            <HBox alignment="CENTER" prefHeight="291.0" prefWidth="600.0" spacing="20.0">
+               <children>
+                  <ToggleButton fx:id="audioButton" mnemonicParsing="false" onAction="#onClickAudio" text="Audio" />
+                  <Button mnemonicParsing="false" onAction="#leaveAction" style="-fx-background-color: red;" text="Leave" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+</StackPane>

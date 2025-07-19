@@ -3,24 +3,20 @@ package com.example.edumeet;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.StackPane;
-import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
-import static com.example.edumeet.App.getPrimaryStage;
 
 import com.example.edumeet.models.*;
 
-public class coursesController implements Initializable, CoursesEventHandler {
+public class CoursesController implements Initializable, CoursesEventHandler {
     // Lessons Management
     @FXML
     private Label allCoursesButton,myCoursesButton;

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+
+<StackPane prefHeight="209.0" prefWidth="297.0" styleClass="searchBar" stylesheets="@../../../css/classroom.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <VBox alignment="CENTER" prefHeight="184.0" prefWidth="295.0">
+         <children>
+            <VBox alignment="CENTER" prefHeight="122.0" prefWidth="295.0">
+               <children>
+                  <Text fx:id="courseCode" fill="#a956d6" strokeType="OUTSIDE" strokeWidth="0.0" text="CSE101" wrappingWidth="150.42041015625">
+                     <font>
+                        <Font name="Arial Rounded MT Bold" size="39.0" />
+                     </font>
+                  </Text>
+                  <Text fx:id="courseName" fill="#e8bdf2" strokeType="OUTSIDE" strokeWidth="0.0" text="Structured Programming Language">
+                     <font>
+                        <Font size="10.0" />
+                     </font>
+                  </Text>
+                  <Text fx:id="Topic" fill="#e8bdf2" layoutX="80.0" layoutY="66.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Topic">
+                     <font>
+                        <Font size="32.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets top="15.0" />
+                     </VBox.margin>
+                  </Text>
+               </children>
+               <padding>
+                  <Insets top="15.0" />
+               </padding>
+            </VBox>
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+               <children>
+                  <Button fx:id="joinButtonClicked" mnemonicParsing="false" prefHeight="26.0" prefWidth="72.0" styleClass="buttonsJoin" text="Join" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+</StackPane>

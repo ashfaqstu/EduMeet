@@ -8,9 +8,9 @@ import java.nio.file.*;
 import static java.nio.file.StandardWatchEventKinds.ENTRY_CREATE;
 
 public class mt extends Thread {
-    private final ImageGeneration img;
+    private final AskImageGeneration img;
 
-    public mt(ImageGeneration img) {
+    public mt(AskImageGeneration img) {
         this.img = img;
     }
 

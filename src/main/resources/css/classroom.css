@@ -1,0 +1,41 @@
+.commonBack{
+    -fx-background-color: #191417;
+}
+.scroll-pane{
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background: transparent;
+}
+.stack-pane-background {
+    -fx-background-color: #191417; /* Set background color to Tomato */
+}
+.searchBar{
+    -fx-background-color: rgb(25, 20, 23);
+    -fx-background-radius: 30;
+    -fx-border-color: #a956d6;
+    -fx-border-radius: 30;
+    -fx-effect: dropshadow(gaussian, #000000, 10, 0.1, 0, 2);
+}
+
+.buttonsJoin{
+    -fx-background-color: #482175;
+    -fx-background-radius: 60;
+    -fx-text-fill: #b224ab;
+}
+.buttonsJoin:hover{
+    -fx-background-color: #b224ab;
+    -fx-background-radius: 60;
+    -fx-text-fill:#482175 ;
+}
+
+.searchText{
+
+    -fx-text-fill: #b8aab3;
+
+}
+
+
+.body-background{
+    -fx-background-color: Transparent;
+    -fx-background-radius: 50;
+}

@@ -1,5 +1,5 @@
 package com.example.edumeet;
 
-public interface askHandling {
+public interface AskHandling {
     void responseBoxInsert(String Text) throws Exception;
 }

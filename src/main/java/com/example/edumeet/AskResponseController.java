@@ -6,17 +6,15 @@ import javafx.concurrent.Worker;
 import javafx.fxml.FXML;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.input.ScrollEvent;
-import javafx.scene.text.Text;
 import javafx.scene.web.WebEngine;
 import javafx.scene.web.WebView;
 
 import com.vladsch.flexmark.html.HtmlRenderer;
-import com.vladsch.flexmark.parser.Parser;
 
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 
-public class response {
+public class AskResponseController {
 
     //@FXML private Text    responseText;
     @FXML private WebView webView;
@@ -28,7 +26,7 @@ public class response {
     private static final String TEMPLATE = loadTemplate();
 
     private static String loadTemplate() {
-        try (InputStream in = response.class
+        try (InputStream in = AskResponseController.class
                 .getResourceAsStream("template.html")) {
             return new String(in.readAllBytes(), StandardCharsets.UTF_8);
         } catch (Exception ex) {
@@ -59,6 +57,7 @@ public class response {
         if (parser == null) {
             parser   = Parser.builder().build();
             renderer = HtmlRenderer.builder().escapeHtml(true).build();
+
         }
 
         //responseText.setText(rawText);
@@ -70,7 +69,7 @@ public class response {
 
         webView.setMinSize(700, 20);
         webView.setPrefSize(700, 20);
-        String cssUrl = response.class.getResource("robot.css").toExternalForm();   // NEW
+        String cssUrl = AskResponseController.class.getResource("robot.css").toExternalForm();   // NEW
         webView.getEngine().setUserStyleSheetLocation(cssUrl);
         WebEngine engine = webView.getEngine();
         final boolean[] measured = { false };

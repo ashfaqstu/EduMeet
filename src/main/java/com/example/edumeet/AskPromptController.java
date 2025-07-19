@@ -3,7 +3,7 @@ package com.example.edumeet;
 import javafx.fxml.FXML;
 import javafx.scene.text.Text;
 
-public class prompt {
+public class AskPromptController {
     @FXML
     private Text promptedText;
     public void setPromptedText(String text) {

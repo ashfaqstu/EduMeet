@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.control.*?>
+<?import com.example.edumeet.conference.ClientUIController?>
+<VBox spacing="10" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.edumeet.conference.ClientUIController">
+    <ImageView fx:id="videoView" fitWidth="400" fitHeight="300" preserveRatio="true" />
+    <ImageView fx:id="screenView" fitWidth="400" fitHeight="300" preserveRatio="true" />
+</VBox>
