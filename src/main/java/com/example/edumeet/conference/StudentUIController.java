@@ -29,14 +29,14 @@ public class StudentUIController {
     @FXML
     private ToggleButton audioButton;
     private Thread audioThread,streamThread;
-
+    private AudioSender audioSender;
     public void initialize() {
         try {
             Socket socket = new Socket("127.0.0.1", 12345);
             BufferedInputStream bis = new BufferedInputStream(socket.getInputStream());
             in = new DataInputStream(bis);
             out = new DataOutputStream(socket.getOutputStream());
-
+            audioSender=new AudioSender(out);
 
             streamThread= new Thread(() -> receiveStream());
             streamThread.start();
@@ -51,7 +51,7 @@ public class StudentUIController {
                 streamThread.interrupt();
             }
             if (audioThread != null && audioThread.isAlive()) {
-                audioThread.interrupt();
+                audioSender.closeFunction(audioThread);
             }
             closeResources();
             Stage stage = (Stage) audioButton.getScene().getWindow();
@@ -68,14 +68,14 @@ public class StudentUIController {
     private void onClickAudio(ActionEvent event) {
         if(audioButton.isSelected()){
             audioButton.setText("Stop Audio");
-            audioThread = new Thread(new AudioSender(out));
+            audioThread = new Thread(audioSender);
             audioThread.start();
             System.out.println("Audio Sender started");
         }
         else {
             audioButton.setText("Start Audio");
             if (audioThread != null && audioThread.isAlive()) {
-                audioThread.interrupt();
+                audioSender.closeFunction(audioThread);
                 System.out.println("Audio Sender stopped");
             }
         }

@@ -11,9 +11,7 @@ public class AudioSender implements Runnable {
     }
     public void closeFunction(Thread t){
         t.interrupt();
-        if (mic != null && mic.isOpen()) {
-            mic.close();
-        }
+        mic.close();
 
     }
     @Override
@@ -39,7 +37,7 @@ public class AudioSender implements Runnable {
             }
         } catch (Exception e) {
             e.printStackTrace();
-            mic.close();
+
         }
     }
 }
