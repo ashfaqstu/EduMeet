@@ -17,14 +17,31 @@
 
 }
 .scroll-pane {
-    -fx-background-color: #000000;  /* Light gray background for the ScrollPane */
+    -fx-background-color: #000000;
+}
+.scroll-pane .viewport{
+    -fx-background-color: linear-gradient(to bottom, #0e0a0c, #191417, #0e0a0c);;
+}
+
+.blog-details-scroll-pane {
+     -fx-background-color: #000000;  /*Light gray background for the ScrollPane */
     -fx-border-color: #000000;         /* Border color */
-    -fx-border-width: 1px;          /* Border width */
+    /* -fx-border-width: 1px;           Border width */
+    -fx-border-radius: 50px;
+    -fx-background-insets: 0;
+    -fx-background-radius: 50px;
+    -fx-clip: true;
 }
 
 /* Style the viewport (the area where the content is placed) */
-.scroll-pane .viewport {
-    -fx-background-color: linear-gradient(to bottom, #0e0a0c, #191417, #0e0a0c);  /* Gradient background for the content area */
+.blog-details-scroll-pane .viewport {
+    -fx-background-color: transparent; /*Gradient background for the content area*/
+    -fx-border-radius: 50px;
+}
+
+.scroll-pane .blog-body {
+    -fx-background-color: linear-gradient(to bottom, #0e0a0c, #191417, #0e0a0c); /* Make the VBox background transparent */
+    -fx-background-radius:30;            /* Padding around the VBox content */
 }
 
 .blogCreatePanel{
@@ -50,9 +67,20 @@
     -fx-fill: black;
     -fx-text-fill: #b9abb4;
     -fx-font-size: 14px;
+    -fx-prompt-text-fill: #7a6a7e;
+    -fx-font-style: italic;
 
 
     -fx-control-inner-background: #352a31; /* Background color for the inner area where text is typed */
+}
+.comment-writing-area {
+    /* -fx-background-color: #352a31; */
+    -fx-background-radius: 20;
+    /* -fx-padding: 10; */
+    -fx-text-fill: #b9abb4;
+    -fx-font-size: 14px;
+
+    /* -fx-control-inner-background: #352a31; Background color for the inner area where text is typed */
 }
 .overview{
     -fx-background-color: #191417;

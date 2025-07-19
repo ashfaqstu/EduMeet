@@ -29,12 +29,22 @@ public class ForumPanelController implements Initializable {
     private StackPane panelStackPane;
     @FXML
     private VBox mainVbox;
+    private boolean isStackOpen = false;
     @FXML
     private void createBlogButtonClicked() {
+        if(isStackOpen) {
+            // If blog details page is already active, do not open create blog page
+            return;
+        }
         mainVbox.setEffect(new GaussianBlur(10));
 
         panelStackPane.getChildren().add(getBlogCreatePage());
+        setIsStackOpen(true);
 
+    }
+
+    public void setIsStackOpen(boolean isStackOpen) {
+        this.isStackOpen = isStackOpen;
     }
 
 
@@ -46,7 +56,7 @@ public class ForumPanelController implements Initializable {
             Pane createBlogPane = loader.load();
             BlogCreatePageController blogCreatePageController = loader.getController();
             blogCreatePageController.setCommonController(commonController);
-            blogCreatePageController.setVariables(panelStackPane,mainVbox);
+            blogCreatePageController.setVariables(panelStackPane,mainVbox, this);
             return createBlogPane;
         } catch (IOException e) {
             e.printStackTrace();
@@ -82,6 +92,10 @@ public class ForumPanelController implements Initializable {
                 }
                 blogsContainer.getChildren().add(blogPane);
                 blogPane.setOnMouseClicked(event -> {
+                    if(isStackOpen) {
+                        // If blog details page is already active, do not open blog details page
+                        return;
+                    }
                     try {
 
                         FXMLLoader loader = new FXMLLoader(getClass().getResource("blogDetailsPage.fxml"));
@@ -94,6 +108,7 @@ public class ForumPanelController implements Initializable {
                         mainVbox.setEffect(new GaussianBlur(10));
                         blogDetailsController.setVariables(panelStackPane,mainVbox);
                         panelStackPane.getChildren().add(blogDetailsPane);
+                        setIsStackOpen(true);
                     } catch (IOException e) {
                         e.printStackTrace();
                     }

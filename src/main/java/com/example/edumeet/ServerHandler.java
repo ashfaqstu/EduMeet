@@ -645,7 +645,7 @@ public class ServerHandler {
         return response.optJSONObject("data").getString("blogId");
     }
 
-    public static void commentInBlog(String sessionId, String blogId, String commentText, String parentCommentId) throws UnauthorizedAccessException, RuntimeException ,CouldNotConnectToServer{
+    public static Comment commentInBlog(String sessionId, String blogId, String commentText, String parentCommentId) throws UnauthorizedAccessException, RuntimeException ,CouldNotConnectToServer{
         Map<String, Object> data = Map.of("blogId", blogId, "commentText", commentText, "parentCommentId", parentCommentId);
         JSONObject response = sendRequest("commentInBlog", sessionId, data);
         if (!response.optString("status").equals("ok")) {
@@ -653,6 +653,14 @@ public class ServerHandler {
                 throw new UnauthorizedAccessException("Unauthorized access");
             else
                 throw new RuntimeException("Failed to comment: " + response.optString("message"));
+        }else{
+            JSONObject commentJson = response.optJSONObject("data");
+            Comment comment = new Comment(commentJson.getString("commentId"));
+            comment.setCommentText(commentJson.getString("commentText"));
+            comment.setCreatedBy(commentJson.getString("createdBy"));
+            comment.setCreatedAt(LocalDateTime.parse(commentJson.getString("createdAt")));
+            comment.setParentCommentId(commentJson.optString("parentCommentId", null));
+            return comment;
         }
     }
 

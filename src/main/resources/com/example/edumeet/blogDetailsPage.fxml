@@ -15,10 +15,10 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
-<?import javafx.scene.text.TextFlow?>
 
-<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="544.0" prefWidth="951.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.BlogDetailsPageController">
+<VBox alignment="TOP_CENTER" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefWidth="951.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.BlogDetailsPageController">
    <children>
+      
       <Pane opacity="0.88" prefHeight="148.0" prefWidth="951.0" style="-fx-background-color: #05062b; -fx-background-radius: 40;">
          <children>
             <HBox alignment="CENTER" layoutX="48.0" layoutY="26.0" prefHeight="37.0" prefWidth="38.0" style="-fx-background-color: white; -fx-background-radius: 30;">
@@ -30,13 +30,13 @@
                   </ImageView>
                </children>
             </HBox>
-            <Label fx:id="blogTitle" alignment="CENTER" layoutX="367.0" layoutY="17.0" prefHeight="69.0" prefWidth="217.0" text="Title" textFill="#cd03ff">
+            <Label fx:id="blogTitle" alignment="CENTER" layoutX="103.0" layoutY="17.0" prefHeight="69.0" prefWidth="770.0" text="Title" textFill="#cd03ff">
                <font>
-                  <Font name="System Bold" size="47.0" />
+                  <Font name="System Bold" size="35.0" />
                </font>
             </Label>
-            <Label fx:id="blogCreatedBy" layoutX="119.0" layoutY="97.0" text="Creator's name" textFill="#4709b0" />
-            <Label layoutX="48.0" layoutY="97.0" text="Created by" textFill="#4709b0" />
+            <Label fx:id="blogCreatedBy" layoutX="119.0" layoutY="97.0" text="Creator's name" textFill="#470bb0" />
+            <Label layoutX="48.0" layoutY="97.0" text="Created by" textFill="#470bb0" />
             <Label fx:id="blogCreatedAt" layoutX="796.0" layoutY="97.0" text="Created At" textFill="#4709b0">
                <font>
                   <Font name="System Italic" size="12.0" />
@@ -55,33 +55,34 @@
             </Lighting>
          </effect>
       </Pane>
-      <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" maxWidth="-Infinity" minWidth="400.0" prefWidth="951.0" stylesheets="@../../../css/forum.css" vbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+      
+      <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" maxHeight="500.0" maxWidth="1.7976931348623157E308" minWidth="400.0" style="-fx-background-color: transparent;" styleClass="blog-details-scroll-pane" stylesheets="@../../../css/forum.css" vbarPolicy="NEVER">
          <content>
-            <VBox maxWidth="-Infinity" prefHeight="369.0" prefWidth="1063.0" style="-fx-background-radius: 50;">
+            <VBox maxHeight="1.7976931348623157E308" maxWidth="-Infinity" prefWidth="1063.0" style="-fx-background-radius: 50;" styleClass="blog-body">
                <children>
-                  <VBox maxWidth="-Infinity" prefHeight="370.0" prefWidth="889.0" spacing="20.0" style="-fx-background-radius: 50;" VBox.vgrow="ALWAYS">
+                  <VBox maxWidth="-Infinity" prefWidth="889.0" spacing="20.0" style="-fx-background-radius: 50;">
                      <children>
-                        <TextFlow maxWidth="-Infinity" minHeight="100.0" prefHeight="100.0" prefWidth="868.0" styleClass="textarea">
-                           <VBox.margin>
-                              <Insets />
-                           </VBox.margin>
+                        <VBox styleClass="textarea">
                            <children>
-                              <Text fx:id="blogContent" fill="#f7eff7" strokeType="OUTSIDE" strokeWidth="0.0" text="Text">
+                              <Text fx:id="blogContent" fill="#f7eff7" strokeType="OUTSIDE" strokeWidth="0.0" text="Text" wrappingWidth="867.4742050170898">
                                  <font>
                                     <Font size="14.0" />
                                  </font>
                               </Text>
                            </children>
+                           <opaqueInsets>
+                              <Insets />
+                           </opaqueInsets>
                            <padding>
-                              <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                              <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                            </padding>
-                        </TextFlow>
-                        <VBox maxWidth="-Infinity" prefHeight="50.0" prefWidth="1042.0" spacing="5.0">
+                        </VBox>
+                        <VBox maxWidth="-Infinity" prefWidth="1042.0" spacing="5.0">
                            <children>
                               <Line endX="763.2928466796875" endY="6.492905616760254" startX="-100.0" strokeWidth="0.5" />
-                              <HBox maxWidth="-Infinity" minHeight="-Infinity" prefHeight="26.0" prefWidth="864.0">
+                              <HBox maxWidth="-Infinity" minHeight="-Infinity" prefWidth="864.0">
                                  <children>
-                                    <Button fx:id="blogCommentButton" mnemonicParsing="false" prefHeight="35.0" prefWidth="134.0" styleClass="panelButton" text="Comment" />
+                                    <Button fx:id="blogCommentButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="134.0" styleClass="panelButton" text="Comment" />
                                  </children>
                               </HBox>
                               <Line endX="758.2930297851562" endY="0.5928787589073181" startX="-100.0" stroke="#f228cd" strokeWidth="0.5" />
@@ -89,18 +90,24 @@
                         </VBox>
                      </children>
                      <padding>
-                        <Insets bottom="20.0" left="40.0" right="40.0" top="20.0" />
+                        <Insets bottom="20.0" top="20.0" />
                      </padding>
                   </VBox>
-                  <VBox fx:id="blogCommentsContainer" maxWidth="-Infinity" prefHeight="151.0" prefWidth="866.0" spacing="10.0" VBox.vgrow="ALWAYS">
+                  <VBox fx:id="blogCommentsContainer" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefWidth="866.0" spacing="10.0" style="-fx-background-color: transparent;" VBox.vgrow="ALWAYS">
                      <VBox.margin>
                         <Insets bottom="40.0" />
                      </VBox.margin>
                      <padding>
-                        <Insets bottom="10.0" top="10.0" />
+                        <Insets bottom="10.0" left="30.0" right="10.0" top="10.0" />
                      </padding>
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
                   </VBox>
                </children>
+               <padding>
+                  <Insets left="40.0" right="40.0" />
+               </padding>
             </VBox>
          </content>
          <VBox.margin>

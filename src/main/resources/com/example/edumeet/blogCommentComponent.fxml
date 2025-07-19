@@ -9,13 +9,12 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
-<?import javafx.scene.text.TextFlow?>
 
-<VBox style="-fx-border-color: purple; -fx-border-radius: 20;" styleClass="blogComment" stylesheets="@../../../css/forum.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="1.7976931348623157E308" spacing="10.0" style="-fx-border-color: purple; -fx-border-radius: 20;" styleClass="blogComment" stylesheets="@../../../css/forum.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <VBox minHeight="150.0" spacing="10.0" VBox.vgrow="ALWAYS">
+      <VBox spacing="10.0">
          <children>
-            <VBox spacing="10.0" VBox.vgrow="ALWAYS">
+            <VBox spacing="10.0">
                <children>
                   <Pane prefHeight="19.0" prefWidth="598.0" style="-fx-background-radius: 40;" styleClass="blogCreatePanel">
                      <children>
@@ -31,22 +30,23 @@
                         <DropShadow />
                      </effect>
                   </Pane>
-                  <TextFlow styleClass="textarea" VBox.vgrow="ALWAYS">
+                  <VBox styleClass="textarea">
                      <children>
-                        <Text fx:id="blogCommentText" strokeType="OUTSIDE" strokeWidth="0.0" text="Text" />
+                        <Text fx:id="blogCommentText" fill="#b9b9b9" strokeType="OUTSIDE" strokeWidth="0.0" text="Text" wrappingWidth="594.4000034332275" />
                      </children>
                      <padding>
                         <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                      </padding>
-                  </TextFlow>
-                  <VBox spacing="5.0" VBox.vgrow="ALWAYS">
+                  </VBox>
+                  <VBox spacing="5.0">
                      <children>
                         <HBox minHeight="-Infinity" prefHeight="35.0" prefWidth="598.0">
                            <children>
                               <Button fx:id="blogCommentReplyButton" mnemonicParsing="false" prefHeight="19.0" prefWidth="134.0" styleClass="panelButton" text="Reply">
                                  <font>
                                     <Font name="Arial Bold" size="16.0" />
-                                 </font></Button>
+                                 </font>
+                              </Button>
                            </children>
                         </HBox>
                      </children>
@@ -56,11 +56,15 @@
                   <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                </padding>
             </VBox>
-            <VBox fx:id="blogRepliesContainer" VBox.vgrow="ALWAYS" />
          </children>
+      </VBox>
+      <VBox fx:id="blogRepliesContainer" spacing="10.0">
+         <VBox.margin>
+            <Insets />
+         </VBox.margin>
       </VBox>
    </children>
    <padding>
-      <Insets left="10.0" right="10.0" />
+      <Insets left="30.0" right="10.0" />
    </padding>
 </VBox>

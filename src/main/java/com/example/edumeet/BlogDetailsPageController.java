@@ -16,9 +16,11 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
@@ -51,6 +53,7 @@ public class BlogDetailsPageController implements Initializable {
     void backClicked(){
         stackPane.getChildren().remove(this.stackPane.getChildren().size() - 1);
         vBox.setEffect(null);
+        parentController.setIsStackOpen(false);
 //        FXMLLoader loader = new FXMLLoader();
 //        loader.setLocation(getClass().getResource("forumPanel.fxml"));
 //        try {
@@ -80,7 +83,7 @@ public class BlogDetailsPageController implements Initializable {
         // This class can be used to represent a comment on the blog
         // You can add properties and methods as needed
         Comment comment;
-        Pane commentPane;
+        VBox commentPane;
         VBox parentCommentsContainer;
         VBox thisCommentsContainer;
         private boolean isReplyActive = false;
@@ -121,8 +124,8 @@ public class BlogDetailsPageController implements Initializable {
                         isReplyActive = true;
                         try {
                             Pane commentingPane = FXMLLoader.load(getClass().getResource("blogCommentingComponent.fxml"));
-                            
-                            TextField commentingText = (TextField) commentingPane.lookup("#blogCommentingText");
+
+                            TextArea commentingText = (TextArea) commentingPane.lookup("#blogCommentingText");
                             Button commentSendButton = (Button) commentingPane.lookup("#blogCommentSendButton");
                             Button commentCancelButton = (Button) commentingPane.lookup("#blogCommentCancelButton");
                             commentSendButton.setOnAction(sendEvent -> {
@@ -132,7 +135,12 @@ public class BlogDetailsPageController implements Initializable {
                                     return;
                                 }
                                 try {
-                                    ServerHandler.commentInBlog(SessionTracker.getSessionId(), blogId, commentingText.getText(), comment.getCommentId());
+                                    Comment newComment = ServerHandler.commentInBlog(SessionTracker.getSessionId(), blogId, commentingText.getText(), comment.getCommentId());
+                                    commentAdjacencyList.put(newComment, new ArrayList<>());
+                                    commentMap.put(newComment.getCommentId(), newComment);
+                                    commentAdjacencyList.get(comment).add(newComment);
+                                    loadCommentTree(newComment, thisCommentsContainer);
+                                    thisCommentsContainer.getChildren().remove(commentingPane);
 //                                    FXMLLoader loader = new FXMLLoader(getClass().getResource("blogDetailsPage.fxml"));
 //                                    Pane blogDetailsPane;
 //                                    try {
@@ -187,7 +195,7 @@ public class BlogDetailsPageController implements Initializable {
         isCommentActive = true;
         try {
             Pane commentingPane = FXMLLoader.load(getClass().getResource("blogCommentingComponent.fxml"));
-            TextField commentingText = (TextField) commentingPane.lookup("#blogCommentingText");
+            TextArea commentingText = (TextArea) commentingPane.lookup("#blogCommentingText");
             Button commentSendButton = (Button) commentingPane.lookup("#blogCommentSendButton");
             Button commentCancelButton = (Button) commentingPane.lookup("#blogCommentCancelButton");
             
@@ -198,7 +206,12 @@ public class BlogDetailsPageController implements Initializable {
                     return;
                 }
                 try {
-                    ServerHandler.commentInBlog(SessionTracker.getSessionId(), blogId, commentingText.getText(), "");
+                    Comment newComment = ServerHandler.commentInBlog(SessionTracker.getSessionId(), blogId, commentingText.getText(), "");
+                    commentAdjacencyList.put(newComment, new ArrayList<>());
+                    commentMap.put(newComment.getCommentId(), newComment);
+                    loadCommentTree(newComment, blogCommentsContainer);
+                    blogCommentsContainer.getChildren().remove(commentingPane);
+
 //                    FXMLLoader loader = new FXMLLoader(getClass().getResource("blogDetailsPage.fxml"));
 //                    Pane blogDetailsPane;
 //                    try {
