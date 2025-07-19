@@ -22,9 +22,11 @@ public class BlogCreatePageController implements Initializable{
     Button createButton;
     private VBox vBox;
     private StackPane stackPane;
-    public void setVariables(StackPane stackPane, VBox vBox) {
+    private ForumPanelController parentController;
+    public void setVariables(StackPane stackPane, VBox vBox, ForumPanelController parentController) {
         this.stackPane = stackPane;
         this.vBox = vBox;
+        this.parentController = parentController;
     }
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -38,6 +40,7 @@ public class BlogCreatePageController implements Initializable{
     void backClicked() {
         stackPane.getChildren().remove(this.stackPane.getChildren().size() - 1);
         vBox.setEffect(null);
+        parentController.setIsStackOpen(false);
     }
     @FXML
     void createButtonClicked() {

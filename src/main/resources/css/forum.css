@@ -67,9 +67,20 @@
     -fx-fill: black;
     -fx-text-fill: #b9abb4;
     -fx-font-size: 14px;
+    -fx-prompt-text-fill: #7a6a7e;
+    -fx-font-style: italic;
 
 
     -fx-control-inner-background: #352a31; /* Background color for the inner area where text is typed */
+}
+.comment-writing-area {
+    /* -fx-background-color: #352a31; */
+    -fx-background-radius: 20;
+    /* -fx-padding: 10; */
+    -fx-text-fill: #b9abb4;
+    -fx-font-size: 14px;
+
+    /* -fx-control-inner-background: #352a31; Background color for the inner area where text is typed */
 }
 .overview{
     -fx-background-color: #191417;

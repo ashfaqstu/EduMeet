@@ -16,6 +16,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
@@ -52,6 +53,7 @@ public class BlogDetailsPageController implements Initializable {
     void backClicked(){
         stackPane.getChildren().remove(this.stackPane.getChildren().size() - 1);
         vBox.setEffect(null);
+        parentController.setIsStackOpen(false);
 //        FXMLLoader loader = new FXMLLoader();
 //        loader.setLocation(getClass().getResource("forumPanel.fxml"));
 //        try {
@@ -122,8 +124,8 @@ public class BlogDetailsPageController implements Initializable {
                         isReplyActive = true;
                         try {
                             Pane commentingPane = FXMLLoader.load(getClass().getResource("blogCommentingComponent.fxml"));
-                            
-                            TextField commentingText = (TextField) commentingPane.lookup("#blogCommentingText");
+
+                            TextArea commentingText = (TextArea) commentingPane.lookup("#blogCommentingText");
                             Button commentSendButton = (Button) commentingPane.lookup("#blogCommentSendButton");
                             Button commentCancelButton = (Button) commentingPane.lookup("#blogCommentCancelButton");
                             commentSendButton.setOnAction(sendEvent -> {
@@ -193,7 +195,7 @@ public class BlogDetailsPageController implements Initializable {
         isCommentActive = true;
         try {
             Pane commentingPane = FXMLLoader.load(getClass().getResource("blogCommentingComponent.fxml"));
-            TextField commentingText = (TextField) commentingPane.lookup("#blogCommentingText");
+            TextArea commentingText = (TextArea) commentingPane.lookup("#blogCommentingText");
             Button commentSendButton = (Button) commentingPane.lookup("#blogCommentSendButton");
             Button commentCancelButton = (Button) commentingPane.lookup("#blogCommentCancelButton");
             
