@@ -31,7 +31,7 @@ public class App extends Application {
         try {
 
             // FXMLLoader loader = new FXMLLoader(getClass().getResource("common.fxml"));
-//            FXMLLoader loader = new FXMLLoader(getClass().getResource("login.fxml"));
+    //            FXMLLoader loader = new FXMLLoader(getClass().getResource("login.fxml"));
 //            Parent root = loader.load();
 //            Scene scene = new Scene(root);
 //            // scene.getStylesheets().add(getClass().getResource("/css/Login.css").toExternalForm());

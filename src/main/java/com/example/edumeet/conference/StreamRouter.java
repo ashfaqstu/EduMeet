@@ -22,9 +22,10 @@ public class StreamRouter {
         for (Map.Entry<String, DataOutputStream> entry : clients.entrySet()) {
             String clientId = entry.getKey();
             DataOutputStream out = entry.getValue();
-            System.out.println("in stream router broadcast");
+            //System.out.println("in stream router broadcast");
 
-            if (!clientId.equals(senderId)) {
+            if (!clientId.equals(senderId)|| type.equals("VIDEO") || type.equals("SCREEN")) {
+//            if (!clientId.equals(senderId)) {
                 try {
                     out.writeUTF(type);
                     out.writeInt(data.length);
