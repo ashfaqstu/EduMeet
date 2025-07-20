@@ -17,9 +17,9 @@ import javax.imageio.ImageIO;
 
 public class TeacherUIController {
     @FXML
-    private ImageView videoView;
+    private ImageView videoPanel;
     @FXML
-    private ImageView screenView;
+    private ImageView screenPanel;
 
     private DataInputStream in;
     private DataOutputStream out;
@@ -152,12 +152,13 @@ public class TeacherUIController {
 
                 switch (type) {
                     case "VIDEO":
+                       // System.out.println("video data received");
                         BufferedImage vImg = ImageIO.read(new ByteArrayInputStream(data));
-                        updateImageView(videoView, vImg);
+                        updateImageView(videoPanel, vImg);
                         break;
                     case "SCREEN":
                         BufferedImage sImg = ImageIO.read(new ByteArrayInputStream(data));
-                        updateImageView(screenView, sImg);
+                        updateImageView(screenPanel, sImg);
                         break;
                     case "AUDIO":
                         speaker.write(data, 0, len);
