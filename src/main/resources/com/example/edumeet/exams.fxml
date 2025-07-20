@@ -50,7 +50,10 @@
             </HBox>
             <ScrollPane hbarPolicy="NEVER" vbarPolicy="NEVER" VBox.vgrow="ALWAYS">
                <content>
-                  <FlowPane fx:id="examPane" hgap="10.0" prefHeight="542.0" prefWidth="1246.0" vgap="10.0" />
+                  <FlowPane fx:id="examPane" hgap="20.0" prefHeight="542.0" prefWidth="1246.0" vgap="20.0">
+                     <padding>
+                        <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+                     </padding></FlowPane>
                </content>
             </ScrollPane>
          </children>

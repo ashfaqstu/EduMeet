@@ -1,25 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<BorderPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.TeacherPanelController">
+<BorderPane stylesheets="@../../../css/teacherPanel.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.TeacherPanelController">
    <left>
-      <VBox prefHeight="346.0" prefWidth="130.0" BorderPane.alignment="CENTER">
+      <VBox prefHeight="346.0" prefWidth="231.0" style="-fx-effect: dropshadow(gaussian, black, 30, 0.2, 20, 0);;" styleClass="side-bar" BorderPane.alignment="CENTER">
          <children>
-            <Button fx:id="addCoursesButton" mnemonicParsing="false" onMouseClicked="#addCoursesButtonClick" prefHeight="26.0" prefWidth="205.0" text="Add Courses" />
-            <Button fx:id="addLessonsButton" mnemonicParsing="false" onMouseClicked="#addLessonsButtonClick" prefHeight="26.0" prefWidth="170.0" text="Add &amp; Edit Lessons" />
-            <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="212.0" text="Make ExamScript" textAlignment="CENTER" />
-            <Button mnemonicParsing="false" onMouseClicked="#enrollRequestsButtonClick" prefHeight="26.0" prefWidth="166.0" text="Enroll Requests" />
-            <Button mnemonicParsing="false" onMouseClicked="#examManagerButtonClick" prefHeight="26.0" prefWidth="162.0" text="Exam Manager" />
-            <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="145.0" text="Button" />
+            <Button fx:id="addCoursesButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onMouseClicked="#addCoursesButtonClick" prefHeight="26.0" styleClass="purple-elements" text="Add Courses" textAlignment="CENTER">
+               <font>
+                  <Font size="15.0" />
+               </font></Button>
+            <Button fx:id="addLessonsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onMouseClicked="#addLessonsButtonClick" prefHeight="26.0" styleClass="purple-elements" text="Add &amp; Edit Lessons" textAlignment="CENTER">
+               <font>
+                  <Font size="15.0" />
+               </font></Button>
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="26.0" styleClass="purple-elements" text="Class Manager" textAlignment="CENTER">
+               <font>
+                  <Font size="15.0" />
+               </font></Button>
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onMouseClicked="#enrollRequestsButtonClick" prefHeight="26.0" styleClass="purple-elements" text="Enroll Requests" textAlignment="CENTER">
+               <font>
+                  <Font size="15.0" />
+               </font></Button>
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onMouseClicked="#examManagerButtonClick" prefHeight="26.0" styleClass="purple-elements" text="Exam Manager" textAlignment="CENTER">
+               <font>
+                  <Font size="15.0" />
+               </font></Button>
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="26.0" styleClass="purple-elements" text="Button" textAlignment="CENTER">
+               <font>
+                  <Font size="15.0" />
+               </font></Button>
          </children>
+         <padding>
+            <Insets bottom="10.0" left="5.0" right="5.0" top="10.0" />
+         </padding>
       </VBox>
    </left>
    <center>
-      <ScrollPane fitToHeight="true" fitToWidth="true" BorderPane.alignment="CENTER">
+      <ScrollPane fitToWidth="true" styleClass="teacher-panel-container-scrollpane" BorderPane.alignment="CENTER">
          <content>
             <VBox fx:id="teacherContent" prefWidth="0.0" />
          </content>

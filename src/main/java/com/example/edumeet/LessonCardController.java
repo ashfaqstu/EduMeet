@@ -90,6 +90,7 @@ public class LessonCardController implements Initializable {
             try {
                 attachmentBox = FXMLLoader.load(getClass().getResource("fileAttachmentComponent.fxml"));
                 attachmentBox.getStyleClass().add("fileBox");
+                
                 Label fileNameLabel = (Label) attachmentBox.lookup("#fileNameLabel");
                 if (fileNameLabel != null && fileContent != null && fileContent.getFileName() != null) {
                     fileNameLabel.setText(fileContent.getFileName());

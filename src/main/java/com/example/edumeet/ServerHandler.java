@@ -473,6 +473,11 @@ public class ServerHandler {
                     ExamScript examScript = new ExamScript(examScriptJson.optString("examScriptId"));
                     examScript.setTopicName(examScriptJson.optString("topicName"));
                     examScript.setCreatedBy(examScriptJson.optString("createdBy"));
+                    examScript.setScheduledFor(examScriptJson.optString("scheduledFor") != null ? LocalDateTime.parse(examScriptJson.optString("scheduledFor")) : null);
+                    examScript.setExamDurationInMinutes(examScriptJson.optInt("examDurationInMinutes", 0));
+                    examScript.setPublic(examScriptJson.optBoolean("isPublic", false));
+                    examScript.setExamAllowed(examScriptJson.optBoolean("isExamAllowed", false));
+                    examScript.setResultPublished(examScriptJson.optBoolean("isResultPublished", false));
                     examScripts.add(examScript);
                 }
             }
@@ -491,6 +496,8 @@ public class ServerHandler {
             "isPublic", examScript.isPublic(),
             "isExamAllowed", examScript.isExamAllowed(),
             "isResultPublished", examScript.isResultPublished(),
+            "scheduledFor", examScript.getScheduledFor().toString(),
+            "examDurationInMinutes", examScript.getExamDurationInMinutes(),
             "questions", examScript.getQuestions().stream().map(q -> {
                 Map<String, Object> questionData = new HashMap<>();
                 questionData.put("questionText", q.getQuestion());
@@ -517,6 +524,8 @@ public class ServerHandler {
             "isPublic", examScript.isPublic(),
             "isExamAllowed", examScript.isExamAllowed(),
             "isResultPublished", examScript.isResultPublished(),
+            "scheduledFor", examScript.getScheduledFor().toString(),
+            "examDurationInMinutes", examScript.getExamDurationInMinutes(),
             "questions", examScript.getQuestions().stream().map(q -> {
                 Map<String, Object> questionData = new HashMap<>();
                 questionData.put("questionText", q.getQuestion());
@@ -586,6 +595,8 @@ public class ServerHandler {
         examScript.setPublic(examScriptJson.optBoolean("isPublic", false));
         examScript.setExamAllowed(examScriptJson.optBoolean("isExamAllowed", false));
         examScript.setResultPublished(examScriptJson.optBoolean("isResultPublished", false));
+        examScript.setScheduledFor(examScriptJson.optString("scheduledFor") != null ? LocalDateTime.parse(examScriptJson.optString("scheduledFor")) : null);
+        examScript.setExamDurationInMinutes(examScriptJson.optInt("examDurationInMinutes", 60)); // Default to 60 minutes if not specified
 
         return examScript;
     }

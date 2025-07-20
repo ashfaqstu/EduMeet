@@ -1,5 +1,5 @@
 .background{
-    -fx-background-color: #231D2B;
+    -fx-background-color: #191417;
 }
 
 
@@ -22,6 +22,65 @@
     -fx-scale-y: 1.5;
 }
 
+.combo-box {
+
+    -fx-text-fill: #FFFFFF;
+    -fx-border-radius: 5px;
+}
+.combo-box .text-field {
+    -fx-prompt-text-fill: #ffffff;
+    -fx-text-fill: #ffffff;
+    -fx-background-color: transparent;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #ffffff;
+}
+.combo-box .list-view {
+    -fx-background-color: #A041DB;
+    -fx-background-radius: 20;
+}
+
+.combo-box .list-view {
+    -fx-background-color: #A041DB;
+    -fx-background-radius: 20;
+}
+
+.combo-box .list-view .scroll-bar,
+.combo-box .list-view .scroll-bar .thumb,
+.combo-box .list-view .scroll-bar .track {
+    -fx-background-color: #A041DB;
+}
+
+.combo-box .list-view .list-cell {
+    -fx-background-color: #A041DB;
+    -fx-text-fill: #ffffff;
+}
+
+.date-picker {
+    -fx-background-color: #A041DB;
+    -fx-background-radius: 20;
+    -fx-text-fill: #FFFFFF;
+    -fx-border-color: #E3C2F8;
+    -fx-border-radius: 20;
+}
+
+.date-picker .text-field {
+    -fx-background-color: transparent;
+    -fx-text-fill: #FFFFFF;
+    -fx-prompt-text-fill: #B39DDB;
+}
+
+.date-picker .arrow-button {
+    -fx-background-color: #A041DB;
+    -fx-background-radius: 20;
+}
+
+.date-picker .arrow {
+    -fx-background-color: #FFFFFF;
+    -fx-scale-x: 1.2;
+    -fx-scale-y: 1.2;
+}
 
 .question-element {
     -fx-text-fill: #FFFFFF;
@@ -34,8 +93,8 @@
 }
 
 .question-element .question-text {
-    -fx-control-inner-background: #6B00A9;
-    -fx-background-color: #6B00A9;
+    -fx-control-inner-background: #A041DB;
+    -fx-background-color: #A041DB;
     -fx-highlight-fill: #ffffff;
     -fx-highlight-text-fill: #000000;
     -fx-prompt-text-fill: #B39DDB;
@@ -45,13 +104,25 @@
 
 
 .purple-elements{
-    -fx-background-color: #6B00A9;
+    -fx-background-color: #A041DB;
     -fx-background-radius: 20;
     -fx-text-fill: #FFFFFF;
-    
+    -fx-effect: dropshadow(gaussian, black, 7, 0.05, 1, 1);
 }
+
 .light-purple-elements{
     -fx-background-color: #E3C2F8;
     -fx-background-radius: 20;
     -fx-text-fill: #000000;
+    -fx-effect: dropshadow(gaussian, black, 7, 0.05, 1, 1);
+}
+
+.layout-container {
+    -fx-background-color: #26173B;
+    /* -fx-padding: 20; */
+     -fx-border-color: #A041DB;
+    -fx-border-width: 2;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-effect: dropshadow(gaussian, black, 15, 0.05, 2, 2);
 }

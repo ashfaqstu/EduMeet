@@ -8,71 +8,104 @@
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<VBox alignment="TOP_CENTER" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.TeacherAddLessonsController">
+<VBox alignment="TOP_CENTER" fillWidth="false" stylesheets="@../../../css/teacherPanel.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.TeacherAddLessonsController">
    <children>
-      <StackPane maxHeight="1.7976931348623157E308" maxWidth="700.0" style="-fx-background-color: #d0d0d0;">
+      <VBox alignment="TOP_CENTER" prefHeight="230.0" prefWidth="374.0" spacing="15.0" styleClass="layout-container">
          <children>
-            <VBox alignment="TOP_CENTER" prefHeight="230.0" prefWidth="374.0" spacing="15.0">
+            <HBox alignment="CENTER">
                <children>
-                  <HBox alignment="CENTER">
-                     <children>
-                        <Label minWidth="100.0" text="Course" />
-                        <ChoiceBox fx:id="coursesDropDown" minWidth="450.0" />
-                     </children>
-                  </HBox>
-                  <HBox alignment="CENTER">
-                     <children>
-                        <Label minWidth="100.0" text="Lesson" />
-                        <ChoiceBox fx:id="lessonsDropDown" minWidth="450.0" />
-                     </children>
-                  </HBox>
-                  <HBox alignment="CENTER">
-                     <children>
-                        <Label minWidth="100.0" text="Lesson Title" />
-                        <TextField fx:id="lessonTitle" minWidth="450.0" />
-                     </children>
-                  </HBox>
-                  <VBox>
-                     <children>
-                        <Label maxWidth="1.7976931348623157E308" minWidth="200.0" text="Lesson Content" />
-                        <TextArea fx:id="lessonContent" maxHeight="450.0" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="200.0" wrapText="true" />
-                     </children>
-                  </VBox>
-                  <HBox>
-                     <children>
-                        <CheckBox fx:id="setPublic" mnemonicParsing="false" text="Set Public" />
-                     </children>
-                  </HBox>
-                  <VBox fx:id="attachmentsContainer" prefHeight="200.0" prefWidth="100.0" />
-                  <HBox prefHeight="100.0" prefWidth="200.0">
-                     <children>
-                        <Button contentDisplay="CENTER" mnemonicParsing="false" onMouseClicked="#addAttachmentButtonClick" prefHeight="26.0" prefWidth="121.0" text="Add Attachment" />
-                     </children>
-                  </HBox>
-                  <HBox fx:id="saveButton" alignment="CENTER" prefHeight="26.0" prefWidth="574.0">
-                     <children>
-                        <Button fx:id="saveButton" alignment="CENTER" mnemonicParsing="false" onMouseClicked="#submitButton" prefHeight="26.0" prefWidth="115.0" text="Save Changes" />
-                     </children>
+                  <Label minWidth="100.0" text="Course" textFill="WHITE">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Label>
+                  <ChoiceBox fx:id="coursesDropDown" minWidth="450.0" styleClass="purple-elements">
                      <padding>
-                        <Insets top="23.0" />
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                      </padding>
-                  </HBox>
-                  <Label fx:id="popUpMessage" alignment="CENTER" prefHeight="18.0" prefWidth="492.0" text="Label" textAlignment="CENTER" textFill="#e40000" />
+                  </ChoiceBox>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER">
+               <children>
+                  <Label minWidth="100.0" text="Lesson" textFill="WHITE">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Label>
+                  <ChoiceBox fx:id="lessonsDropDown" minWidth="450.0" styleClass="purple-elements">
+                     <padding>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                     </padding>
+                  </ChoiceBox>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER">
+               <children>
+                  <Label minWidth="100.0" text="Lesson Title" textFill="WHITE">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="lessonTitle" minWidth="450.0" styleClass="purple-elements">
+                     <padding>
+                        <Insets bottom="10.0" left="5.0" right="5.0" top="10.0" />
+                     </padding>
+                  </TextField>
+               </children>
+            </HBox>
+            <VBox spacing="7.0">
+               <children>
+                  <Label maxWidth="1.7976931348623157E308" minWidth="200.0" text="Lesson Content" textFill="WHITE">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Label>
+                  <TextArea fx:id="lessonContent" maxHeight="450.0" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="200.0" styleClass="text-area-primary" wrapText="true">
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </TextArea>
                </children>
             </VBox>
+            <HBox>
+               <children>
+                  <CheckBox fx:id="setPublic" mnemonicParsing="false" text="Set Public" textFill="WHITE" />
+               </children>
+            </HBox>
+            <VBox fx:id="attachmentsContainer" prefHeight="200.0" prefWidth="100.0" />
+            <HBox prefHeight="100.0" prefWidth="200.0">
+               <children>
+                  <Button contentDisplay="CENTER" mnemonicParsing="false" onMouseClicked="#addAttachmentButtonClick" prefHeight="26.0" prefWidth="121.0" styleClass="purple-elements" text="Add Attachment">
+                     <padding>
+                        <Insets bottom="10.0" top="10.0" />
+                     </padding>
+                  </Button>
+               </children>
+            </HBox>
+            <HBox fx:id="saveButton" alignment="CENTER" prefHeight="26.0" prefWidth="574.0">
+               <children>
+                  <Button fx:id="saveButton" alignment="CENTER" mnemonicParsing="false" onMouseClicked="#submitButton" prefHeight="26.0" prefWidth="115.0" styleClass="light-purple-elements" text="Save Changes">
+                     <padding>
+                        <Insets bottom="10.0" top="10.0" />
+                     </padding>
+                  </Button>
+               </children>
+               <padding>
+                  <Insets top="23.0" />
+               </padding>
+            </HBox>
+            <Label fx:id="popUpMessage" alignment="CENTER" prefHeight="18.0" prefWidth="492.0" text="Label" textAlignment="CENTER" textFill="#e40000" />
          </children>
+         <padding>
+            <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+         </padding>
          <VBox.margin>
             <Insets />
          </VBox.margin>
-         <padding>
-            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-         </padding>
-      </StackPane>
+      </VBox>
    </children>
-   <padding>
-      <Insets top="50.0" />
-   </padding>
 </VBox>

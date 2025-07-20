@@ -1,5 +1,6 @@
 package com.example.edumeet.models;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,6 +12,8 @@ public class ExamScript {
     private boolean isPublic;
     private boolean isResultPublished;
     private boolean isExamAllowed;
+    private LocalDateTime scheduledFor;
+    private int examDurationInMinutes; // in minutes
 
     public ExamScript(String examScriptId) {
         this.examScriptId = examScriptId;
@@ -73,5 +76,19 @@ public class ExamScript {
         this.isExamAllowed = isExamAllowed;
     }
 
+    public LocalDateTime getScheduledFor() {
+        return scheduledFor;
+    }
 
+    public void setScheduledFor(LocalDateTime scheduledFor) {
+        this.scheduledFor = scheduledFor;
+    }
+
+    public int getExamDurationInMinutes() {
+        return examDurationInMinutes;
+    }
+
+    public void setExamDurationInMinutes(int examDurationInMinutes) {
+        this.examDurationInMinutes = examDurationInMinutes;
+    }
 }
