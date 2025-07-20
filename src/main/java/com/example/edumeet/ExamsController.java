@@ -11,6 +11,7 @@ import javafx.scene.layout.VBox;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.List;
 import java.util.ResourceBundle;
 
 import com.example.edumeet.models.*;
@@ -23,6 +24,21 @@ public class ExamsController implements Initializable {
     public void init(Course course, CoursesEventHandler listener) throws IOException {
         this.listener = listener;
         this.course= course;
+        try {
+            Course newcourse  = ServerHandler.getCourse(SessionTracker.getSessionId(),course.getCourseId());
+            course = newcourse;
+        } catch (UnauthorizedAccessException e) {
+            Router.routToLogin();
+            e.printStackTrace();
+        } catch (RuntimeException e) {
+            e.printStackTrace();
+        } catch (CouldNotConnectToServer e) {
+            e.printStackTrace();
+        }
+        List<ExamScript> examScripts = course.getExamScriptList();
+        for (ExamScript examScript : examScripts) {
+            cardLoader(examScript);
+        }
         setter();
     }
     //Data Management
@@ -44,10 +60,11 @@ public class ExamsController implements Initializable {
     }
     @FXML
     private FlowPane examPane;
-    private void cardLoader() throws IOException {
+    private void cardLoader(ExamScript examScript) throws IOException {
         FXMLLoader examLoader = new FXMLLoader(getClass().getResource("examCards.fxml"));
-        AnchorPane node = examLoader.load();
-
+        VBox node = examLoader.load();
+        ExamCardConroller controller = examLoader.getController();
+        controller.init(examScript, course);
         //LessonCardConroller controller = examLoader.getController();
         //controller.init(a, this);
         examPane.getChildren().add(node);
@@ -55,12 +72,7 @@ public class ExamsController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        try {
-            cardLoader();
-            cardLoader();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        
 
     }
 }

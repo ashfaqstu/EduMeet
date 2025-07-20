@@ -2,13 +2,13 @@ package com.example.edumeet;
 
 import java.io.IOException;
 import java.net.URL;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.ResourceBundle;
 
-import org.lwjgl.system.CallbackI.F;
 
 import com.example.edumeet.models.Course;
 import com.example.edumeet.models.ExamScript;
@@ -21,7 +21,10 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 
 public class TeacherExamManagerController implements Initializable {
@@ -41,6 +44,16 @@ public class TeacherExamManagerController implements Initializable {
     private CheckBox allowExam;
     @FXML
     private CheckBox publishResult;
+    @FXML
+    private DatePicker dateBox;
+    @FXML
+    private ComboBox<String> hourBox;
+    @FXML
+    private ComboBox<String> minuteBox;
+    @FXML
+    private Label popUpMessage;
+    @FXML
+    private TextField examDuration;
 
 
 
@@ -125,9 +138,20 @@ public class TeacherExamManagerController implements Initializable {
 
 
     private void examScriptTitleDropDownSelected(String selectedExamScript){
+
         if(examScriptTitleDropDown.getItems().get(0).equals(selectedExamScript)){
             selectedExamScriptObj = null;
             examScriptTopicName.setText("");
+            hourBox.getSelectionModel().clearSelection();
+            minuteBox.getSelectionModel().clearSelection();
+            dateBox.setValue(null);
+            examDuration.setText("");
+            setPublic.setSelected(false);
+            allowExam.setSelected(false);
+            publishResult.setSelected(false);
+            
+            questionsContainer.getChildren().clear();
+
         }else{
             ExamScript examScriptObj = examScriptMap.get(selectedExamScript);
             if(!Router.requestValidate()){
@@ -142,6 +166,15 @@ public class TeacherExamManagerController implements Initializable {
                 setPublic.setSelected(selectedExamScriptObj.isPublic());
                 allowExam.setSelected(selectedExamScriptObj.isExamAllowed());
                 publishResult.setSelected(selectedExamScriptObj.isResultPublished());
+                examDuration.setText(String.valueOf(selectedExamScriptObj.getExamDurationInMinutes()));
+                LocalDateTime scheduledFor = selectedExamScriptObj.getScheduledFor();
+
+                if(scheduledFor != null) {
+                    hourBox.getSelectionModel().select(scheduledFor.getHour());
+                    minuteBox.getSelectionModel().select(scheduledFor.getMinute());
+                    dateBox.setValue(scheduledFor.toLocalDate());
+                }
+
                 loadQuestions(selectedExamScriptObj);
 
             }catch(UnauthorizedAccessException e1){
@@ -159,21 +192,29 @@ public class TeacherExamManagerController implements Initializable {
 
     public void showErrorMessage(String message) {
         // Implement a method to show error messages to the user
-        // popUpMessage.setVisible(true);
-        // popUpMessage.setManaged(true);
-        // popUpMessage.setText("Please fill all fields");
-        // popUpMessage.setStyle("-fx-text-fill: red;");
+        popUpMessage.setVisible(true);
+        popUpMessage.setManaged(true);
+        popUpMessage.setText("Please fill all fields");
+        popUpMessage.setStyle("-fx-text-fill: red;");
         System.out.println("Error: " + message);
+    }
+    public void showSuccessMessage(String message) {
+        // Implement a method to show success messages to the user
+        popUpMessage.setVisible(true);
+        popUpMessage.setManaged(true);
+        popUpMessage.setText(message);
+        popUpMessage.setStyle("-fx-text-fill: green;");
+        System.out.println("Success: " + message);
     }
 
     @FXML
     public void saveExamButtonClicked(){
-        if(selectedCourseObj==null || examScriptTopicName.getText().isEmpty()){
+        if(selectedCourseObj==null || examScriptTopicName.getText().isEmpty() || dateBox.getValue() == null || hourBox.getSelectionModel().isEmpty() || minuteBox.getSelectionModel().isEmpty()|| examDuration.getText().isEmpty()){
             showErrorMessage("Please fill all fields");
             return;
         }
-        // popUpMessage.setVisible(false);
-        // popUpMessage.setManaged(false);
+        popUpMessage.setVisible(false);
+        popUpMessage.setManaged(false);
 
         ExamScript newExamScript = new ExamScript("");
         if(selectedExamScriptObj != null){
@@ -183,6 +224,10 @@ public class TeacherExamManagerController implements Initializable {
         newExamScript.setPublic(setPublic.isSelected());
         newExamScript.setExamAllowed(allowExam.isSelected());
         newExamScript.setResultPublished(publishResult.isSelected());
+        newExamScript.setExamDurationInMinutes(examDuration.getText().isEmpty() ? 0 : Integer.parseInt(examDuration.getText()));
+        LocalDateTime scheduledFor = LocalDateTime.of(dateBox.getValue(), 
+            LocalDateTime.of(0, 1, 1, Integer.parseInt(hourBox.getValue()), Integer.parseInt(minuteBox.getValue())).toLocalTime());
+        newExamScript.setScheduledFor(scheduledFor);
         List<Question> newExamScriptQuestions = new ArrayList<>();
 
         for(javafx.scene.Node node : questionsContainer.getChildren()) {
@@ -218,6 +263,7 @@ public class TeacherExamManagerController implements Initializable {
             }
             // Clear the questions container after saving
             TeacherExamManagerController newExamManagerController= parentController.loadTeacherExamManager();
+            newExamManagerController.showSuccessMessage("Exam Script saved successfully!");
         }catch(UnauthorizedAccessException e){
             Router.routToLogin();
             e.printStackTrace();
@@ -290,6 +336,12 @@ public class TeacherExamManagerController implements Initializable {
     }
 
     private void init(){
+        for(int i=0;i<24;i++){
+            hourBox.getItems().add(String.format("%02d", i));
+        }
+        for(int i=0;i<60;i++){
+            minuteBox.getItems().add(String.format("%02d", i));
+        }
         try{
             String sessionId = SessionTracker.getSessionId();
             List<Course> courses = ServerHandler.getAllCourses(sessionId);
