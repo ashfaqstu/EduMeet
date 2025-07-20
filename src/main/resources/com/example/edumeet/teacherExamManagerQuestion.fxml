@@ -88,7 +88,7 @@
       <Insets bottom="12.0" left="15.0" right="15.0" top="12.0" />
    </padding>
    <styleClass>
-      <String fx:value="purple-elements" />
+      <String fx:value="layout-container" />
       <String fx:value="question-element" />
    </styleClass>
 </VBox>

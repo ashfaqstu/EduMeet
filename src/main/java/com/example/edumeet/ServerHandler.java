@@ -602,7 +602,7 @@ public class ServerHandler {
     }
 
     
-    public static void takeExam(String sessionId, String examScriptId, Map<String, String> answers) throws UnauthorizedAccessException, RuntimeException ,CouldNotConnectToServer{
+    public static void takeExam(String sessionId, String examScriptId, Map<String, Integer> answers) throws UnauthorizedAccessException, RuntimeException ,CouldNotConnectToServer{
         Map<String, Object> data = new HashMap<>();
         data.put("examScriptId", examScriptId);
         data.put("answers", answers);
@@ -611,11 +611,11 @@ public class ServerHandler {
             if (response.optString("message").equals("Unauthorized"))
                 throw new UnauthorizedAccessException("Unauthorized access");
             else
-                throw new RuntimeException("Failed to take exam: " + response.optString("message"));
+                throw new RuntimeException(response.optString("message"));
         }
     }
 
-    public static JSONObject viewResult(String sessionId, String examScriptId) throws UnauthorizedAccessException, RuntimeException ,CouldNotConnectToServer{
+    public static Exam viewResult(String sessionId, String examScriptId) throws UnauthorizedAccessException, RuntimeException ,CouldNotConnectToServer{
         Map<String, Object> data = Map.of("examScriptId", examScriptId);
         JSONObject response = sendRequest("viewResult", sessionId, data);
         if (!response.optString("status").equals("ok")) {
@@ -624,7 +624,38 @@ public class ServerHandler {
             else
                 throw new RuntimeException("Failed to view result: " + response.optString("message"));
         }
-        return response.optJSONObject("data");
+        JSONObject datajson = response.optJSONObject("data");
+        Exam exam = new Exam(datajson.getString("examId"));
+        exam.setExamScriptId(datajson.getString("examScriptId"));
+        exam.setUserId(datajson.getString("userId"));
+        exam.setTotalQuestions(datajson.optInt("totalQuestions", 0));
+        exam.setCorrectAnswersCount(datajson.optInt("correctAnswerCount", 0));
+        exam.setSkippedQuestionsCount(datajson.optInt("skippedCount", 0));
+        exam.setWrongAnswersCount(datajson.optInt("wrongAnswerCount", 0));
+
+        JSONArray resultJsonArray = datajson.optJSONArray("results");
+        List<Question> questions = new ArrayList<>();
+        for(int i = 0; i < resultJsonArray.length(); i++) {
+            JSONObject resultJson = resultJsonArray.getJSONObject(i);
+            Question question = new Question(resultJson.getString("questionId"));
+            question.setQuestion(resultJson.getString("questionText"));
+            JSONArray optionsArray = resultJson.optJSONArray("options");
+            List<String> options = new ArrayList<>();
+            if (optionsArray != null) {
+                for (int j = 0; j < optionsArray.length(); j++) {
+                    options.add(optionsArray.optString(j));
+                }
+            }
+            question.setUserSelectedOptionIndex(resultJson.optInt("userAnswer", -1));
+            question.setCorrectOptionIndex(resultJson.optInt("correctOptionIndex", -1));
+            question.setExplanation(resultJson.optString("explanation", ""));
+            question.setOptions(options);
+            questions.add(question);
+            exam.addAnswer(question, question.getUserSelectedOptionIndex());
+            
+        }
+        exam.setQuestions(questions);
+        return exam;
     }
 
 

@@ -70,6 +70,8 @@ public class CommonController implements Initializable {
         loader.setLocation(getClass().getResource("courses.fxml"));
         try {
             StackPane page=loader.load();
+            CoursesController coursesController = loader.getController();
+            coursesController.setCommonController(this); // Set the common controller reference
             layout.setCenter(page);
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -376,6 +378,9 @@ public class CommonController implements Initializable {
 
         try {
             StackPane page=loader.load();
+            CoursesController coursesController = loader.getController();
+            coursesController.setCommonController(this);
+            
             layout.setCenter(page);
         } catch (IOException e) {
             throw new RuntimeException(e);
