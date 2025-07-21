@@ -61,7 +61,7 @@ public class ScreenSender implements Runnable {
                 
                 // ByteArrayOutputStream baos = new ByteArrayOutputStream();
                 // ImageIO.write(screenshot, "jpg", baos);
-                // byte[] bytes = baos.toByteArray();
+                // byte[] imageBytes = baos.toByteArray();
                 synchronized (out) {
                     out.writeUTF("SCREEN");
                     out.writeInt(imageBytes.length);
