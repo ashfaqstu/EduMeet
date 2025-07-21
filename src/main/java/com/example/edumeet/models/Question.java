@@ -9,6 +9,7 @@ public class Question {
     private String question;
     private List<String> options = new ArrayList<>();
     private int correctOptionIndex;
+    private int userSelectedOptionIndex;
     private String explanation;
 
     public Question(String questionId) {
@@ -53,6 +54,14 @@ public class Question {
 
     public void setCorrectOptionIndex(int correctOptionIndex) {
         this.correctOptionIndex = correctOptionIndex;
+    }
+    
+    public int getUserSelectedOptionIndex() {
+        return userSelectedOptionIndex;
+    }
+
+    public void setUserSelectedOptionIndex(int userSelectedOptionIndex) {
+        this.userSelectedOptionIndex = userSelectedOptionIndex;
     }
 
     public String getExplanation() {

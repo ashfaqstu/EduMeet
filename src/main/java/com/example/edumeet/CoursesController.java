@@ -41,7 +41,7 @@ public class CoursesController implements Initializable, CoursesEventHandler {
         FXMLLoader examLoader = new FXMLLoader(getClass().getResource("exams.fxml"));
         StackPane node = examLoader.load();
         ExamsController controller = examLoader.getController();
-        controller.init(course, this);
+        controller.init(course, this, commonController);
         coursesOverlayPane.getChildren().add(node);
     }
 
@@ -271,6 +271,14 @@ public class CoursesController implements Initializable, CoursesEventHandler {
         } catch (Exception e) {
             throw new RuntimeException("Error loading course cards", e);
         }
+    }
+
+
+    private CommonController commonController;
+    public void setCommonController(CommonController commonController) {
+        // This method can be used to set the common controller if needed
+        // For example, if you want to access common methods or properties
+        this.commonController = commonController;
     }
 
 }

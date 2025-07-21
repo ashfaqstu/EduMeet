@@ -21,9 +21,10 @@ public class ExamsController implements Initializable {
 
     private CoursesEventHandler listener;
     private Course course;
-    public void init(Course course, CoursesEventHandler listener) throws IOException {
+    public void init(Course course, CoursesEventHandler listener, CommonController commonController) throws IOException {
         this.listener = listener;
         this.course= course;
+        setCommonController(commonController);
         try {
             Course newcourse  = ServerHandler.getCourse(SessionTracker.getSessionId(),course.getCourseId());
             course = newcourse;
@@ -64,7 +65,7 @@ public class ExamsController implements Initializable {
         FXMLLoader examLoader = new FXMLLoader(getClass().getResource("examCards.fxml"));
         VBox node = examLoader.load();
         ExamCardConroller controller = examLoader.getController();
-        controller.init(examScript, course);
+        controller.init(examScript, course, commonController);
         //LessonCardConroller controller = examLoader.getController();
         //controller.init(a, this);
         examPane.getChildren().add(node);
@@ -74,5 +75,12 @@ public class ExamsController implements Initializable {
     public void initialize(URL location, ResourceBundle resources) {
         
 
+    }
+
+    private CommonController commonController;
+    public void setCommonController(CommonController commonController) {
+        // This method can be used to set the common controller if needed
+        // For example, if you want to access common methods or properties
+        this.commonController = commonController;
     }
 }

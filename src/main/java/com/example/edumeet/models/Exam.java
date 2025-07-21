@@ -2,13 +2,16 @@ package com.example.edumeet.models;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class Exam {
     public String examId;
     public String examScriptId;
     private String userId;
-    private List<Integer> answers = new ArrayList<>();
+    private Map<Question, Integer> answers = new HashMap<>();
+    private List<Question> questions = new ArrayList<>();
     private int totalQuestions;
     private int correctAnswersCount;
     private int skippedQuestionsCount;
@@ -43,12 +46,22 @@ public class Exam {
         this.userId = userId;
     }
 
-    public List<Integer> getAnswers() {
+    public Map<Question, Integer> getAnswers() {
         return answers;
     }
 
-    public void setAnswers(List<Integer> answers) {
+    public void setAnswers(Map<Question, Integer> answers) {
         this.answers = answers;
+    }
+    public void addAnswer(Question question, int answer) {
+        this.answers.put(question, answer);
+    }
+
+    public List<Question> getQuestions() {
+        return questions;
+    }
+    public void setQuestions(List<Question> questions) {
+        this.questions = questions;
     }
 
     public int getTotalQuestions() {

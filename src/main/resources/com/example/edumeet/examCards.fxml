@@ -7,7 +7,6 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
 <VBox prefWidth="350.0" spacing="10.0" styleClass="layout-container" stylesheets="@../../../css/examCards.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.ExamCardConroller">
    <children>
       <HBox alignment="CENTER" prefHeight="52.0" prefWidth="279.0">
@@ -85,12 +84,12 @@
          <children>
             <VBox alignment="TOP_CENTER" spacing="10.0" HBox.hgrow="ALWAYS">
                <children>
-                  <Button fx:id="examTakeButton" mnemonicParsing="false" prefHeight="38.0" prefWidth="143.0" styleClass="light-purple-elements" text="Take Exam">
+                  <Button fx:id="examTakeButton" mnemonicParsing="false" onAction="#examTakeButtonClicked" prefHeight="38.0" prefWidth="143.0" styleClass="light-purple-elements" text="Take Exam">
                      <padding>
                         <Insets bottom="10.0" left="40.0" right="40.0" top="10.0" />
                      </padding>
                   </Button>
-                  <Button fx:id="examResultsViewButton" mnemonicParsing="false" styleClass="purple-elements" text="View Results">
+                  <Button fx:id="examResultsViewButton" mnemonicParsing="false" onAction="#examResultsViewButtonClicked" styleClass="purple-elements" text="View Results">
                      <padding>
                         <Insets bottom="10.0" left="40.0" right="40.0" top="10.0" />
                      </padding>
