@@ -23,32 +23,57 @@ public class StudentUIController {
     @FXML
     private ImageView videoPanel;
 
-    private DataInputStream in;
-    private DataOutputStream out;
+    private DataInputStream inAudio,inVideo,inScreen;
+    private DataOutputStream outAudio,outVideo,outScreen;
 
     @FXML
     private ToggleButton audioButton;
-    private Thread audioThread,streamThread;
+    private Thread audioThread,audioStreamThread,videoStreamThread,screenStreamThread;
     private AudioSender audioSender;
     public void initialize() {
         try {
-            Socket socket = new Socket("127.0.0.1", 12345);
-            BufferedInputStream bis = new BufferedInputStream(socket.getInputStream());
-            in = new DataInputStream(bis);
-            out = new DataOutputStream(socket.getOutputStream());
-            audioSender=new AudioSender(out);
+            Socket audioSocket = new Socket("127.0.0.1", 55556);
+            BufferedInputStream abis = new BufferedInputStream(audioSocket.getInputStream());
+            inAudio = new DataInputStream(abis);
+            outAudio = new DataOutputStream(audioSocket.getOutputStream());
+            audioSender=new AudioSender(outAudio);
 
-            streamThread= new Thread(() -> receiveStream());
-            streamThread.start();
+            audioStreamThread= new Thread(() -> receiveAudioStream());
+            audioStreamThread.start();
+
+
+            Socket videoSocket = new Socket("127.0.0.1", 55555);
+            BufferedInputStream vbis = new BufferedInputStream(videoSocket.getInputStream());
+            inVideo = new DataInputStream(vbis);
+            outVideo = new DataOutputStream(videoSocket.getOutputStream());
+
+            videoStreamThread = new Thread(() -> receiveVideoStream());
+            videoStreamThread.start();
+
+            Socket screenSocket = new Socket("127.0.0.1", 55557);
+            BufferedInputStream sbis = new BufferedInputStream(screenSocket.getInputStream());
+            inScreen = new DataInputStream(sbis);
+            outScreen = new DataOutputStream(screenSocket.getOutputStream());
+            screenStreamThread = new Thread(() -> receiveScreenStream());
+            screenStreamThread.start();
+
+
+
+
+
+
             } catch (IOException e) {
                 e.printStackTrace();
             }
+
+
+
     }
     @FXML
     public void leaveAction(){
         try{
-            if (streamThread != null && streamThread.isAlive()) {
-                streamThread.interrupt();
+            if (audioStreamThread != null && audioStreamThread.isAlive()) {
+                audioStreamThread.interrupt();
             }
             if (audioThread != null && audioThread.isAlive()) {
                 audioSender.closeFunction(audioThread);
@@ -85,16 +110,14 @@ public class StudentUIController {
     // Add a method to close resources when done
     public void closeResources() {
         try {
-            if (in != null) in.close();
-            if (out != null) out.close();
+            if (inAudio != null) inAudio.close();
+            if (outAudio != null) outAudio.close();
             // If you keep a reference to the socket, close it here as well
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
-
-
-    private void receiveStream() {
+    private void receiveAudioStream() {
         try {
             AudioFormat format = new AudioFormat(44100.0f, 16, 1, true, true);
             SourceDataLine speaker = AudioSystem.getSourceDataLine(format);
@@ -102,31 +125,91 @@ public class StudentUIController {
             speaker.start();
 
             while (true) {
-                String type = in.readUTF();
-                int len = in.readInt();
+                String type = inAudio.readUTF();
+                int len = inAudio.readInt();
                 byte[] data = new byte[len];
-                in.readFully(data);
+                inAudio.readFully(data);
 
-                switch (type) {
-                    case "VIDEO":
-                        BufferedImage vImg = ImageIO.read(new ByteArrayInputStream(data));
-                        updateImageView(videoPanel, vImg);
-                        break;
-                    case "SCREEN":
-                        BufferedImage sImg = ImageIO.read(new ByteArrayInputStream(data));
-                        updateImageView(screenPanel, sImg);
-                        break;
-                    case "AUDIO":
-                        speaker.write(data, 0, len);
-                        break;
-                    default:
-                        System.out.println("Unknown stream type: " + type);
+                if ("AUDIO".equals(type)) {
+                    speaker.write(data, 0, len);
                 }
             }
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
+
+    private void receiveVideoStream() {
+        try {
+            while (true) {
+                String type = inVideo.readUTF();
+                int len = inVideo.readInt();
+                byte[] data = new byte[len];
+                inVideo.readFully(data);
+
+                if ("VIDEO".equals(type)) {
+                    BufferedImage img = ImageIO.read(new ByteArrayInputStream(data));
+                    updateImageView(videoPanel, img);
+                }
+                else {
+                    System.out.println("Video Unknown stream type: " + type);
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+    private void receiveScreenStream() {
+        try {
+            while (true) {
+                String type = inScreen.readUTF();
+                int len = inScreen.readInt();
+                byte[] data = new byte[len];
+                inScreen.readFully(data);
+
+                if ("SCREEN".equals(type)) {
+                    BufferedImage img = ImageIO.read(new ByteArrayInputStream(data));
+                    updateImageView(screenPanel, img);
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+//    private void receiveStream() {
+//        try {
+//            AudioFormat format = new AudioFormat(44100.0f, 16, 1, true, true);
+//            SourceDataLine speaker = AudioSystem.getSourceDataLine(format);
+//            speaker.open(format);
+//            speaker.start();
+//
+//            while (true) {
+//                String type = in.readUTF();
+//                int len = in.readInt();
+//                byte[] data = new byte[len];
+//                in.readFully(data);
+//
+//                switch (type) {
+//                    case "VIDEO":
+//                        BufferedImage vImg = ImageIO.read(new ByteArrayInputStream(data));
+//                        updateImageView(videoPanel, vImg);
+//                        break;
+//                    case "SCREEN":
+//                        BufferedImage sImg = ImageIO.read(new ByteArrayInputStream(data));
+//                        updateImageView(screenPanel, sImg);
+//                        break;
+//                    case "AUDIO":
+//                        speaker.write(data, 0, len);
+//                        break;
+//                    default:
+//                        System.out.println("Unknown stream type: " + type);
+//                }
+//            }
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//        }
+//    }
 
     private void updateImageView(ImageView view, BufferedImage img) {
         Platform.runLater(() -> {

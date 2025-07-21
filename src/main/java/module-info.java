@@ -23,6 +23,7 @@ module com.example.edumeet {
     requires org.lwjgl.opengl;
     requires org.lwjgl.glfw;
     requires javafx.media;
+    requires org.bytedeco.opencv;
 
 
     exports com.example.edumeet;
