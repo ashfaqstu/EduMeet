@@ -1,7 +1,5 @@
 package com.example.edumeet.conference;
 
-import com.example.edumeet.conference.StreamRouter;
-
 import java.io.*;
 import java.net.Socket;
 import java.util.UUID;
@@ -11,15 +9,17 @@ public class ClientHandler implements Runnable {
     private final DataInputStream in;
     private final DataOutputStream out;
     private final String clientId;
-
-    public ClientHandler(Socket socket) throws IOException {
+    StreamRouter broadCaster;
+    private String type;
+    public ClientHandler(Socket socket, String type) throws IOException {
         this.socket = socket;
         this.in = new DataInputStream(new BufferedInputStream(socket.getInputStream()));
         this.out = new DataOutputStream(socket.getOutputStream());
         this.clientId = UUID.randomUUID().toString();
-
+        this.type = type;
+        broadCaster = new StreamRouter();
         // Register this client in the router
-        StreamRouter.registerClient(clientId, out);
+        StreamRouter.registerClient(clientId, out,type);
     }
 
     @Override
@@ -31,12 +31,12 @@ public class ClientHandler implements Runnable {
                 byte[] data = new byte[length];
                 in.readFully(data);
 
-                StreamRouter.broadcast(type, clientId, data);
+                broadCaster.broadcast(type, clientId, data);
             }
         } catch (IOException e) {
             System.out.println("Client disconnected: " + clientId);
         } finally {
-            StreamRouter.removeClient(clientId);
+            StreamRouter.removeClient(clientId,type);
             try {
                 socket.close();
             } catch (IOException e) {
