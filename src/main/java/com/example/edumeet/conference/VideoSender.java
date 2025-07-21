@@ -8,6 +8,7 @@ import java.awt.image.BufferedImage;
 import java.io.*;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.nio.Buffer;
 
  public class VideoSender implements Runnable {
      private final DataOutputStream out;
@@ -30,7 +31,16 @@ import java.net.Socket;
              webcam = Webcam.getDefault();
              webcam.open();
              while (true) {
-                 BufferedImage image = webcam.getImage();
+                // BufferedImage image = webcam.getImage();
+
+                 BufferedImage originalImage = webcam.getImage();
+                 int targetWidth = 320; // Lower resolution width
+                 int targetHeight = 240; // Lower resolution height
+                 Image scaledImage = originalImage.getScaledInstance(targetWidth, targetHeight, Image.SCALE_SMOOTH);
+                 BufferedImage image = new BufferedImage(targetWidth, targetHeight, BufferedImage.TYPE_INT_RGB);
+                 Graphics2D g2d = image.createGraphics();
+                 g2d.drawImage(scaledImage, 0, 0, null);
+                 g2d.dispose();
                  ByteArrayOutputStream baos = new ByteArrayOutputStream();
                  ImageIO.write(image, "jpg", baos);
                  byte[] bytes = baos.toByteArray();

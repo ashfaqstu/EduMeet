@@ -21,6 +21,21 @@ public class ScreenSender implements Runnable {
             Rectangle screen = new Rectangle(Toolkit.getDefaultToolkit().getScreenSize());
             while (true) {
                 BufferedImage screenshot = robot.createScreenCapture(screen);
+
+
+
+                // Resize screenshot to lower resolution (e.g., 640x360)
+                int targetWidth = 640;
+                int targetHeight = 360;
+                Image scaledImage = screenshot.getScaledInstance(targetWidth, targetHeight, Image.SCALE_SMOOTH);
+                BufferedImage resizedScreenshot = new BufferedImage(targetWidth, targetHeight, BufferedImage.TYPE_INT_RGB);
+                Graphics2D g2d = resizedScreenshot.createGraphics();
+                g2d.drawImage(scaledImage, 0, 0, null);
+                g2d.dispose();
+                screenshot = resizedScreenshot;
+
+
+
                 ByteArrayOutputStream baos = new ByteArrayOutputStream();
                 ImageIO.write(screenshot, "jpg", baos);
                 byte[] bytes = baos.toByteArray();
