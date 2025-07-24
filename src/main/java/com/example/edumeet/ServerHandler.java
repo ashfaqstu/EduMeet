@@ -528,6 +528,7 @@ public class ServerHandler {
             "examDurationInMinutes", examScript.getExamDurationInMinutes(),
             "questions", examScript.getQuestions().stream().map(q -> {
                 Map<String, Object> questionData = new HashMap<>();
+                questionData.put("questionId", q.getQuestionId()==null ? "" : q.getQuestionId());
                 questionData.put("questionText", q.getQuestion());
                 questionData.put("options", q.getOptions());
                 questionData.put("correctOptionIndex", q.getCorrectOptionIndex());

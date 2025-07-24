@@ -25,7 +25,13 @@ public class ClassroomConferenceServer {
     private static boolean isServerOn = false;
     List<Thread> localThreads = new ArrayList<>();
     StreamRouter streamRouter = new StreamRouter();
+
     
+    private int portsAssigned = 0;
+
+    public int getPortsAssigned() {
+        return portsAssigned;
+    }
 
     public static String getTeacherIp() {
         // This should return the actual IP address of the teacher
@@ -74,6 +80,7 @@ public class ClassroomConferenceServer {
             VIDEOPORT = serverSocket.getLocalPort();
 
             System.out.println("Server started on port " + VIDEOPORT);
+            portsAssigned++;
 
             while (!Thread.currentThread().isInterrupted()) {
                 Socket clientSocket = serverSocket.accept();
@@ -101,6 +108,8 @@ public class ClassroomConferenceServer {
 
             System.out.println("Audio server started on port " + AUDIOPORT);
 
+            portsAssigned++;
+
             while (!Thread.currentThread().isInterrupted()) {
                 Socket clientSocket = serverSocket.accept();
                 System.out.println("Audio client connected: " + clientSocket.getInetAddress());
@@ -126,6 +135,7 @@ public class ClassroomConferenceServer {
             }
             SCREENPORT = serverSocket.getLocalPort();
             System.out.println("Screen server started on port " + SCREENPORT);
+            portsAssigned++;
 
             while (!Thread.currentThread().isInterrupted()) {
                 Socket clientSocket = serverSocket.accept();
@@ -182,14 +192,25 @@ public class ClassroomConferenceServer {
     public void closeThreads(){
         System.out.println("Closing Classroom Conference Server threads...");
         for (Thread thread : localThreads) {
+            
             if (thread.isAlive()) {
                 thread.interrupt();
+            }
+            if(App.allThreads.containsKey("VIDEO")) {
+                App.allThreads.get("VIDEO").remove(thread);
+            }
+            if(App.allThreads.containsKey("AUDIO")) {
+                App.allThreads.get("AUDIO").remove(thread);
+            }
+            if(App.allThreads.containsKey("SCREEN")) {
+                App.allThreads.get("SCREEN").remove(thread);
             }
         }
 
         isServerOn = false;
 
-        // App.allThreads.clear();
+        localThreads.clear();
+
         System.out.println("Classroom Conference Server threads closed.");
         
     }

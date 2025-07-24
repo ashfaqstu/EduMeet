@@ -48,6 +48,7 @@ public class TeacherUIController {
     }
 
     public void init(ClassroomConferenceServer classroomConferenceServer) {
+        
         this.classroomConferenceServer = classroomConferenceServer;
         String teacherIp = ClassroomConferenceServer.getTeacherIp();
         int teacherVideoPort = classroomConferenceServer.getVideoPort();
@@ -176,6 +177,7 @@ public class TeacherUIController {
             screenButton.setText("Start Screen");
             if (screenThread != null && screenThread.isAlive()) {
                 screenThread.interrupt(); // Interrupt the thread to stop it
+                screenSender.stop();
                 System.out.println("SS sender stopped");
             }
             Platform.runLater(() -> {
@@ -261,6 +263,7 @@ public class TeacherUIController {
                 int len = inScreen.readInt();
                 byte[] data = new byte[len];
                 inScreen.readFully(data);
+                
 //                current_time= (int) System.currentTimeMillis();
 //                if(!received) {
 //                    System.out.println("Screen stream started");
@@ -275,12 +278,20 @@ public class TeacherUIController {
                 if ("SCREEN".equals(type)) {
                     BufferedImage img = ImageIO.read(new ByteArrayInputStream(data));
                     updateImageView(screenPanel, img);
-                } else {
+                }else if( "SCREEN_STOP".equals(type)) {
+                    System.out.println("Screen stream ended");
+                    setDefaultImage(screenPanel);
+                }else {
                     System.out.println("Screen Unknown stream type: " + type);
                 }
             }
         } catch (Exception e) {
             e.printStackTrace();
+        }finally{
+            Platform.runLater(() -> {
+                Image defaultImage = new Image(getClass().getResource("/images/backgrounddoodle.png").toExternalForm());
+                screenPanel.setImage(defaultImage);
+            });
         }
     }
     private void receiveVideoStream() {
@@ -294,12 +305,20 @@ public class TeacherUIController {
                 if ("VIDEO".equals(type)) {
                     BufferedImage img = ImageIO.read(new ByteArrayInputStream(data));
                     updateImageView(videoPanel, img);
+                } else if( "VIDEO_STOP".equals(type)) {
+                    System.out.println("Video stream ended");
+                    setDefaultImage(videoPanel);
                 } else {
                     System.out.println("Video Unknown stream type: " + type);
                 }
             }
         } catch (Exception e) {
             e.printStackTrace();
+        }finally{
+            Platform.runLater(() -> {
+                Image defaultImage = new Image(getClass().getResource("/images/backgrounddoodle.png").toExternalForm());
+                videoPanel.setImage(defaultImage);
+            });
         }
     }
 
@@ -359,6 +378,13 @@ public class TeacherUIController {
         }
     }
 
+    private void setDefaultImage(ImageView view) {
+        Platform.runLater(() -> {
+            Image defaultImage = new Image(getClass().getResource("/images/backgrounddoodle.png").toExternalForm());
+            view.setImage(defaultImage);
+        });
+    }
+
     private void updateImageView(ImageView view, BufferedImage img) {
         Platform.runLater(() -> {
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
@@ -371,4 +397,7 @@ public class TeacherUIController {
             }
         });
     }
+
+
+    
 }

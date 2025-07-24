@@ -23,7 +23,7 @@ public class StreamReceiver implements Runnable {
             speaker.open(format);
             speaker.start();
 
-            while (true) {
+            while (!Thread.currentThread().isInterrupted()) {
                 String type = in.readUTF();
                 int len = in.readInt();
                 byte[] data = new byte[len];

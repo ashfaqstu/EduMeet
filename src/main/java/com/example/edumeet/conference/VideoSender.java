@@ -18,16 +18,37 @@ import java.nio.Buffer;
      }
      Webcam webcam = null;
      public void closeFunction(Thread t){
-         t.interrupt();
-            if (webcam != null && webcam.isOpen()) {
-                webcam.close();
+        t.interrupt();
+        try {
+            // Send VIDEO_STOP signal to all clients
+            synchronized (out) {
+                out.writeUTF("VIDEO_STOP");
+                out.writeInt(0); // No data
+                out.flush();
             }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        if (webcam != null && webcam.isOpen()) {
+            webcam.close();
+        }
 
      }
      @Override
      public void run() {
 
          try {
+            webcam = Webcam.getDefault();
+            if (webcam == null) {
+                System.out.println("No webcam detected");
+                return;
+            }
+            if (!webcam.isOpen()) {
+                webcam.open();
+            }else{
+                System.out.println("Webcam is already open");
+                return;
+            }
              webcam = Webcam.getDefault();
              webcam.open();
              while (!Thread.currentThread().isInterrupted()) {
@@ -58,7 +79,7 @@ import java.nio.Buffer;
                  }
                  Thread.sleep(10); // 10fps
              }
-         } catch (InterruptedException | IOException e) {
+         } catch (Exception e) {
              System.out.println("Video sender interrupted or IO error: " );
 
          }

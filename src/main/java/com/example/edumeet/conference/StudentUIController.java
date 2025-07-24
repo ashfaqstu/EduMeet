@@ -36,6 +36,9 @@ public class StudentUIController {
     private Thread audioThread,audioStreamThread,videoStreamThread,screenStreamThread;
     private AudioSender audioSender;
 
+    private boolean videoOn;
+    private boolean screenOn;
+
     private LiveClass liveClass;
 
     public void init(LiveClass liveClass) {
@@ -47,7 +50,10 @@ public class StudentUIController {
         
 
         try {
+            System.out.println("connecting audio");
             Socket audioSocket = new Socket(teacherIp, audioPort);
+            System.out.println("connected audio to " + teacherIp + " on port " + audioPort);
+            
             BufferedInputStream abis = new BufferedInputStream(audioSocket.getInputStream());
             inAudio = new DataInputStream(abis);
             outAudio = new DataOutputStream(audioSocket.getOutputStream());
@@ -58,8 +64,9 @@ public class StudentUIController {
             App.allThreads.get("AUDIO").add(audioStreamThread);
             audioStreamThread.start();
 
-
+            System.out.println("connecting video");
             Socket videoSocket = new Socket(teacherIp, videoPort);
+            System.out.println("connected video to " + teacherIp + " on port " + videoPort);
             BufferedInputStream vbis = new BufferedInputStream(videoSocket.getInputStream());
             inVideo = new DataInputStream(vbis);
             outVideo = new DataOutputStream(videoSocket.getOutputStream());
@@ -69,7 +76,10 @@ public class StudentUIController {
             App.allThreads.get("VIDEO").add(videoStreamThread);
             videoStreamThread.start();
 
+            System.out.println("connecting screen");
             Socket screenSocket = new Socket(teacherIp, screenPort);
+            System.out.println("connected screen to " + teacherIp + " on port " + screenPort);
+
             BufferedInputStream sbis = new BufferedInputStream(screenSocket.getInputStream());
             inScreen = new DataInputStream(sbis);
             outScreen = new DataOutputStream(screenSocket.getOutputStream());
@@ -174,13 +184,22 @@ public class StudentUIController {
                 if ("VIDEO".equals(type)) {
                     BufferedImage img = ImageIO.read(new ByteArrayInputStream(data));
                     updateImageView(videoPanel, img);
-                }
-                else {
+                }else if ("VIDEO_STOP".equals(type)) {
+                    setDefaultImage(videoPanel);
+                    break;
+                }else {
                     System.out.println("Video Unknown stream type: " + type);
                 }
             }
+            System.out.println("Video stream ended");
         } catch (Exception e) {
             e.printStackTrace();
+            setDefaultImage(videoPanel);
+        }finally{
+            Platform.runLater(() -> {
+                Image defaultImage = new Image(getClass().getResource("/images/backgrounddoodle.png").toExternalForm());
+                videoPanel.setImage(defaultImage);
+            });
         }
     }
     private void receiveScreenStream() {
@@ -189,15 +208,29 @@ public class StudentUIController {
                 String type = inScreen.readUTF();
                 int len = inScreen.readInt();
                 byte[] data = new byte[len];
-                inScreen.readFully(data);
+                if(len > 0){
+                    inScreen.readFully(data);
+                }
+
+                // System.out.println(type);
+                // System.out.println(len);
 
                 if ("SCREEN".equals(type)) {
                     BufferedImage img = ImageIO.read(new ByteArrayInputStream(data));
                     updateImageView(screenPanel, img);
+                }else if( "SCREEN_STOP".equals(type)) {
+                    System.out.println("Screen stream ended");
+                    setDefaultImage(screenPanel);
                 }
             }
         } catch (Exception e) {
             e.printStackTrace();
+            setDefaultImage(screenPanel);
+        }finally{
+            Platform.runLater(() -> {
+                Image defaultImage = new Image(getClass().getResource("/images/backgrounddoodle.png").toExternalForm());
+                screenPanel.setImage(defaultImage);
+            });
         }
     }
 
@@ -234,6 +267,13 @@ public class StudentUIController {
 //            e.printStackTrace();
 //        }
 //    }
+
+    private void setDefaultImage(ImageView view) {
+        Platform.runLater(() -> {
+            Image defaultImage = new Image(getClass().getResource("/images/backgrounddoodle.png").toExternalForm());
+            view.setImage(defaultImage);
+        });
+    }
 
     private void updateImageView(ImageView view, BufferedImage img) {
         Platform.runLater(() -> {

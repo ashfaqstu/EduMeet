@@ -87,6 +87,14 @@ public class TeacherClassManagerClassController implements Initializable {
                 return;
             }
             classroomConferenceServer = new ClassroomConferenceServer();
+
+            while(classroomConferenceServer.getPortsAssigned()<3){
+                try {
+                    Thread.sleep(50); // Wait for 50 milliseconds before checking again
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+            }
             
             LiveClass liveclass = ServerHandler.startClass(SessionTracker.getSessionId(), scheduledClass, ClassroomConferenceServer.getTeacherIp(), classroomConferenceServer.getVideoPort(), classroomConferenceServer.getAudioPort(), classroomConferenceServer.getScreenPort());
             
@@ -98,6 +106,7 @@ public class TeacherClassManagerClassController implements Initializable {
             FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("classRoomTeacher.fxml"));
             Parent root = fxmlLoader.load();
             Scene scene = new Scene(root);
+            
             TeacherUIController controller= fxmlLoader.getController();
             controller.setLiveClass(liveclass);
             controller.init(classroomConferenceServer);

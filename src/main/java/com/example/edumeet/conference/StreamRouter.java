@@ -48,14 +48,14 @@ public class StreamRouter {
     }
 
     public  void broadcast(String type, String senderId, byte[] data) {
-        Map<String, DataOutputStream> clients;
+        Map<String, DataOutputStream> clients = null;
         if(type.equals("AUDIO")) {
             clients = clientsAudio;
-        } else if(type.equals("VIDEO")) {
+        } else if(type.equals("VIDEO") || type.equals("VIDEO_STOP")) {
             clients = clientsVideo;
-        } else if(type.equals("SCREEN")) {
+        } else if(type.equals("SCREEN") || type.equals("SCREEN_STOP")) {
             clients = clientsScreen;
-        } else {
+        } else if(type.equals("SCREEN_STOP")){
            // System.out.println("Unknown type: " + type);
             return; // Unknown type, do nothing
         }
@@ -65,7 +65,7 @@ public class StreamRouter {
             //System.out.println("in stream router broadcast");
 
 
-            if (!clientId.equals(senderId)|| type.equals("SCREEN")|| type.equals("VIDEO")) { // Always send audio to all clients
+            if (!clientId.equals(senderId)|| type.equals("SCREEN")|| type.equals("VIDEO") || type.equals("VIDEO_STOP") || type.equals("SCREEN_STOP")) { // Always send audio to all clients
                 // Uncomment this if you want to log the broadcast
 //            if (!clientId.equals(senderId)) {
                // System.out.println(clientId + ": " + type);
