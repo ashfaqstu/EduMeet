@@ -8,6 +8,9 @@ import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 // import java.awt.*; // Remove this import if not needed elsewhere
 import javafx.scene.control.Button;
 import javafx.fxml.FXMLLoader;
@@ -17,8 +20,10 @@ import java.util.ResourceBundle;
 import org.lwjgl.system.CallbackI.F;
 
 import com.example.edumeet.models.ExamScript;
+import com.example.edumeet.models.LiveClass;
 import com.example.edumeet.models.ScheduledClass;
 import com.almasb.fxgl.entity.action.Action;
+import com.example.edumeet.conference.TeacherUIController;
 import com.example.edumeet.models.Course;
 
 public class TeacherClassManagerClassController implements Initializable {
@@ -38,6 +43,7 @@ public class TeacherClassManagerClassController implements Initializable {
 
     private ScheduledClass scheduledClass;
     private Course course;
+
     
     public void init(ScheduledClass scheduledClass) {
         // setCommonController(commonController);
@@ -69,13 +75,44 @@ public class TeacherClassManagerClassController implements Initializable {
     }
 
     @FXML
-    public void startClassButtonClicked(ActionEvent event) {
+    public void startClassButtonClicked(ActionEvent mouseEvent) {
         // Logic to handle the exam taking button click
+        ClassroomConferenceServer classroomConferenceServer = null;
         try {
             // TODO
             System.out.println("Start class button clicked for class: " + scheduledClass.getClassName());
+            // ClassroomConferenceServer.main(null);
+            if(ClassroomConferenceServer.isServerOn()){
+                System.out.println("Server is already running.");
+                return;
+            }
+            classroomConferenceServer = new ClassroomConferenceServer();
+            
+            LiveClass liveclass = ServerHandler.startClass(SessionTracker.getSessionId(), scheduledClass, ClassroomConferenceServer.getTeacherIp(), classroomConferenceServer.getVideoPort(), classroomConferenceServer.getAudioPort(), classroomConferenceServer.getScreenPort());
+            
+            
+            
+            Stage stage = new Stage();
+            stage.setTitle("Teacher's Classroom");
+            stage.setResizable(false);
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("classRoomTeacher.fxml"));
+            Parent root = fxmlLoader.load();
+            Scene scene = new Scene(root);
+            TeacherUIController controller= fxmlLoader.getController();
+            controller.setLiveClass(liveclass);
+            controller.init(classroomConferenceServer);
+
+            stage.setOnCloseRequest((event) -> {
+                controller.leaveAction();
+            });
+            stage.setScene(scene);
+            stage.show();
+
+
         } catch (Exception e) {
-            e.printStackTrace();
+            if(classroomConferenceServer != null) {
+                classroomConferenceServer.closeThreads();
+            }
         }
     }
     

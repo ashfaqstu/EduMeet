@@ -1,6 +1,9 @@
 package com.example.edumeet.conference;
 
+import com.example.edumeet.App;
 import com.example.edumeet.conference.ScreenSender;
+import com.example.edumeet.models.LiveClass;
+
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -12,6 +15,8 @@ import javafx.scene.image.WritableImage;
 import javafx.stage.Stage;
 
 import javax.sound.sampled.*;
+
+
 import java.awt.image.BufferedImage;
 import java.io.*;
 import java.net.Socket;
@@ -30,31 +35,47 @@ public class StudentUIController {
     private ToggleButton audioButton;
     private Thread audioThread,audioStreamThread,videoStreamThread,screenStreamThread;
     private AudioSender audioSender;
-    public void initialize() {
+
+    private LiveClass liveClass;
+
+    public void init(LiveClass liveClass) {
+        this.liveClass = liveClass;
+        int audioPort = liveClass.getTeacherAudioPort();
+        int videoPort = liveClass.getTeacherVideoPort();
+        int screenPort = liveClass.getTeacherScreenPort();
+        String teacherIp = liveClass.getTeacherIp();
+        
+
         try {
-            Socket audioSocket = new Socket("127.0.0.1", 55556);
+            Socket audioSocket = new Socket(teacherIp, audioPort);
             BufferedInputStream abis = new BufferedInputStream(audioSocket.getInputStream());
             inAudio = new DataInputStream(abis);
             outAudio = new DataOutputStream(audioSocket.getOutputStream());
             audioSender=new AudioSender(outAudio);
 
             audioStreamThread= new Thread(() -> receiveAudioStream());
+            audioStreamThread.setDaemon(true);
+            App.allThreads.get("AUDIO").add(audioStreamThread);
             audioStreamThread.start();
 
 
-            Socket videoSocket = new Socket("127.0.0.1", 55555);
+            Socket videoSocket = new Socket(teacherIp, videoPort);
             BufferedInputStream vbis = new BufferedInputStream(videoSocket.getInputStream());
             inVideo = new DataInputStream(vbis);
             outVideo = new DataOutputStream(videoSocket.getOutputStream());
 
             videoStreamThread = new Thread(() -> receiveVideoStream());
+            videoStreamThread.setDaemon(true);
+            App.allThreads.get("VIDEO").add(videoStreamThread);
             videoStreamThread.start();
 
-            Socket screenSocket = new Socket("127.0.0.1", 55557);
+            Socket screenSocket = new Socket(teacherIp, screenPort);
             BufferedInputStream sbis = new BufferedInputStream(screenSocket.getInputStream());
             inScreen = new DataInputStream(sbis);
             outScreen = new DataOutputStream(screenSocket.getOutputStream());
             screenStreamThread = new Thread(() -> receiveScreenStream());
+            screenStreamThread.setDaemon(true);
+            App.allThreads.get("SCREEN").add(screenStreamThread);
             screenStreamThread.start();
 
 
@@ -94,6 +115,8 @@ public class StudentUIController {
         if(audioButton.isSelected()){
             audioButton.setText("Stop Audio");
             audioThread = new Thread(audioSender);
+            audioThread.setDaemon(true);
+            App.allThreads.get("AUDIO").add(audioThread);
             audioThread.start();
             System.out.println("Audio Sender started");
         }
@@ -101,6 +124,7 @@ public class StudentUIController {
             audioButton.setText("Start Audio");
             if (audioThread != null && audioThread.isAlive()) {
                 audioSender.closeFunction(audioThread);
+                App.allThreads.get("AUDIO").remove(audioThread);
                 System.out.println("Audio Sender stopped");
             }
         }

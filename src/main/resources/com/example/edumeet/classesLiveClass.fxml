@@ -37,7 +37,7 @@
             <VBox HBox.hgrow="ALWAYS">
                <children>
                   <Label fx:id="topic" styleClass="label-text" text="Class Name" textFill="WHITE" />
-                  <Label fx:id="className" text="Newtonian Mechanics" textFill="WHITE">
+                  <Label fx:id="className" prefHeight="30.0" prefWidth="305.0" text="Newtonian Mechanics" textFill="WHITE" wrapText="true">
                      <font>
                         <Font name="System Bold" size="18.0" />
                      </font>
@@ -70,7 +70,7 @@
          <children>
             <VBox alignment="TOP_CENTER" spacing="10.0" HBox.hgrow="ALWAYS">
                <children>
-                  <Button fx:id="startClassButton" mnemonicParsing="false" onAction="#startClassButtonClicked" prefHeight="38.0" prefWidth="143.0" styleClass="light-purple-elements" text="Join Class">
+                  <Button fx:id="startClassButton" mnemonicParsing="false" onAction="#joinClassButtonClicked" prefHeight="38.0" prefWidth="143.0" styleClass="light-purple-elements" text="Join Class">
                      <padding>
                         <Insets bottom="10.0" left="40.0" right="40.0" top="10.0" />
                      </padding>

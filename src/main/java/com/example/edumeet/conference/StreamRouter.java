@@ -16,11 +16,14 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class StreamRouter {
-    private static final Map<String, DataOutputStream> clientsAudio = new ConcurrentHashMap<>();
-    private static final Map<String, DataOutputStream> clientsVideo = new ConcurrentHashMap<>();
-    private static final Map<String, DataOutputStream> clientsScreen = new ConcurrentHashMap<>();
+    private final Map<String, DataOutputStream> clientsAudio = new ConcurrentHashMap<>();
+    private final Map<String, DataOutputStream> clientsVideo = new ConcurrentHashMap<>();
+    private final Map<String, DataOutputStream> clientsScreen = new ConcurrentHashMap<>();
+    // private static final Map<String, DataOutputStream> clientsAudio = new ConcurrentHashMap<>();
+    // private static final Map<String, DataOutputStream> clientsVideo = new ConcurrentHashMap<>();
+    // private static final Map<String, DataOutputStream> clientsScreen = new ConcurrentHashMap<>();
 
-    public static void registerClient(String clientId, DataOutputStream out, String type) {
+    public void registerClient(String clientId, DataOutputStream out, String type) {
         if(type.equals("AUDIO")) {
             clientsAudio.put(clientId, out);
         } else if(type.equals("VIDEO")) {
@@ -32,7 +35,7 @@ public class StreamRouter {
         System.out.println("Registered client: " + clientId + " of type " + type);
     }
 
-    public static void removeClient(String clientId, String type) {
+    public void removeClient(String clientId, String type) {
         if(type.equals("AUDIO")) {
             clientsAudio.remove(clientId);
         } else if(type.equals("VIDEO")) {

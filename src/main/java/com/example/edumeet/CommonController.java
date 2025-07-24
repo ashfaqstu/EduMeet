@@ -59,6 +59,23 @@ public class CommonController implements Initializable {
             throw new RuntimeException(e);
         }
     }
+    @FXML
+    void classesButtonClick(MouseEvent event) {
+        System.out.println("Classes button clicked");
+        sidebarBoxSet("classes");
+
+        FXMLLoader loader = new FXMLLoader();
+        loader.setLocation(getClass().getResource("classes.fxml"));
+        try {
+            VBox page=loader.load();
+            ClassesController classesController = loader.getController();
+            // classesController.setCommonController(this); // Set the common controller reference
+            classesController.init(this);
+            layout.setCenter(page);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
     private Course a ;
     @FXML
@@ -160,6 +177,8 @@ public class CommonController implements Initializable {
     @FXML
     private HBox askBox;
     @FXML
+    private HBox classesBox;
+    @FXML
     private HBox classroomBox;
     @FXML
     private HBox coursesBox;
@@ -171,6 +190,7 @@ public class CommonController implements Initializable {
     private HBox teacherBox;
     @FXML
     private HBox forumBox;
+
     @FXML
     private HBox currentBox;
     @FXML
@@ -181,7 +201,7 @@ public class CommonController implements Initializable {
     }
     //In the sidebar, the box that is currently selected will have a different style class
     public void sidebarBoxSet(String text) {
-        List<HBox> sidebarBoxes = List.of(coursesBox, askBox, chatsBox, classroomBox, dashboardBox, scheduleBox, teacherBox, forumBox);
+        List<HBox> sidebarBoxes = List.of(coursesBox, askBox, chatsBox, classesBox, classroomBox, dashboardBox, scheduleBox, teacherBox, forumBox);
         for (HBox box : sidebarBoxes) {
             box.getStyleClass().remove("sidebarcontainer");
         }
@@ -193,6 +213,9 @@ public class CommonController implements Initializable {
         }
         if(text.equals("chats")) {
             chatsBox.getStyleClass().add("sidebarcontainer");
+        }
+        if(text.equals("classes")) {
+            classesBox.getStyleClass().add("sidebarcontainer");
         }
         if(text.equals("classroom")) {
             classroomBox.getStyleClass().add("sidebarcontainer");
@@ -274,6 +297,8 @@ public class CommonController implements Initializable {
     @FXML
     Label chatsButton;
     @FXML
+    Label classesButton;
+    @FXML
     Label classroomButton;
     @FXML
     Label coursesButton;
@@ -296,6 +321,7 @@ public class CommonController implements Initializable {
         coursesBox.getChildren().add(coursesButton);
         askBox.getChildren().add(askButton);
         chatsBox.getChildren().add(chatsButton);
+        classesBox.getChildren().add(classesButton);
         classroomBox.getChildren().add(classroomButton);
         dashboardBox.getChildren().add(dashboardButton);
         scheduleBox.getChildren().add(scheduleButton);
@@ -309,6 +335,7 @@ public class CommonController implements Initializable {
         coursesBox.getChildren().remove(coursesButton);
         askBox.getChildren().remove(askButton);
         chatsBox.getChildren().remove(chatsButton);
+        classesBox.getChildren().remove(classesButton);
         classroomBox.getChildren().remove(classroomButton);
         dashboardBox.getChildren().remove(dashboardButton);
         scheduleBox.getChildren().remove(scheduleButton);
@@ -391,6 +418,7 @@ public class CommonController implements Initializable {
         coursesBox.getChildren().remove(coursesButton);
         askBox.getChildren().remove(askButton);
         chatsBox.getChildren().remove(chatsButton);
+        classesBox.getChildren().remove(classesButton);
         classroomBox.getChildren().remove(classroomButton);
         dashboardBox.getChildren().remove(dashboardButton);
         scheduleBox.getChildren().remove(scheduleButton);

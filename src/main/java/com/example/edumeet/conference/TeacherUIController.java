@@ -10,9 +10,21 @@ import javafx.scene.image.WritableImage;
 import javafx.stage.Stage;
 
 import javax.sound.sampled.*;
+
+import com.almasb.fxgl.net.Server;
+import com.example.edumeet.App;
+import com.example.edumeet.ClassroomConferenceServer;
+import com.example.edumeet.Router;
+import com.example.edumeet.ServerHandler;
+import com.example.edumeet.SessionTracker;
+import com.example.edumeet.models.LiveClass;
+
 import java.awt.image.BufferedImage;
 import java.io.*;
 import java.net.Socket;
+import java.util.ArrayList;
+import java.util.List;
+
 import javax.imageio.ImageIO;
 
 public class TeacherUIController {
@@ -24,32 +36,72 @@ public class TeacherUIController {
     private DataInputStream inAudio, inVideo, inScreen;
     private DataOutputStream outAudio, outVideo, outScreen;
 
-    public void initialize() {
+    private Socket audioSocket, videoSocket, screenSocket; 
+
+    List<Thread> threads = new ArrayList<>();
+
+    private LiveClass liveClass;
+    private ClassroomConferenceServer classroomConferenceServer;
+
+    public void setLiveClass(LiveClass liveClass) {
+        this.liveClass = liveClass;
+    }
+
+    public void init(ClassroomConferenceServer classroomConferenceServer) {
+        this.classroomConferenceServer = classroomConferenceServer;
+        String teacherIp = ClassroomConferenceServer.getTeacherIp();
+        int teacherVideoPort = classroomConferenceServer.getVideoPort();
+        int teacherAudioPort = classroomConferenceServer.getAudioPort();
+        int teacherScreenPort = classroomConferenceServer.getScreenPort();
         try {
-            Socket audioSocket = new Socket("127.0.0.1", 55556);
+            audioSocket = new Socket(teacherIp, teacherAudioPort);
 
             BufferedInputStream bis = new BufferedInputStream(audioSocket.getInputStream());
             inAudio = new DataInputStream(bis);
             outAudio = new DataOutputStream(audioSocket.getOutputStream());
 
-            Socket videoSocket = new Socket("127.0.0.1", 55555);
+            videoSocket = new Socket(teacherIp, teacherVideoPort);
             BufferedInputStream vbis = new BufferedInputStream(videoSocket.getInputStream());
             inVideo = new DataInputStream(vbis);
             outVideo = new DataOutputStream(videoSocket.getOutputStream());
 
-            Socket screenSocket = new Socket("127.0.0.1", 55557);
+            screenSocket = new Socket(teacherIp, teacherScreenPort);
             BufferedInputStream sbis = new BufferedInputStream(screenSocket.getInputStream());
             inScreen = new DataInputStream(sbis);
             outScreen = new DataOutputStream(screenSocket.getOutputStream());
 
 
 
-        audioSender=new AudioSender(outAudio);
-        videoSender=new VideoSender(outVideo);
-        screenSender=new ScreenSender(outScreen);
-        new Thread(() -> receiveAudioStream()).start();
-        new Thread(() -> receiveVideoStream()).start();
-        new Thread(() -> receiveScreenStream()).start();
+            audioSender=new AudioSender(outAudio);
+            videoSender=new VideoSender(outVideo);
+            screenSender=new ScreenSender(outScreen);
+
+            Thread receiveAudioThread = new Thread(() -> receiveAudioStream());
+            Thread receiveVideoThread = new Thread(() -> receiveVideoStream());
+            Thread receiveScreenThread = new Thread(() -> receiveScreenStream());
+            Thread pingServerThread = new Thread(() -> pingServer());
+
+            receiveAudioThread.setDaemon(true);
+            App.allThreads.get("AUDIO").add(receiveAudioThread);
+            threads.add(receiveAudioThread);
+
+            receiveVideoThread.setDaemon(true);
+            App.allThreads.get("VIDEO").add(receiveVideoThread);
+            threads.add(receiveVideoThread);
+            
+            receiveScreenThread.setDaemon(true);
+            App.allThreads.get("SCREEN").add(receiveScreenThread);
+            threads.add(receiveScreenThread);
+
+            pingServerThread.setDaemon(true);
+            App.allThreads.get("PING").add(pingServerThread);
+            threads.add(pingServerThread);
+
+
+            receiveAudioThread.start();
+            receiveVideoThread.start();
+            receiveScreenThread.start();
+            pingServerThread.start();
 
         } catch (IOException e) {
             e.printStackTrace();
@@ -67,6 +119,11 @@ public class TeacherUIController {
         if (audioButton.isSelected()) {
             audioButton.setText("Stop Audio");
             audioThread = new Thread(audioSender);
+            
+            audioThread.setDaemon(true);
+            App.allThreads.get("AUDIO").add(audioThread);
+            threads.add(audioThread);
+
             audioThread.start();
             System.out.println("Audio sender started");
         } else {
@@ -83,6 +140,11 @@ public class TeacherUIController {
         if (videoButton.isSelected()) {
             videoButton.setText("Stop Video");
             videoThread=new Thread(videoSender);
+
+            videoThread.setDaemon(true);
+            App.allThreads.get("VIDEO").add(videoThread);
+            threads.add(videoThread);
+
             videoThread.start();
             System.out.println("Video sender started");
         } else {
@@ -91,6 +153,10 @@ public class TeacherUIController {
                 videoSender.closeFunction(videoThread); // Interrupt the thread to stop it
                 System.out.println("Video sender stopped");
             }
+            Platform.runLater(() -> {
+                Image defaultImage = new Image(getClass().getResource("/images/backgrounddoodle.png").toExternalForm());
+                videoPanel.setImage(defaultImage);
+            });
         }
     }
 
@@ -99,6 +165,11 @@ public class TeacherUIController {
         if (screenButton.isSelected()) {
             screenButton.setText("Stop Screen");
             screenThread=new Thread(screenSender);
+
+            screenThread.setDaemon(true);
+            App.allThreads.get("SCREEN").add(screenThread);
+            threads.add(screenThread);
+
             screenThread.start();
             System.out.println("SS sender started");
         } else {
@@ -107,6 +178,10 @@ public class TeacherUIController {
                 screenThread.interrupt(); // Interrupt the thread to stop it
                 System.out.println("SS sender stopped");
             }
+            Platform.runLater(() -> {
+                Image defaultImage = new Image(getClass().getResource("/images/backgrounddoodle.png").toExternalForm());
+                screenPanel.setImage(defaultImage);
+            });
         }
     }
     @FXML
@@ -121,7 +196,13 @@ public class TeacherUIController {
             if (screenThread != null && screenThread.isAlive()) {
                 screenThread.interrupt();
             }
+
+            threads.forEach(Thread::interrupt);
+            
+            
             closeResources();
+
+            classroomConferenceServer.closeThreads();
             // Close the stage or perform any other cleanup
         } catch (Exception e) {
             e.printStackTrace();
@@ -140,7 +221,9 @@ public class TeacherUIController {
             if (outVideo != null) outVideo.close();
             if (inScreen != null) inScreen.close();
             if (outScreen != null) outScreen.close();
-            // If you keep a reference to the socket, close it here as well
+            if (audioSocket != null) audioSocket.close();
+            if (videoSocket != null) videoSocket.close();
+            if (screenSocket != null) screenSocket.close();
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -152,7 +235,7 @@ public class TeacherUIController {
             speaker.open(format);
             speaker.start();
 
-            while (true) {
+            while (!Thread.currentThread().isInterrupted()) {
                 String type = inAudio.readUTF();
                 int len = inAudio.readInt();
                 byte[] data = new byte[len];
@@ -173,7 +256,7 @@ public class TeacherUIController {
 //    int current_time, previous_time = 0;
     private void receiveScreenStream() {
         try {
-            while (true) {
+            while (!Thread.currentThread().isInterrupted()) {
                 String type = inScreen.readUTF();
                 int len = inScreen.readInt();
                 byte[] data = new byte[len];
@@ -202,7 +285,7 @@ public class TeacherUIController {
     }
     private void receiveVideoStream() {
         try {
-            while (true) {
+            while (!Thread.currentThread().isInterrupted()) {
                 String type = inVideo.readUTF();
                 int len = inVideo.readInt();
                 byte[] data = new byte[len];
@@ -254,6 +337,27 @@ public class TeacherUIController {
 //            e.printStackTrace();
 //        }
 //    }
+
+
+
+
+
+    void pingServer() {
+        try {
+            while (!Thread.currentThread().isInterrupted()) {
+                
+                try{
+                    ServerHandler.pingClass(SessionTracker.getSessionId(), liveClass);
+                }catch (Exception e) {
+                    leaveAction();   
+                    return;
+                }
+                Thread.sleep(2000); // Ping every 2 seconds
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 
     private void updateImageView(ImageView view, BufferedImage img) {
         Platform.runLater(() -> {

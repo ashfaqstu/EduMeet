@@ -36,7 +36,7 @@
             <VBox HBox.hgrow="ALWAYS">
                <children>
                   <Label fx:id="topic" styleClass="label-text" text="Class Name" textFill="WHITE" />
-                  <Label fx:id="className" text="Newtonian Mechanics" textFill="WHITE">
+                  <Label fx:id="className" text="Newtonian Mechanics" textFill="WHITE" wrapText="true">
                      <font>
                         <Font name="System Bold" size="18.0" />
                      </font>
@@ -59,7 +59,7 @@
          <children>
             <VBox HBox.hgrow="ALWAYS">
                <children>
-                  <Label styleClass="label-text" text="Author" textFill="WHITE" />
+                  <Label styleClass="label-text" text="Instructor" textFill="WHITE" />
                   <Label fx:id="createdBy" text="2305101" textFill="WHITE" />
                </children>
             </VBox>
