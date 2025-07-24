@@ -4,6 +4,8 @@ import java.io.*;
 import java.net.Socket;
 import java.util.UUID;
 
+import org.bytedeco.opencv.presets.opencv_core.Str;
+
 public class ClientHandler implements Runnable {
     private final Socket socket;
     private final DataInputStream in;
@@ -11,15 +13,15 @@ public class ClientHandler implements Runnable {
     private final String clientId;
     StreamRouter broadCaster;
     private String type;
-    public ClientHandler(Socket socket, String type) throws IOException {
+    public ClientHandler(Socket socket, String type, StreamRouter router) throws IOException {
         this.socket = socket;
         this.in = new DataInputStream(new BufferedInputStream(socket.getInputStream()));
         this.out = new DataOutputStream(socket.getOutputStream());
         this.clientId = UUID.randomUUID().toString();
         this.type = type;
-        broadCaster = new StreamRouter();
+        broadCaster = router;
         // Register this client in the router
-        StreamRouter.registerClient(clientId, out,type);
+        broadCaster.registerClient(clientId, out,type);
     }
 
     @Override
@@ -36,7 +38,7 @@ public class ClientHandler implements Runnable {
         } catch (IOException e) {
             System.out.println("Client disconnected: " + clientId);
         } finally {
-            StreamRouter.removeClient(clientId,type);
+            broadCaster.removeClient(clientId,type);
             try {
                 socket.close();
             } catch (IOException e) {

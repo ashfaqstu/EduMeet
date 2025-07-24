@@ -2,7 +2,7 @@ package com.example.edumeet.models;
 
 public class LiveClass {
     private String liveClassId;
-    private ScheduledClass scheduledClassId;
+    private ScheduledClass scheduledClass;
     private String teacherIp;
     private int teacherVideoPort;
     private int teacherAudioPort;
@@ -20,12 +20,12 @@ public class LiveClass {
         this.liveClassId = liveClassId;
     }
 
-    public ScheduledClass getScheduledClassId() {
-        return scheduledClassId;
+    public ScheduledClass getScheduledClass() {
+        return scheduledClass;
     }
 
-    public void setScheduledClassId(ScheduledClass scheduledClassId) {
-        this.scheduledClassId = scheduledClassId;
+    public void setScheduledClass(ScheduledClass scheduledClass) {
+        this.scheduledClass = scheduledClass;
     }
 
     public String getTeacherIp() {

@@ -18,6 +18,7 @@ import org.lwjgl.system.CallbackI.J;
 
 import com.example.edumeet.models.*;
 
+
 class UnauthorizedAccessException extends Exception {
     public UnauthorizedAccessException(String message) {
         super(message);
@@ -28,7 +29,6 @@ class CouldNotConnectToServer extends Exception{
         super(message);
     }
 }
-
 public class ServerHandler {
     // try (
     //         Socket socket = new Socket("localhost", 9999);
@@ -923,6 +923,7 @@ public class ServerHandler {
             JSONObject classJson = (JSONObject) obj;
             ScheduledClass scheduledClass = new ScheduledClass(classJson.optString("classId"));
             scheduledClass.setClassName(classJson.optString("className"));
+            scheduledClass.setClassId(classJson.optString("scheduledClassId"));
             scheduledClass.setCourseId(classJson.optString("courseId"));
             scheduledClass.setCreatedBy(classJson.optString("createdBy"));
             scheduledClass.setCourseCode(classJson.optString("courseCode"));
@@ -941,9 +942,9 @@ public class ServerHandler {
             else
                 throw new RuntimeException("Failed to get scheduled classes: " + response.optString("message"));
         }
-
+        JSONObject data = response.optJSONObject("data");
         List<ScheduledClass> scheduledClasses = new ArrayList<>();
-        for (Object obj : response.optJSONArray("data")) {
+        for (Object obj : data.optJSONArray("scheduledClasses")) {
             JSONObject classJson = (JSONObject) obj;
             ScheduledClass scheduledClass = new ScheduledClass(classJson.optString("classId"));
             scheduledClass.setClassName(classJson.optString("className"));
@@ -956,13 +957,97 @@ public class ServerHandler {
         return scheduledClasses;
     }
 
+    public static List<LiveClass> getLiveClasses(String sessionId) throws UnauthorizedAccessException, RuntimeException, CouldNotConnectToServer {
+        JSONObject response = sendRequest("getLiveClasses", sessionId);
+        if (!response.optString("status").equals("ok")) {
+            if (response.optString("message").equals("Unauthorized"))
+                throw new UnauthorizedAccessException("Unauthorized access");
+            else
+                throw new RuntimeException("Failed to get live classes: " + response.optString("message"));
+        }
+        JSONObject data = response.optJSONObject("data");
+        JSONArray liveClassesJsonArray = data.optJSONArray("liveClasses");
+        List<LiveClass> liveClasses = new ArrayList<>();
+        for (Object obj : liveClassesJsonArray) {
+            JSONObject classJson = (JSONObject) obj;
+            LiveClass liveClass = new LiveClass(classJson.optString("liveClassId"));
+            ScheduledClass scheduledClass = new ScheduledClass(classJson.optString("scheduledClassId"));
+            
+            scheduledClass.setClassName(classJson.optString("className"));
+            scheduledClass.setCourseId(classJson.optString("courseId"));
+            scheduledClass.setCreatedBy(classJson.optString("createdBy"));
+            scheduledClass.setCourseCode(classJson.optString("courseCode"));
+            scheduledClass.setScheduledFor(LocalDateTime.parse(classJson.optString("scheduledFor")));
+            liveClass.setScheduledClass(scheduledClass);
+
+            liveClass.setLiveClassId(classJson.optString("liveClassId"));
+            liveClass.setTeacherIp(classJson.optString("teacherIp"));
+            liveClass.setTeacherVideoPort(classJson.optInt("teacherVideoPort"));
+            liveClass.setTeacherAudioPort(classJson.optInt("teacherAudioPort"));
+            liveClass.setTeacherScreenPort(classJson.optInt("teacherScreenPort"));
+            
+            liveClasses.add(liveClass);
+        }
+        return liveClasses;
+    }
 
 
+    public static LiveClass startClass(String sessionId, ScheduledClass scheduledClass, String teacherIp, int teacherVideoPort, int teacherAudioPort, int teacherScreenPort) throws UnauthorizedAccessException, RuntimeException, CouldNotConnectToServer {
+        Map<String, Object> data = Map.of(
+                "scheduledClassId", scheduledClass.getClassId(),
+                "teacherIp", teacherIp,
+                "teacherVideoPort", teacherVideoPort,
+                "teacherAudioPort", teacherAudioPort,
+                "teacherScreenPort", teacherScreenPort
+        );
+        JSONObject response = sendRequest("startClass", sessionId, data);
+        if (!response.optString("status").equals("ok")) {
+            if (response.optString("message").equals("Unauthorized"))
+                throw new UnauthorizedAccessException("Unauthorized access");
+            else
+                throw new RuntimeException("Failed to start live class: " + response.optString("message"));
+        }
+        JSONObject liveClassJson = response.optJSONObject("data");
+        LiveClass liveClass = new LiveClass(liveClassJson.getString("liveClassId"));
+        
+        return liveClass;
+    }
+
+    public static void pingClass(String sessionId, LiveClass liveClass) throws UnauthorizedAccessException, RuntimeException, CouldNotConnectToServer {
+        Map<String, Object> data = Map.of(
+                "liveClassId", liveClass.getLiveClassId()
+        );
+        JSONObject response = sendRequest("pingClass", sessionId, data);
+        if (!response.optString("status").equals("ok")) {
+            if (response.optString("message").equals("Unauthorized"))
+                throw new UnauthorizedAccessException("Unauthorized access");
+            else
+                throw new RuntimeException("Failed to ping live class: " + response.optString("message"));
+            
+        }
+    }
 
 
+    public static void joinClass(String sessionId, LiveClass liveClass) throws UnauthorizedAccessException, RuntimeException, CouldNotConnectToServer {
+        Map<String, Object> data = Map.of(
+                "liveClassId", liveClass.getLiveClassId()
+        );
+        JSONObject response = sendRequest("joinClass", sessionId, data);
+        if (!response.optString("status").equals("ok")) {
+            if (response.optString("message").equals("Unauthorized"))
+                throw new UnauthorizedAccessException("Unauthorized access");
+            else
+                throw new RuntimeException("Failed to join live class: " + response.optString("message"));
+        }
+        JSONObject dataJson = response.optJSONObject("data");
+        liveClass.setTeacherIp(dataJson.optString("teacherIp"));
+        liveClass.setTeacherVideoPort(dataJson.optInt("teacherVideoPort"));
+        liveClass.setTeacherAudioPort(dataJson.optInt("teacherAudioPort"));
+        liveClass.setTeacherScreenPort(dataJson.optInt("teacherScreenPort"));
+        
+    }
 
-
-
+}
 
 
 
@@ -972,4 +1057,4 @@ public class ServerHandler {
 
 
 
-}
+

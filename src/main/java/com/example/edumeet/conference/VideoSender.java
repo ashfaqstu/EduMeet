@@ -30,7 +30,12 @@ import java.nio.Buffer;
          try {
              webcam = Webcam.getDefault();
              webcam.open();
-             while (true) {
+             while (!Thread.currentThread().isInterrupted()) {
+                 if (webcam == null) {
+                     System.out.println("No webcam detected");
+                     return;
+                 }
+                 // Capture the image from the webcam
                 // BufferedImage image = webcam.getImage();
 
                  BufferedImage originalImage = webcam.getImage();

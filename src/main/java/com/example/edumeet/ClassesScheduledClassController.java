@@ -14,8 +14,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 
 public class ClassesScheduledClassController implements Initializable {
-    @FXML
-    private HBox dropBox;
+    
     @FXML
     private Label className;
     @FXML
@@ -25,9 +24,7 @@ public class ClassesScheduledClassController implements Initializable {
     @FXML
     private Label scheduledFor;
     
-    @FXML
-    private Button startClassButton;
-
+    
     private ScheduledClass scheduledClass;
     private Course course;
     
@@ -43,6 +40,9 @@ public class ClassesScheduledClassController implements Initializable {
     public void setParentController(ClassesController controller) {
         // This method can be used to set the parent controller if needed
         this.parentController = controller;
+    }
+    public void setCommonController(CommonController commonController) {
+        this.commonController = commonController;
     }
     private void setter(){
         //set the exam data as needed
@@ -60,16 +60,7 @@ public class ClassesScheduledClassController implements Initializable {
 
     }
 
-    @FXML
-    public void startClassButtonClicked(ActionEvent event) {
-        // Logic to handle the exam taking button click
-        try {
-            // TODO
-            System.out.println("Start class button clicked for class: " + scheduledClass.getClassName());
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
+    
     
 
 }
