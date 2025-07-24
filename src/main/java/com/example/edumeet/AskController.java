@@ -100,19 +100,36 @@ public class AskController implements Initializable, AskHandling {
 
     }
     private static double clamp(double v) { return Math.max(0, Math.min(1, v)); }
-
-
-     void queryForImage(String in) throws URISyntaxException {
-        ImageView imageView= new ImageView();
-
-        imageView.setFitHeight(300);
-        imageView.setPreserveRatio(true);
-        imageView.setImage(new Image(getClass().getResource("/images/askLoadGif.gif").toExternalForm()));
-        responseBox.getChildren().add(imageView);
+    void promptedBoxImageInsert(String Text) throws IOException {
+        FXMLLoader promptLoader = new FXMLLoader(getClass().getResource("prompt.fxml"));
+        VBox node = promptLoader.load();
+        enable();
+        AskPromptController controller = promptLoader.getController();
+        controller.setPromptedText(Text);
+        responseBox.getChildren().add(node);
         scrollPaned.setVvalue(1);
-        disable();
-        ComfyUIClient comfyUIClient = new ComfyUIClient();
-        comfyUIClient.sendPromptToServer(in, imageView);
+    }
+
+    public void responseBoxImageInsert(String Text) throws IOException, URISyntaxException {
+        FXMLLoader promptLoader = new FXMLLoader(getClass().getResource("imageResponse.fxml"));
+        VBox node = promptLoader.load();
+
+
+
+        ImageResponseController controller = promptLoader.getController();
+        //controller.redirectScroll(scrollPaned);
+        controller.init(this);
+        controller.setPromptedText(Text);
+        responseBox.getChildren().add(node);
+        scrollNodeToTop(scrollPaned, node);
+
+    }
+
+     void queryForImage(String in) throws URISyntaxException, IOException {
+        promptedBoxImageInsert(in);
+        responseBoxImageInsert(in);
+
+
 
     }
 
@@ -156,7 +173,7 @@ public class AskController implements Initializable, AskHandling {
 
     @FXML
     private HBox loadContainer;
-    private void disable(){
+    public void disable(){
 
         loadContainer.setVisible(false);
         loadContainer.setManaged(false);
