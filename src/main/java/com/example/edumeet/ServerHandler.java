@@ -892,9 +892,69 @@ public class ServerHandler {
 
 
 
+    public static void scheduleClass(String sessionId, ScheduledClass scheduledClass) throws UnauthorizedAccessException, RuntimeException, CouldNotConnectToServer {
+        Map<String, Object> data = Map.of(
+            "className", scheduledClass.getClassName(),
+            "courseId", scheduledClass.getCourseId(),
+            "scheduledFor", scheduledClass.getScheduledFor()
+        );
+        JSONObject response = sendRequest("scheduleClass", sessionId, data);
+        if (!response.optString("status").equals("ok")) {
+            if (response.optString("message").equals("Unauthorized"))
+                throw new UnauthorizedAccessException("Unauthorized access");
+            else
+                throw new RuntimeException("Failed to schedule class: " + response.optString("message"));
+        }
+        scheduledClass.setClassId(response.optJSONObject("data").getString("classId"));
+    }
+
+    public static List<ScheduledClass> getScheduledClassesTeacher(String sessionId) throws UnauthorizedAccessException, RuntimeException, CouldNotConnectToServer {
+        JSONObject response = sendRequest("getScheduledClassesTeacher", sessionId);
+        if (!response.optString("status").equals("ok")) {
+            if (response.optString("message").equals("Unauthorized"))
+                throw new UnauthorizedAccessException("Unauthorized access");
+            else
+                throw new RuntimeException("Failed to get scheduled classes: " + response.optString("message"));
+        }
+        JSONObject data = response.optJSONObject("data");
+        JSONArray scheduledClassesJsonArray =  data.optJSONArray("scheduledClasses");
+        List<ScheduledClass> scheduledClasses = new ArrayList<>();
+        for (Object obj : scheduledClassesJsonArray) {
+            JSONObject classJson = (JSONObject) obj;
+            ScheduledClass scheduledClass = new ScheduledClass(classJson.optString("classId"));
+            scheduledClass.setClassName(classJson.optString("className"));
+            scheduledClass.setCourseId(classJson.optString("courseId"));
+            scheduledClass.setCreatedBy(classJson.optString("createdBy"));
+            scheduledClass.setCourseCode(classJson.optString("courseCode"));
+            scheduledClass.setScheduledFor(LocalDateTime.parse(classJson.optString("scheduledFor")));
+            scheduledClasses.add(scheduledClass);
+        }
+        return scheduledClasses;
+    }
 
 
+    public static List<ScheduledClass> getScheduledClassesStudent(String sessionId) throws UnauthorizedAccessException, RuntimeException, CouldNotConnectToServer {
+        JSONObject response = sendRequest("getScheduledClassesStudent", sessionId);
+        if (!response.optString("status").equals("ok")) {
+            if (response.optString("message").equals("Unauthorized"))
+                throw new UnauthorizedAccessException("Unauthorized access");
+            else
+                throw new RuntimeException("Failed to get scheduled classes: " + response.optString("message"));
+        }
 
+        List<ScheduledClass> scheduledClasses = new ArrayList<>();
+        for (Object obj : response.optJSONArray("data")) {
+            JSONObject classJson = (JSONObject) obj;
+            ScheduledClass scheduledClass = new ScheduledClass(classJson.optString("classId"));
+            scheduledClass.setClassName(classJson.optString("className"));
+            scheduledClass.setCourseId(classJson.optString("courseId"));
+            scheduledClass.setCreatedBy(classJson.optString("createdBy"));
+            scheduledClass.setCourseCode(classJson.optString("courseCode"));
+            scheduledClass.setScheduledFor(LocalDateTime.parse(classJson.optString("scheduledFor")));
+            scheduledClasses.add(scheduledClass);
+        }
+        return scheduledClasses;
+    }
 
 
 

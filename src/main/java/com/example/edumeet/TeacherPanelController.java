@@ -44,6 +44,7 @@ public class TeacherPanelController implements Initializable{
         loadEnrollRequests();
         System.out.println("loadEnrollRequests called");
     }
+    
     @FXML
     private void examManagerButtonClick() {
         System.out.println("Exam Manager button clicked");
@@ -73,6 +74,22 @@ public class TeacherPanelController implements Initializable{
             e.printStackTrace();
         }
         return null;
+    }
+
+    @FXML
+    private void classManagerButtonClick() {
+        System.out.println("Class Manager button clicked");
+        // Handle the button click event
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("teacherClassManager.fxml"));
+        try {
+            Pane page = loader.load();
+            TeacherClassManagerController controller = loader.getController();
+            controller.setParentController(this);
+            teacherContent.getChildren().clear();
+            teacherContent.getChildren().setAll(page);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     @Override

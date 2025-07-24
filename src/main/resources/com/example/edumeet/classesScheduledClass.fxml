@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefWidth="350.0" spacing="10.0" styleClass="layout-container" stylesheets="@../../../css/examCards.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.ClassesScheduledClassController">
+   <children>
+      <HBox alignment="CENTER" prefHeight="52.0" prefWidth="279.0">
+         <padding>
+            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+         </padding>
+         <children>
+            <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label styleClass="label-text" text="Course Code" textFill="WHITE" />
+                  <Label fx:id="classCourseCode" text="PHY-127" textFill="WHITE">
+                     <font>
+                        <Font size="28.0" />
+                     </font>
+                  </Label>
+               </children>
+            </VBox>
+            <HBox HBox.hgrow="ALWAYS" />
+            <VBox>
+               <children>
+                  <HBox alignment="BOTTOM_LEFT" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <HBox alignment="CENTER" styleClass="titleBar">
+         <children>
+            <VBox HBox.hgrow="ALWAYS">
+               <children>
+                  <Label fx:id="topic" styleClass="label-text" text="Class Name" textFill="WHITE" />
+                  <Label fx:id="className" text="Newtonian Mechanics" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                  </Label>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <HBox>
+         <children>
+            <VBox>
+               <children>
+                  <Label fx:id="topic1" styleClass="label-text" text="Scheduled for" textFill="WHITE" />
+                  <Label fx:id="scheduledFor" text="18August,2025 5:30pm" textFill="WHITE" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <HBox>
+         <children>
+            <VBox HBox.hgrow="ALWAYS">
+               <children>
+                  <Label styleClass="label-text" text="Author" textFill="WHITE" />
+                  <Label fx:id="createdBy" text="2305101" textFill="WHITE" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <HBox>
+         <children>
+            <VBox alignment="TOP_CENTER" spacing="10.0" HBox.hgrow="ALWAYS" />
+         </children>
+      </HBox>
+   </children>
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+</VBox>
