@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.web.WebView?>
+
+<VBox maxWidth="-Infinity" prefWidth="658.0" styleClass="responseBox" stylesheets="@../../../css/ask.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.AskResponseController">
+   <children>
+      <WebView fx:id="webView" maxHeight="-1.0" maxWidth="-1.0" minHeight="30.0" minWidth="602.0" prefHeight="40.0" prefWidth="602.0" VBox.vgrow="ALWAYS" />
+   </children>
+   <padding>
+      <Insets bottom="5.0" left="30.0" right="30.0" top="5.0" />
+   </padding>
+</VBox>
