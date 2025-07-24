@@ -1,14 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.web.WebView?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
-<VBox maxWidth="-Infinity" prefWidth="658.0" styleClass="responseBox" stylesheets="@../../../css/ask.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.AskResponseController">
-   <children>
-      <WebView fx:id="webView" maxHeight="-1.0" maxWidth="-1.0" minHeight="30.0" minWidth="602.0" prefHeight="40.0" prefWidth="602.0" VBox.vgrow="ALWAYS" />
-   </children>
+<VBox maxWidth="-Infinity" prefHeight="29.0" prefWidth="429.0" styleClass="responseBox" stylesheets="@../../../css/ask.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.ImageResponseController">
    <padding>
       <Insets bottom="5.0" left="30.0" right="30.0" top="5.0" />
    </padding>
+   <children>
+      <VBox fx:id="imageVbox" alignment="CENTER" spacing="10.0">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <HBox fx:id="loadingGif" prefHeight="19.0" prefWidth="14.0" style="-fx-background-color: #e10099; -fx-background-radius: 30;">
+                     <children>
+                        <ImageView fitHeight="19.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../../images/loading.gif" />
+                           </image>
+                        </ImageView>
+                     </children>
+                  </HBox>
+                  <Text fx:id="statusText" fill="#d09cff" strokeType="OUTSIDE" strokeWidth="0.0" text="Generating Image" wrappingWidth="311.7366886138916">
+                     <font>
+                        <Font name="Arial Rounded MT Bold" size="12.0" />
+                     </font>
+                  </Text>
+               </children>
+            </HBox>
+            <HBox fx:id="loadingGroup" prefHeight="16.0" prefWidth="369.0">
+               <children>
+                  <AnchorPane>
+                     <children>
+                        <Rectangle arcHeight="30.0" arcWidth="15.0" fill="#37003e" height="14.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="368.0" />
+                        <Rectangle fx:id="loadingBar" arcHeight="30.0" arcWidth="15.0" fill="#e100ff" height="14.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="75.0" />
+                     </children>
+                  </AnchorPane>
+               </children>
+            </HBox>
+         </children>
+         <padding>
+            <Insets bottom="5.0" top="5.0" />
+         </padding>
+      </VBox>
+   </children>
 </VBox>

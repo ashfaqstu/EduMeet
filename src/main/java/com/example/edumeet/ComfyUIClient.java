@@ -1,6 +1,7 @@
 package com.example.edumeet;
 
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
@@ -15,6 +16,7 @@ import org.java_websocket.handshake.ServerHandshake;
 import org.json.JSONObject;
 
 import javax.imageio.ImageIO;
+import javafx.scene.shape.Rectangle;
 import java.awt.image.BufferedImage;
 import java.io.*;
 import java.net.HttpURLConnection;
@@ -30,6 +32,11 @@ public class ComfyUIClient{
 
     private static final String SERVER_ADDRESS = "127.0.0.1:8188";
     private static final String CLIENT_ID = UUID.randomUUID().toString();
+    private WebSocketClient client;
+    AskHandling askHandling;
+    public void init(AskHandling askHandling) {
+        this.askHandling = askHandling;
+    }
 
 //    private TextField promptField;
 //    private ImageView imageView;
@@ -63,22 +70,14 @@ public class ComfyUIClient{
 //        primaryStage.show();
 //    }
 
-    public void closeConnect(WebSocketClient connection){
-        if (connection != null) {
-            try {
-                connection.close();
-            } catch (Exception e) {
-                System.out.println("Error closing connection: " + e.getMessage());
-            }
-        }
-    }
 
-    public void sendPromptToServer(String prompt,ImageView imageView) throws URISyntaxException {
+
+    public void sendPromptToServer(String prompt,ImageResponseController controller) throws URISyntaxException {
         // Send prompt to the server and wait for response
         String promptId = queuePrompt(prompt);
 
         // Connect to WebSocket server to receive generated image
-        connectToWebSocket(promptId,imageView);
+        connectToWebSocket(promptId,controller);
     }
 
     private String queuePrompt(String prompt) {
@@ -164,8 +163,15 @@ public class ComfyUIClient{
         }
         return null;
     }
-
-    private void connectToWebSocket(String responseReceived, ImageView imageView) throws URISyntaxException {
+    public void closeConnections() {
+        if (client != null && client.isOpen()) {
+            client.close();
+            System.out.println("WebSocket connection closed by client.");
+        } else {
+            System.out.println("WebSocket is not open or already closed.");
+        }
+    }
+    private void connectToWebSocket(String responseReceived,ImageResponseController controller ) throws URISyntaxException {
         //System.out.println("promptId = " + promptId);
 
 
@@ -182,7 +188,7 @@ public class ComfyUIClient{
 
 
 
-        WebSocketClient client = new WebSocketClient(new URI(wsUri)) {
+        client = new WebSocketClient(new URI(wsUri)) {
             @Override
             public void onOpen(ServerHandshake handshakedata) {
                 System.out.println("WebSocket connection opened");
@@ -197,19 +203,43 @@ public class ComfyUIClient{
                     return;
                 }
 
-                // Discard the first 8 bytes (header/metadata) and extract the image data
-                byte[] imageBytes = new byte[messageSize - 8];  // Skip first 8 bytes
-                message.position(8); // Set the position to 8th byte
-                message.get(imageBytes); // Get the remaining bytes
+
+                byte[] imageBytes = new byte[messageSize - 8];
+                message.position(8);
+                message.get(imageBytes);
 
                 try {
                     // Decode the byte array into an image
                     BufferedImage image = decodeBytesToImage(imageBytes);
                     if (image != null) {
-                        imageView.setPreserveRatio(true);
-                        imageView.setFitHeight(300);
-                        imageView.setImage(new Image(new ByteArrayInputStream(imageBytes)));
-                        System.out.println("Image received and decoded successfully.");
+                        try {
+                            Platform.runLater(() -> {
+                                try {
+                                    ImageView imageView= new ImageView(new Image(new ByteArrayInputStream(imageBytes)));
+                                    imageView.setPreserveRatio(true);
+                                    imageView.setFitHeight(300);
+                                    Rectangle rect = new Rectangle(250, 300);
+                                    rect.setArcWidth(40);
+                                    rect.setArcHeight(40);
+                                    imageView.setClip(rect);
+                                    controller.imageVbox.getChildren().add(imageView);
+                                    controller.loadingGroup.setVisible(false);
+                                    controller.loadingGroup.setManaged(false);
+                                    controller.statusText.setText("Image generated successfully.");
+                                    controller.loadingGif.setVisible(false);
+                                    controller.loadingGif.setManaged(false);
+                                    askHandling.disable();
+                                    System.out.println("Image received and decoded successfully.");
+                                    closeConnections();
+
+                                } catch (Exception e) {
+                                    throw new RuntimeException(e);
+                                }
+                            });
+                        } catch (Exception e) {
+                            throw new RuntimeException(e);
+                        }
+
 
                     } else {
                         System.err.println("Failed to decode image.");
@@ -238,8 +268,14 @@ public class ComfyUIClient{
 
             @Override
             public void onMessage(String message) {
+                System.out.println("Message received: " + message);
+                if(message.contains("value")) {
+                    JSONObject jsonObject = new JSONObject(message);
+                    JSONObject dataObject = jsonObject.getJSONObject("data");
+                    int value = dataObject.getInt("value");
+                    controller.loadingBar.setWidth((double) (368 * value) /20);
+                }
 
-                    System.out.println(message);
 
 
 
