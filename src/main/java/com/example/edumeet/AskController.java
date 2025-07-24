@@ -21,6 +21,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.web.WebView;
 
 import java.io.IOException;
+import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
@@ -101,20 +102,30 @@ public class AskController implements Initializable, AskHandling {
     private static double clamp(double v) { return Math.max(0, Math.min(1, v)); }
 
 
-     void queryForImage(String in) {
-        System.out.println("Image query for: " + in);
+     void queryForImage(String in) throws URISyntaxException {
+        ImageView imageView= new ImageView();
+
+        imageView.setFitHeight(300);
+        imageView.setPreserveRatio(true);
+        imageView.setImage(new Image(getClass().getResource("/images/askLoadGif.gif").toExternalForm()));
+        responseBox.getChildren().add(imageView);
+        scrollPaned.setVvalue(1);
+        disable();
+        ComfyUIClient comfyUIClient = new ComfyUIClient();
+        comfyUIClient.sendPromptToServer(in, imageView);
+
     }
 
 
 
     @FXML
-    void enterPressed(MouseEvent event) throws IOException {
+    void enterPressed(MouseEvent event) throws IOException, URISyntaxException {
         promptHandling();
 
     }
 
     @FXML
-    void enterPressedKey(KeyEvent event) throws IOException {
+    void enterPressedKey(KeyEvent event) throws IOException, URISyntaxException {
         if(event.getCode() != KeyCode.ENTER) {
             return;
         }
@@ -122,7 +133,7 @@ public class AskController implements Initializable, AskHandling {
 
     }
 
-    private void promptHandling() throws IOException {
+    private void promptHandling() throws IOException, URISyntaxException {
         if (!ifAsked) {
             String in= getIn();
             if(in.equals("") || getIn().isBlank()) {
@@ -186,19 +197,19 @@ void promptedBoxInsert(String Text) throws IOException {
         disable();
     }
     public static void scrollNodeToTop(ScrollPane sp, Node node) {
-        // runLater → wait for JavaFX to finish its layout pass
+
         Platform.runLater(() -> {
-            Bounds contentBounds  = sp.getContent().getLayoutBounds();   // entire VBox
-            Bounds viewportBounds = sp.getViewportBounds();              // visible area
-            Bounds nodeBounds     = node.getBoundsInParent();            // node ↳ VBox
+            Bounds contentBounds  = sp.getContent().getLayoutBounds();
+            Bounds viewportBounds = sp.getViewportBounds();
+            Bounds nodeBounds     = node.getBoundsInParent();
 
             double contentHeight  = contentBounds.getHeight();
             double viewportHeight = viewportBounds.getHeight();
-            double nodeTop        = nodeBounds.getMinY();                // px from content top
+            double nodeTop        = nodeBounds.getMinY();
 
-            // scrollbar value in [0 … 1]
+
             double v = nodeTop / (contentHeight - viewportHeight);
-            sp.setVvalue(Math.max(0, Math.min(1, v)));                   // clamp for safety
+            sp.setVvalue(Math.max(0, Math.min(1, v)));
         });
     }
     private int afterh = 104;
@@ -239,7 +250,7 @@ void promptedBoxInsert(String Text) throws IOException {
            modeIcon.setImage(new Image(getClass().getResource("/images/ai.png").toExternalForm()));
        }
        commonMatrixDisplay.updateBannerText(text);
-       // Add logic to update UI based on mode
+
    }
 
     @FXML

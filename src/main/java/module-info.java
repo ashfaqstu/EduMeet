@@ -24,6 +24,8 @@ module com.example.edumeet {
     requires org.lwjgl.glfw;
     requires javafx.media;
     requires org.bytedeco.opencv;
+    requires org.java_websocket;
+    requires java.net.http;
 
 
     exports com.example.edumeet;
