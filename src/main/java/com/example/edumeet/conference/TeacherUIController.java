@@ -7,6 +7,7 @@ import javafx.scene.control.ToggleButton;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.image.WritableImage;
+import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
 import javax.sound.sampled.*;
@@ -48,7 +49,8 @@ public class TeacherUIController {
     }
 
     public void init(ClassroomConferenceServer classroomConferenceServer) {
-        
+
+
         this.classroomConferenceServer = classroomConferenceServer;
         String teacherIp = ClassroomConferenceServer.getTeacherIp();
         int teacherVideoPort = classroomConferenceServer.getVideoPort();

@@ -8,6 +8,7 @@ import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -17,6 +18,7 @@ import javafx.fxml.FXMLLoader;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+import javafx.stage.StageStyle;
 import org.lwjgl.system.CallbackI.F;
 
 import com.example.edumeet.models.ExamScript;
@@ -110,7 +112,13 @@ public class TeacherClassManagerClassController implements Initializable {
             TeacherUIController controller= fxmlLoader.getController();
             controller.setLiveClass(liveclass);
             controller.init(classroomConferenceServer);
-
+            Rectangle rectangle = new Rectangle(940,584);
+            rectangle.setArcHeight(40);
+            rectangle.setArcWidth(40);
+            root.setClip(rectangle);
+            stage.initStyle(StageStyle.UNDECORATED);
+            stage.initStyle(StageStyle.TRANSPARENT);
+            scene.setFill(null);
             stage.setOnCloseRequest((event) -> {
                 controller.leaveAction();
             });

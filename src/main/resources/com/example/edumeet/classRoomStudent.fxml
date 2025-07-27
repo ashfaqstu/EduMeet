@@ -1,36 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.effect.Reflection?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-
-<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: black;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.conference.StudentUIController">
+<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="941.0" style="-fx-background-color: black;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.conference.StudentUIController">
    <children>
+      <ImageView fitHeight="598.0" fitWidth="939.0" pickOnBounds="true">
+         <image>
+            <Image url="@../../../images/conference_back.png" />
+         </image>
+      </ImageView>
+      <ImageView blendMode="MULTIPLY" fitHeight="598.0" fitWidth="939.0" opacity="0.12" pickOnBounds="true">
+         <image>
+            <Image url="@../../../images/floww.gif" />
+         </image>
+      </ImageView>
       <VBox alignment="CENTER" spacing="10.0">
          <children>
-            <ImageView fx:id="videoPanel" fitHeight="153.0" fitWidth="281.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../../../images/backgrounddoodle.png" />
-               </image>
-               <VBox.margin>
-                  <Insets top="20.0" />
-               </VBox.margin>
-            </ImageView>
-            <ImageView fx:id="screenPanel" fitHeight="153.0" fitWidth="281.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../../../images/backgrounddoodle.png" />
-               </image>
-            </ImageView>
-            <HBox alignment="CENTER" prefHeight="291.0" prefWidth="600.0" spacing="20.0">
+            <HBox alignment="CENTER" spacing="10.0">
                <children>
-                  <ToggleButton fx:id="audioButton" mnemonicParsing="false" onAction="#onClickAudio" text="Audio" />
-                  <Button mnemonicParsing="false" onAction="#leaveAction" style="-fx-background-color: red;" text="Leave" />
+                  <ImageView fx:id="videoPanel" fitHeight="287.0" fitWidth="433.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../images/backgrounddoodle.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fx:id="screenPanel" fitHeight="289.0" fitWidth="424.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../images/backgrounddoodle.png" />
+                     </image>
+                  </ImageView>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER" prefHeight="80.0" prefWidth="942.0" spacing="20.0">
+               <children>
+                  <ToggleButton fx:id="audioButton" mnemonicParsing="false" onAction="#onClickAudio" style="-fx-background-color: #df1ab8; -fx-background-radius: 10;" text="Audio">
+                     <font>
+                        <Font name="Arial Rounded MT Bold" size="20.0" />
+                     </font>
+                     <effect>
+                        <Reflection fraction="0.62" topOffset="5.0" topOpacity="0.14" />
+                     </effect></ToggleButton>
+                  <Button mnemonicParsing="false" onAction="#leaveAction" style="-fx-background-color: #ff9999; -fx-background-radius: 10;" text="Leave">
+                     <font>
+                        <Font name="Arial Rounded MT Bold" size="20.0" />
+                     </font>
+                     <effect>
+                        <Reflection fraction="0.62" topOffset="5.0" topOpacity="0.14" />
+                     </effect></Button>
                </children>
             </HBox>
          </children>

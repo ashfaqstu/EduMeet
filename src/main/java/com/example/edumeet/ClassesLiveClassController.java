@@ -1,10 +1,11 @@
 package com.example.edumeet;
 
-import java.awt.*;
+import javafx.scene.shape.Rectangle;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+import javafx.stage.StageStyle;
 import org.lwjgl.system.CallbackI.S;
 
 import com.example.edumeet.conference.StudentUIController;
@@ -83,7 +84,11 @@ public class ClassesLiveClassController implements Initializable {
             FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("classRoomStudent.fxml"));
 
             Parent root = fxmlLoader.load();
-            Rectangle rectangle = new Rectangle();
+            Rectangle rectangle = new Rectangle(941,600);
+            rectangle.setArcHeight(40);
+            rectangle.setArcWidth(40);
+            root.setClip(rectangle);
+
             Scene scene = new Scene(root);
             StudentUIController controller= fxmlLoader.getController();
             controller.init(liveClass);
@@ -91,6 +96,9 @@ public class ClassesLiveClassController implements Initializable {
             stage.setOnCloseRequest((mevent) -> {
                 controller.leaveAction();
             });
+            scene.setFill(null);
+            stage.initStyle(StageStyle.UNDECORATED);
+            stage.initStyle(StageStyle.TRANSPARENT);
             stage.setScene(scene);
             stage.show();
 		} catch (UnauthorizedAccessException e) {
