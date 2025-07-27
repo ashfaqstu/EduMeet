@@ -128,6 +128,7 @@ public class TeacherAddLessonsController implements Initializable {
             ServerHandler.deleteAttachmentsByFileIdInLesson(SessionTracker.getSessionId(), newLesson.getLessonId(), filesToBeRemoved);
         } catch (UnauthorizedAccessException e) {
             // TODO Auto-generated catch block
+            Router.routToLogin();
             e.printStackTrace();
         } catch (RuntimeException e) {
             // TODO Auto-generated catch block

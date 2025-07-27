@@ -10,6 +10,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
@@ -23,9 +24,9 @@ public class SignUpController implements javafx.fxml.Initializable {
     @FXML
     private TextField nameField;
     @FXML
-    private TextField passField;
+    private PasswordField passField;
     @FXML
-    private TextField confirmField;
+    private PasswordField confirmField;
     @FXML
     private TextField emailField;
     @FXML
@@ -92,6 +93,11 @@ public class SignUpController implements javafx.fxml.Initializable {
     public String getEmail() {
         return emailField.getText();
     }
+
+    @FXML
+    private void connectClicked(MouseEvent event) {
+        System.out.println("Connect clicked");
+    }
     
     @FXML
     public void routeLogin() {
@@ -128,6 +134,27 @@ public class SignUpController implements javafx.fxml.Initializable {
             return false;
         }
 
+        if(userName.length() < 3) {
+            System.out.println("Username must be at least 3 characters long.");
+            errPane.setVisible(true);
+            errMessage.setText("Username must be at least 3 characters long.");
+            return false;
+        }
+
+        if(userName.length() > 12) {
+            System.out.println("Username must be at most 12 characters long.");
+            errPane.setVisible(true);
+            errMessage.setText("Username must be at most 12 characters long.");
+            return false;
+        }
+
+        if(userName.contains(" ")) {
+            System.out.println("Username cannot contain spaces.");
+            errPane.setVisible(true);
+            errMessage.setText("Username cannot contain spaces.");
+            return false;
+        }
+
         if (!email.contains("@")) {
             System.out.println("Invalid email address.");
             errPane.setVisible(true);
@@ -141,6 +168,7 @@ public class SignUpController implements javafx.fxml.Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
         errPane.setVisible(false);
         errMessage.setText("");
+        ipAddress.setText(ServerHandler.getServerIp());
     }
 
 
