@@ -1,0 +1,39 @@
+/* Modal and Calendar Styles */
+.day-cell {
+    -fx-background-color: #1C1A22;
+    -fx-border-color: #BB4EFF;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-min-width: 100px;
+    -fx-min-height: 80px;
+    -fx-alignment: center;
+}
+
+.day-header {
+    -fx-text-fill: #BB4EFF;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+}
+
+.task {
+    -fx-text-fill: #FF5733;  /* Orange color for tasks */
+}
+
+.button {
+    -fx-background-color: #BB4EFF;
+    -fx-text-fill: white;
+}
+
+.dialog-pane {
+    -fx-background-color: #141014;
+}
+
+.dialog-content {
+    -fx-background-color: #1C1A22;
+}
+
+.dialog-button {
+    -fx-background-color: #BB4EFF;
+    -fx-text-fill: white;
+}
