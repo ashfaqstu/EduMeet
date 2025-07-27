@@ -1,7 +1,8 @@
 package com.example.edumeet;
-import com.example.edumeet.models.Course;
-
-
+import javafx.animation.KeyFrame;
+import javafx.animation.KeyValue;
+import javafx.animation.PauseTransition;
+import javafx.animation.Timeline;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -15,6 +16,7 @@ import javafx.scene.layout.*;
 
 import java.io.IOException;
 import java.net.URL;
+import javafx.util.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -325,35 +327,91 @@ public class CommonController implements Initializable {
     ArrayList<Label> labels ;
 
     // This method is called when the sidebar is hovered over to expand it
+    // @FXML
+    // void sideBarEnter(MouseEvent event) {
+    //     sideBar.setPrefWidth(192);
+    //     coursesBox.getChildren().add(coursesButton);
+    //     askBox.getChildren().add(askButton);
+    //     chatsBox.getChildren().add(chatsButton);
+    //     classesBox.getChildren().add(classesButton);
+    //     classroomBox.getChildren().add(classroomButton);
+    //     dashboardBox.getChildren().add(dashboardButton);
+    //     scheduleBox.getChildren().add(scheduleButton);
+    //     teacherBox.getChildren().add(teacherButton);
+    //     forumBox.getChildren().add(forumButton);
+
+    // }
+    
+
+    
+    
+    // @FXML
+    // void sideBarExit(MouseEvent event) {
+    //     sideBar.setPrefWidth(57);
+    //     coursesBox.getChildren().remove(coursesButton);
+    //     askBox.getChildren().remove(askButton);
+    //     chatsBox.getChildren().remove(chatsButton);
+    //     classesBox.getChildren().remove(classesButton);
+    //     classroomBox.getChildren().remove(classroomButton);
+    //     dashboardBox.getChildren().remove(dashboardButton);
+    //     scheduleBox.getChildren().remove(scheduleButton);
+    //     teacherBox.getChildren().remove(teacherButton);
+    //     forumBox.getChildren().remove(forumButton);
+
+
+    // }
+
+
     @FXML
     void sideBarEnter(MouseEvent event) {
-        sideBar.setPrefWidth(192);
-        coursesBox.getChildren().add(coursesButton);
-        askBox.getChildren().add(askButton);
-        chatsBox.getChildren().add(chatsButton);
-        classesBox.getChildren().add(classesButton);
-        classroomBox.getChildren().add(classroomButton);
-        dashboardBox.getChildren().add(dashboardButton);
-        scheduleBox.getChildren().add(scheduleButton);
-        teacherBox.getChildren().add(teacherButton);
-        forumBox.getChildren().add(forumButton);
+        animateWidth(sideBar, sideBar.getPrefWidth(), 192);
 
+        // Add buttons only if not already added (to prevent duplicates)
+        if (!coursesBox.getChildren().contains(coursesButton)) {
+            coursesBox.getChildren().add(coursesButton);
+            askBox.getChildren().add(askButton);
+            chatsBox.getChildren().add(chatsButton);
+            classesBox.getChildren().add(classesButton);
+            classroomBox.getChildren().add(classroomButton);
+            dashboardBox.getChildren().add(dashboardButton);
+            scheduleBox.getChildren().add(scheduleButton);
+            teacherBox.getChildren().add(teacherButton);
+            forumBox.getChildren().add(forumButton);
+        }
     }
+
     @FXML
     void sideBarExit(MouseEvent event) {
-        sideBar.setPrefWidth(57);
-        coursesBox.getChildren().remove(coursesButton);
-        askBox.getChildren().remove(askButton);
-        chatsBox.getChildren().remove(chatsButton);
-        classesBox.getChildren().remove(classesButton);
-        classroomBox.getChildren().remove(classroomButton);
-        dashboardBox.getChildren().remove(dashboardButton);
-        scheduleBox.getChildren().remove(scheduleButton);
-        teacherBox.getChildren().remove(teacherButton);
-        forumBox.getChildren().remove(forumButton);
+        animateWidth(sideBar, sideBar.getPrefWidth(), 57);
 
-
+        // Remove buttons after animation ends
+        PauseTransition pause = new PauseTransition(Duration.millis(200));
+        pause.setOnFinished(e -> {
+            coursesBox.getChildren().remove(coursesButton);
+            askBox.getChildren().remove(askButton);
+            chatsBox.getChildren().remove(chatsButton);
+            classesBox.getChildren().remove(classesButton);
+            classroomBox.getChildren().remove(classroomButton);
+            dashboardBox.getChildren().remove(dashboardButton);
+            scheduleBox.getChildren().remove(scheduleButton);
+            teacherBox.getChildren().remove(teacherButton);
+            forumBox.getChildren().remove(forumButton);
+        });
+        pause.play();
     }
+
+
+    private void animateWidth(Region region, double fromWidth, double toWidth) {
+        KeyValue kv = new KeyValue(region.prefWidthProperty(), toWidth);
+        KeyFrame kf = new KeyFrame(Duration.millis(200), kv);
+        Timeline timeline = new Timeline(kf);
+        region.setPrefWidth(fromWidth);  // Ensure it starts from current width
+        timeline.play();
+    }
+
+
+
+
     //MatrixDisplay
     @FXML private TextField inputField;  // The text field to accept user input
     public static CommonMatrixDisplay commonMatrixDisplay;

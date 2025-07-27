@@ -40,6 +40,8 @@ public class StudentUIController {
     private boolean screenOn;
 
     private LiveClass liveClass;
+    private Socket audioSocket, videoSocket, screenSocket; 
+
 
     public void init(LiveClass liveClass) {
         this.liveClass = liveClass;
@@ -51,7 +53,7 @@ public class StudentUIController {
 
         try {
             System.out.println("connecting audio");
-            Socket audioSocket = new Socket(teacherIp, audioPort);
+            audioSocket = new Socket(teacherIp, audioPort);
             System.out.println("connected audio to " + teacherIp + " on port " + audioPort);
             
             BufferedInputStream abis = new BufferedInputStream(audioSocket.getInputStream());
@@ -65,7 +67,7 @@ public class StudentUIController {
             audioStreamThread.start();
 
             System.out.println("connecting video");
-            Socket videoSocket = new Socket(teacherIp, videoPort);
+            videoSocket = new Socket(teacherIp, videoPort);
             System.out.println("connected video to " + teacherIp + " on port " + videoPort);
             BufferedInputStream vbis = new BufferedInputStream(videoSocket.getInputStream());
             inVideo = new DataInputStream(vbis);
@@ -77,7 +79,7 @@ public class StudentUIController {
             videoStreamThread.start();
 
             System.out.println("connecting screen");
-            Socket screenSocket = new Socket(teacherIp, screenPort);
+            screenSocket = new Socket(teacherIp, screenPort);
             System.out.println("connected screen to " + teacherIp + " on port " + screenPort);
 
             BufferedInputStream sbis = new BufferedInputStream(screenSocket.getInputStream());
@@ -146,6 +148,9 @@ public class StudentUIController {
         try {
             if (inAudio != null) inAudio.close();
             if (outAudio != null) outAudio.close();
+            if (audioSocket != null) audioSocket.close();
+            if (videoSocket != null) videoSocket.close();
+            if (screenSocket != null) screenSocket.close();
             // If you keep a reference to the socket, close it here as well
         } catch (IOException e) {
             e.printStackTrace();
@@ -186,12 +191,12 @@ public class StudentUIController {
                     updateImageView(videoPanel, img);
                 }else if ("VIDEO_STOP".equals(type)) {
                     setDefaultImage(videoPanel);
-                    break;
+                    // break;
                 }else {
                     System.out.println("Video Unknown stream type: " + type);
                 }
             }
-            System.out.println("Video stream ended");
+            // System.out.println("Video stream ended");
         } catch (Exception e) {
             e.printStackTrace();
             setDefaultImage(videoPanel);
