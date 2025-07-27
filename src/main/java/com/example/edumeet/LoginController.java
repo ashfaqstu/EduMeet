@@ -7,6 +7,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
@@ -27,7 +28,7 @@ public class LoginController implements Initializable {
     @FXML
     private TextField userNameField;
     @FXML
-    private TextField passField;
+    private PasswordField passField;
     @FXML
     private AnchorPane field;
     @FXML
@@ -95,6 +96,7 @@ public class LoginController implements Initializable {
             ServerHandler.setServerIp(ipAddress.getText());
             sessionId = ServerHandler.loginUser(getUserName(), getPass());
             field.setVisible(false);
+            
             setErrorMessage("");
             System.out.println("Session ID: " + sessionId);
             SessionTracker.setSessionId(sessionId);
@@ -147,6 +149,7 @@ public class LoginController implements Initializable {
     }
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        ipAddress.setText(ServerHandler.getServerIp());
         field.setVisible(false);
     }
 

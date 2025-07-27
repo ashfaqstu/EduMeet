@@ -20,6 +20,7 @@
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.control.PasswordField?>
 
 <AnchorPane fx:id="messageerror" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" stylesheets="@../../../css/Login.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.LoginController">
    <children>
@@ -50,7 +51,7 @@
             <Insets />
          </opaqueInsets>
       </TextField>
-      <TextField fx:id="passField" accessibleRole="PASSWORD_FIELD" layoutX="512.0" layoutY="386.0" onKeyPressed="#loginKey" prefHeight="34.0" prefWidth="282.0" promptText="Password" />
+      <PasswordField fx:id="passField" accessibleRole="PASSWORD_FIELD" layoutX="512.0" layoutY="386.0" onKeyPressed="#loginKey" prefHeight="34.0" prefWidth="282.0" promptText="Password" />
       <Label fx:id="forgotButton" layoutX="522.0" layoutY="433.0" onMouseClicked="#requestForgotPass" prefHeight="8.0" prefWidth="106.0" text="Forgot password?" textFill="WHITE">
          <font>
             <Font size="13.0" />

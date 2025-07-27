@@ -181,6 +181,7 @@ public class TeacherClassManagerController implements Initializable {
             }
         } catch (UnauthorizedAccessException e) {
             // TODO Auto-generated catch block
+            Router.routToLogin();
             e.printStackTrace();
         } catch (RuntimeException e) {
             // TODO Auto-generated catch block

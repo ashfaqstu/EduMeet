@@ -111,6 +111,7 @@ public class TeacherEnrollRequestsController implements Initializable{
                     }
 
                 } catch (UnauthorizedAccessException e) {
+                    Router.routToLogin();
                     e.printStackTrace();
                 } catch (RuntimeException e) {
                     e.printStackTrace();
