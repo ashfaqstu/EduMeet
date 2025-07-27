@@ -28,6 +28,7 @@ public class ScreenSender implements Runnable {
     @Override
     public void run() {
         try {
+            running = true;
             Robot robot = new Robot();
             Rectangle screenRect = new Rectangle(Toolkit.getDefaultToolkit().getScreenSize());
             
@@ -72,8 +73,33 @@ public class ScreenSender implements Runnable {
                 // 5. Control frame rate
                 Thread.sleep(FRAME_DELAY);
             }
+
+            try {
+                // Send VIDEO_STOP signal to all clients
+                System.out.println("Stopping screen sender");
+                synchronized (out) {
+                    out.writeUTF("SCREEN_STOP");
+                    out.writeInt(0); // No data
+                    out.flush();
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+
+            
         } catch (InterruptedException e) {
             // Expected when stopping the thread
+            try {
+                // Send VIDEO_STOP signal to all clients
+                System.out.println("Stopping screen sender");
+                synchronized (out) {
+                    out.writeUTF("SCREEN_STOP");
+                    out.writeInt(0); // No data
+                    out.flush();
+                }
+            } catch (IOException ee) {
+                ee.printStackTrace();
+            }
             System.out.println("Screen sender stopped");
         } catch (Exception e) {
             System.out.println("Screen sharing error: " + e.getMessage());
@@ -139,6 +165,16 @@ public class ScreenSender implements Runnable {
     
     public void stop() {
         running = false;
+        try {
+            // Send VIDEO_STOP signal to all clients
+            synchronized (out) {
+                out.writeUTF("SCREEN_STOP");
+                out.writeInt(0); // No data
+                out.flush();
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }
 
