@@ -1,12 +1,17 @@
 package com.example.edumeet.conference;
 
 //import com.example.edumeet.conference.ScreenSender;
+import javafx.animation.FadeTransition;
 import javafx.application.Platform;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.image.WritableImage;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.StackPane;
+import javafx.scene.shape.Polygon;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
@@ -19,6 +24,7 @@ import com.example.edumeet.Router;
 import com.example.edumeet.ServerHandler;
 import com.example.edumeet.SessionTracker;
 import com.example.edumeet.models.LiveClass;
+import javafx.util.Duration;
 
 import java.awt.image.BufferedImage;
 import java.io.*;
@@ -36,7 +42,7 @@ public class TeacherUIController {
 
     private DataInputStream inAudio, inVideo, inScreen;
     private DataOutputStream outAudio, outVideo, outScreen;
-
+    private Stage stage;
     private Socket audioSocket, videoSocket, screenSocket; 
 
     List<Thread> threads = new ArrayList<>();
@@ -47,9 +53,44 @@ public class TeacherUIController {
     public void setLiveClass(LiveClass liveClass) {
         this.liveClass = liveClass;
     }
-
+    public void setStage(Stage stage) {
+        this.stage = stage;
+    }
+    @FXML
+    private Polygon multiButton;
     public void init(ClassroomConferenceServer classroomConferenceServer) {
+        multiButton.setOnMouseEntered(event -> {
+            multiButton.setOpacity(0.8);
+        });
+        FadeTransition fadeOut = new FadeTransition(Duration.seconds(0.8), rootNode);
+        fadeOut.setFromValue(1.0);
+        fadeOut.setToValue(0.0);
 
+        multiButton.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2) {
+                fadeOut.play();
+
+                fadeOut.setOnFinished(e -> {
+                    stage.setIconified(true);
+                });
+            }
+        });
+
+
+        stage.iconifiedProperty().addListener((observable, oldValue, newValue) -> {
+            if (!newValue) {
+
+                FadeTransition fadeIn = new FadeTransition(Duration.seconds(0.8), rootNode);
+                fadeIn.setFromValue(0.0);
+                fadeIn.setToValue(1.0);
+                fadeIn.play();
+            }
+        });
+
+
+        multiButton.setOnMouseExited(event -> {
+            multiButton.setOpacity(0.3);
+        });
 
         this.classroomConferenceServer = classroomConferenceServer;
         String teacherIp = ClassroomConferenceServer.getTeacherIp();
@@ -399,7 +440,42 @@ public class TeacherUIController {
             }
         });
     }
+    @FXML
+    StackPane rootNode;
+//    @FXML
+//    private void multiButtonClicked(MouseEvent event) {
+//        if (event.getClickCount() == 2) {
+//            //tage stage = (Stage) videoPanel.getScene().getWindow();
+//            //stage.setIconified(true);
+//
+//            FadeTransition fadeOut = new FadeTransition(Duration.seconds(0.8), rootNode);
+//            fadeOut.setFromValue(1.0);
+//            fadeOut.setToValue(0.0);
+//            fadeOut.play();
+//
+//
+//            fadeOut.setOnFinished(e -> {
+//                stage.setIconified(true);
+//            });
+//        }
+//    }
+    private double xOffset = 0;
+    private double yOffset = 0;
+    @FXML
+    private void multiPressed(MouseEvent event) {
+        if (event.isPrimaryButtonDown()) {
+            xOffset = event.getSceneX();
+            yOffset = event.getSceneY();
+        }
+    }
+    @FXML
+    private void multiDragged(MouseEvent event) {
+        if (event.isPrimaryButtonDown()) {
 
+            stage.setX(event.getScreenX() - xOffset);
+            stage.setY(event.getScreenY() - yOffset);
+        }
+    }
 
     
 }

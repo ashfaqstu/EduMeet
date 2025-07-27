@@ -5,6 +5,9 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.effect.GaussianBlur?>
+<?import javafx.scene.effect.Light.Distant?>
+<?import javafx.scene.effect.Lighting?>
+<?import javafx.scene.effect.Shadow?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -13,6 +16,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
 <?import javafx.scene.text.Font?>
 
 <StackPane fx:id="coursesOverlayPane" prefHeight="650.0" prefWidth="1248.0" styleClass="stack-pane-background" stylesheets="@../../../css/courses.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.CoursesController">
@@ -35,10 +39,24 @@
                <children>
                   <HBox maxHeight="-Infinity" minHeight="-Infinity" prefHeight="68.0" prefWidth="1128.0">
                      <children>
-                        <ImageView fx:id="banner" fitHeight="115.0" fitWidth="321.0" pickOnBounds="true">
+                        <ImageView fx:id="banner" fitHeight="115.0" fitWidth="453.0" pickOnBounds="true">
                            <image>
-                              <Image url="@../../../images/banner1.gif" />
+                              <Image url="@../../../images/space.gif" />
                            </image>
+                           <effect>
+                              <Lighting diffuseConstant="1.58" specularConstant="0.7" specularExponent="19.27" surfaceScale="0.82">
+                                 <bumpInput>
+                                    <Shadow />
+                                 </bumpInput>
+                                 <light>
+                                    <Light.Distant>
+                                       <color>
+                                          <Color red="0.9800000190734863" green="0.1469999998807907" blue="0.9556865692138672" />
+                                       </color>
+                                    </Light.Distant>
+                                 </light>
+                              </Lighting>
+                           </effect>
                         </ImageView>
                      </children></HBox>
                </children>

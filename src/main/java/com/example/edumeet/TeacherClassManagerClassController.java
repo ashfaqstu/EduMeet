@@ -8,6 +8,7 @@ import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.Polygon;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.scene.Parent;
@@ -111,6 +112,7 @@ public class TeacherClassManagerClassController implements Initializable {
             
             TeacherUIController controller= fxmlLoader.getController();
             controller.setLiveClass(liveclass);
+            controller.setStage(stage);
             controller.init(classroomConferenceServer);
             Rectangle rectangle = new Rectangle(940,584);
             rectangle.setArcHeight(40);

@@ -209,8 +209,8 @@ public class CoursesController implements Initializable, CoursesEventHandler {
         Image gifImage= new Image(App.class.getResourceAsStream("/images/roundGif.gif"));
         animatedBackground.setImage(gifImage);
         Rectangle rectangle = new Rectangle( banner.getFitWidth(), banner.getFitHeight());
-        rectangle.setArcWidth(20);
-        rectangle.setArcHeight(20);
+        rectangle.setArcWidth(40);
+        rectangle.setArcHeight(40);
         banner.setClip(rectangle);
         String sessionId = SessionTracker.getSessionId();
         System.out.println(sessionId);

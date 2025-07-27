@@ -91,7 +91,7 @@ public class ClassesLiveClassController implements Initializable {
 
             Scene scene = new Scene(root);
             StudentUIController controller= fxmlLoader.getController();
-            controller.init(liveClass);
+            controller.init(liveClass,stage);
 
             stage.setOnCloseRequest((mevent) -> {
                 controller.leaveAction();
