@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox style="-fx-background-color: #191417FF;" stylesheets="@../../../css/schedule.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.schedule.ScheduleController">
+<VBox style="-fx-background-color: #191417FF;" stylesheets="@../../../css/schedule.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.ScheduleController">
     <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
     <Label fx:id="monthLabel" styleClass="month-label" />
     <GridPane fx:id="calendarGrid" hgap="8" styleClass="calendar-grid" vgap="8">

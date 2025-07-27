@@ -1,20 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="92.0" prefWidth="201.0" stylesheets="@../../../css/schedule.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.DayController">
+<StackPane minHeight="50.0" minWidth="100.0" style="-fx-background-radius: 35; -fx-border-color: #d11ab3; -fx-border-radius: 35;" stylesheets="@../../../css/schedule.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.DayController">
    <children>
-      <VBox fx:id="list" alignment="CENTER">
+      <VBox fx:id="list" alignment="CENTER" style="-fx-background-radius: 50;">
          <children>
             <Label fx:id="dayText" alignment="CENTER" prefHeight="18.0" prefWidth="76.0" text="DAY" textFill="#d11ab3">
                <font>
-                  <Font name="ArtifaktElement-Heavy" size="18.0" />
+                  <Font name="Arial Black" size="13.0" />
                </font>
             </Label>
          </children>
+         <padding>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </padding>
+         <StackPane.margin>
+            <Insets />
+         </StackPane.margin>
       </VBox>
    </children>
 </StackPane>

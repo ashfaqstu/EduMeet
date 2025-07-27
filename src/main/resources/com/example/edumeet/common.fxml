@@ -55,7 +55,7 @@
                               <Glow level="1.0" />
                            </effect>
                         </ImageView>
-                        <TextField fx:id="inputField" focusTraversable="false" onKeyTyped="#inputRealTime" prefHeight="37.0" prefWidth="302.0" promptText="Your commands" styleClass="searchText">
+                        <TextField fx:id="inputField" focusTraversable="false" onKeyPressed="#commandSetter" onKeyTyped="#inputRealTime" prefHeight="37.0" prefWidth="302.0" promptText="Your commands" styleClass="searchText">
                            <font>
                               <Font size="16.0" />
                            </font>

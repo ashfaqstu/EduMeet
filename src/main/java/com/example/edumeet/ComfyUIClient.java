@@ -215,10 +215,11 @@ public class ComfyUIClient{
                         try {
                             Platform.runLater(() -> {
                                 try {
-                                    ImageView imageView= new ImageView(new Image(new ByteArrayInputStream(imageBytes)));
+                                    Image im=new Image(new ByteArrayInputStream(imageBytes));
+                                    ImageView imageView= new ImageView(im);
                                     imageView.setPreserveRatio(true);
                                     imageView.setFitHeight(300);
-                                    Rectangle rect = new Rectangle(250, 300);
+                                    Rectangle rect = new Rectangle(im.getWidth(), 300);
                                     rect.setArcWidth(40);
                                     rect.setArcHeight(40);
                                     imageView.setClip(rect);

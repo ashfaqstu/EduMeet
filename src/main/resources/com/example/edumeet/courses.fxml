@@ -68,17 +68,12 @@
                                           <Image url="@../../../images/search.png" />
                                        </image>
                                     </ImageView>
-                                    <TextField focusTraversable="false" prefHeight="38.0" prefWidth="183.0" promptText="Search Courses" styleClass="searchText" />
+                                    <TextField fx:id="filterSearch" focusTraversable="false" onKeyTyped="#filterCourse" prefHeight="38.0" prefWidth="183.0" promptText="Search Courses" styleClass="searchText" />
                                  </children>
                                  <padding>
                                     <Insets left="15.0" right="10.0" />
                                  </padding>
                               </HBox>
-                              <ImageView fitHeight="150.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../../../images/filter.png" />
-                                 </image>
-                              </ImageView>
                            </children>
                            <padding>
                               <Insets left="60.0" right="60.0" />

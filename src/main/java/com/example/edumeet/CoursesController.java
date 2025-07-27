@@ -1,9 +1,12 @@
 package com.example.edumeet;
 
+import com.example.edumeet.handy.*;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.FlowPane;
@@ -24,6 +27,8 @@ public class CoursesController implements Initializable, CoursesEventHandler {
     private StackPane coursesOverlayPane;
     @FXML
     private ImageView animatedBackground;
+
+    List<Course> courses;
 
     @Override
     public void onLessonSelected(Course course) throws IOException {
@@ -50,7 +55,34 @@ public class CoursesController implements Initializable, CoursesEventHandler {
     public void removeOverlayPane(StackPane pane) {
         coursesOverlayPane.getChildren().remove(pane);
     }
+    @FXML
+    private TextField filterSearch;
+    @FXML
+    private void filterCourse() throws IOException {
+        List<Course> courseList= null;
+        if(inAllCourse)  courseList= allCourses;
+        else courseList = courses;
+        coursesContainer.getChildren().clear();
+        if(filterSearch.getText().isEmpty()){
+            for(Course c : courseList){
+                if(inAllCourse)cardAllLoader(c,.5);
+                else cardLoader(c,.5);
+            }
+        }
+        else{
+            for(Course c : courseList){
+                String courseString= (c.getCourseCode()+c.getCourseName());
+                courseString=courseString.toLowerCase();
+                String searchString = filterSearch.getText().toLowerCase();
 
+               System.out.println(Handy.isFuzzyMatch(searchString,courseString)+" "+courseString+ " " +searchString);
+                if(Handy.isFuzzyMatch(searchString,courseString)){
+                    if(inAllCourse)cardAllLoader(c,.5);
+                    else cardLoader(c,.5);
+                }
+            }
+        }
+    }
     // Card Loader
     private void cardLoader(Course a, double i) throws IOException {
         FXMLLoader coursesLoader = new FXMLLoader(getClass().getResource("coursesCard.fxml"));
@@ -77,6 +109,7 @@ public class CoursesController implements Initializable, CoursesEventHandler {
 
     @FXML
     private void myCoursesClicked(){
+        inAllCourse=false;
         myCoursesButton.setStyle(" -fx-text-fill: #f4c7ff");
         allCoursesButton.setStyle(" -fx-text-fill: #635673");
         String sessionId = SessionTracker.getSessionId();
@@ -118,10 +151,11 @@ public class CoursesController implements Initializable, CoursesEventHandler {
             throw new RuntimeException("Error loading course cards", e);
         }
     }
-
-
+    boolean inAllCourse=false;
+    List<Course> allCourses;
     @FXML
     private void allCoursesClicked(){
+        inAllCourse=true;
         allCoursesButton.setStyle(" -fx-text-fill: #f4c7ff ");
         myCoursesButton.setStyle(" -fx-text-fill: #635673");
         String sessionId = SessionTracker.getSessionId();
@@ -129,10 +163,10 @@ public class CoursesController implements Initializable, CoursesEventHandler {
         if(!Router.requestValidate()) {
             return;
         }
-        List<Course> courses;
+
         try{
             System.out.println("Fetching courses for session ID: " + sessionId);
-            courses = ServerHandler.getAllCourses(sessionId);
+            allCourses = ServerHandler.getAllCourses(sessionId);
         }catch(UnauthorizedAccessException e){
             System.out.println("Unauthorized access. Please log in again.");
             Router.routToLogin();
@@ -148,9 +182,9 @@ public class CoursesController implements Initializable, CoursesEventHandler {
             return;
         }
         try {
-            System.out.println(courses.size() + " courses found.");
+            System.out.println(allCourses.size() + " courses found.");
             coursesContainer.getChildren().clear();
-            for (Course course : courses) {
+            for (Course course : allCourses) {
                 try{
 
                     cardAllLoader(course, 0.5);
@@ -192,7 +226,7 @@ public class CoursesController implements Initializable, CoursesEventHandler {
         if(!Router.requestValidate()) {
             return;
         }
-        List<Course> courses;
+//        List<Course> courses;
         try{
             System.out.println("Fetching courses for session ID: " + sessionId);
             courses = ServerHandler.getMyCourses(sessionId);

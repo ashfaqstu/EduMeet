@@ -9,12 +9,14 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
 
 import java.io.IOException;
 import java.net.URL;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -374,9 +376,28 @@ public class CommonController implements Initializable {
 //
 //        }
     }
+    static boolean flag = false;
     @FXML
     private void inputRealTime(KeyEvent e){
+        if(!flag)
         handleTextInput(inputField.getText());
+    }
+    @FXML
+    private void commandSetter(KeyEvent e){
+        if(e.getCode() == KeyCode.ENTER){
+            flag = true;
+
+            System.out.println("Enter command");
+            new Thread(()->{
+                try {
+                    Thread.sleep(2000);
+                } catch (InterruptedException ex) {
+                    throw new RuntimeException(ex);
+                }
+                flag=false;}).start();
+
+            handleTextInput("entered");
+        }
     }
     @FXML
     private StackPane Top;
@@ -435,7 +456,24 @@ public class CommonController implements Initializable {
         teacherBox.getChildren().remove(teacherButton);
         forumBox.getChildren().remove(forumButton);
 
+        Thread timer = new Thread(()->{
+            while(true){ LocalDateTime now = LocalDateTime.now();
 
+                if(!flag)handleTextInput(String.format("%02d:%02d", now.getHour(), now.getMinute()));
+                try {
+                    Thread.sleep(10000);
+                } catch (InterruptedException ignored) {
+
+                }
+            }
+
+
+        });
+        if(!App.allThreads.containsKey("timethread")) {
+            App.allThreads.put("timethread", new ArrayList<>());
+        }
+        App.allThreads.get("timethread").add(timer);
+        timer.start();
         // if user is not teacher or admin, hide the teacher box
         try {
             if(!Router.requestValidate()) {
