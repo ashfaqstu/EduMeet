@@ -218,33 +218,33 @@ public class CommonController implements Initializable {
     public void sidebarBoxSet(String text) {
         List<HBox> sidebarBoxes = List.of(coursesBox, askBox, classesBox, ideBox, scheduleBox, teacherBox, forumBox);
         for (HBox box : sidebarBoxes) {
-            box.getStyleClass().remove("sidebarcontainer-selected");
+            box.getStyleClass().remove("sidebarcontainer");
 
         }
         if(text.equals("courses")) {
-            coursesBox.getStyleClass().add("sidebarcontainer-selected");
+            coursesBox.getStyleClass().add("sidebarcontainer");
         }
         if(text.equals("ask")) {
-            askBox.getStyleClass().add("sidebarcontainer-selected");
+            askBox.getStyleClass().add("sidebarcontainer");
         }
         if(text.equals("chats")) {
-            chatsBox.getStyleClass().add("sidebarcontainer-selected");
+            chatsBox.getStyleClass().add("sidebarcontainer");
         }
         if(text.equals("classes")) {
-            classesBox.getStyleClass().add("sidebarcontainer-selected");
+            classesBox.getStyleClass().add("sidebarcontainer");
         }
 
         if(text.equals("ide")) {
-            ideBox.getStyleClass().add("sidebarcontainer-selected");
+            ideBox.getStyleClass().add("sidebarcontainer");
         }
         if(text.equals("schedule")) {
-            scheduleBox.getStyleClass().add("sidebarcontainer-selected");
+            scheduleBox.getStyleClass().add("sidebarcontainer");
         }
         if(text.equals("teacher")) {
-            teacherBox.getStyleClass().add("sidebarcontainer-selected");
+            teacherBox.getStyleClass().add("sidebarcontainer");
         }
         if(text.equals("forum")) {
-            forumBox.getStyleClass().add("sidebarcontainer-selected");
+            forumBox.getStyleClass().add("sidebarcontainer");
         }
 
 
@@ -423,7 +423,8 @@ public class CommonController implements Initializable {
 
     private void handleTextInput(String text) {
         commonMatrixDisplay.updateBannerText(text);  // Send the text to DotMatrixDinoController for display
-//        if(text.equals("HT")) {
+        
+//        if(text.equals("")) {
 //            Stage stage = new Stage();
 //            Image image = new Image("D:\\Javafx\\new\\src\\main\\resources\\images\\falling.gif");
 //            ImageView imageView = new ImageView(image);
@@ -448,6 +449,39 @@ public class CommonController implements Initializable {
             flag = true;
 
             System.out.println("Enter command");
+            boolean isSuccess = false;
+            if(inputField.getText().startsWith("/maketeacher ")) {
+                String username = inputField.getText().substring(13).trim();
+                try {
+                    ServerHandler.changeUserRole(SessionTracker.getSessionId(), username, "teacher");
+                    isSuccess = true;
+                    inputField.setText("");
+                }catch (UnauthorizedAccessException ex) {
+                    Router.routToLogin();
+                    ex.printStackTrace();
+                } catch (RuntimeException ex) {
+                    ex.printStackTrace();
+                } catch (CouldNotConnectToServer ex) {
+                    Router.routToLogin();
+                    ex.printStackTrace();
+                }
+            }
+            else if(inputField.getText().startsWith("/makestudent ")) {
+                String username = inputField.getText().substring(13).trim();
+                try {
+                    ServerHandler.changeUserRole(SessionTracker.getSessionId(), username, "student");
+                    isSuccess = true;
+                    inputField.setText("");
+                }catch (UnauthorizedAccessException ex) {
+                    Router.routToLogin();
+                    ex.printStackTrace();
+                } catch (RuntimeException ex) {
+                    ex.printStackTrace();
+                } catch (CouldNotConnectToServer ex) {
+                    Router.routToLogin();
+                    ex.printStackTrace();
+                }
+            }
             new Thread(()->{
                 try {
                     Thread.sleep(2000);
@@ -456,7 +490,12 @@ public class CommonController implements Initializable {
                 }
                 flag=false;}).start();
 
-            handleTextInput("entered");
+            if(isSuccess) {
+                handleTextInput("Success");
+            }
+            else{
+                handleTextInput("Failed");
+            }
         }
     }
     @FXML

@@ -18,6 +18,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.paint.Color?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.web.WebView?>
 
 <StackPane fx:id="coursesOverlayPane" prefHeight="650.0" prefWidth="1248.0" styleClass="stack-pane-background" stylesheets="@../../../css/courses.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.CoursesController">
    <children>
@@ -37,9 +38,9 @@
          <children>
             <VBox maxWidth="1.7976931348623157E308" prefHeight="188.0" prefWidth="1248.0" spacing="30.0">
                <children>
-                  <HBox maxHeight="-Infinity" minHeight="-Infinity" prefHeight="68.0" prefWidth="1128.0">
+                  <HBox maxHeight="-Infinity" minHeight="-Infinity" prefHeight="110.0" prefWidth="1128.0" spacing="20.0">
                      <children>
-                        <ImageView fx:id="banner" fitHeight="115.0" fitWidth="453.0" pickOnBounds="true">
+                        <ImageView fx:id="banner" fitHeight="115.0" fitWidth="392.0" pickOnBounds="true">
                            <image>
                               <Image url="@../../../images/space.gif" />
                            </image>
@@ -58,6 +59,7 @@
                               </Lighting>
                            </effect>
                         </ImageView>
+                        <WebView fx:id="shootingStarAnimation" prefHeight="110.0" prefWidth="401.0" style="-fx-border-radius: 30;" />
                      </children></HBox>
                </children>
                <padding>

@@ -1,6 +1,8 @@
 package com.example.edumeet;
 
 import com.example.edumeet.models.ExamScript;
+import com.example.edumeet.models.ScheduledClass;
+
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
@@ -12,6 +14,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.YearMonth;
 import java.time.format.TextStyle;
+import java.util.List;
 import java.util.Locale;
 
 public class ScheduleController {
@@ -30,6 +33,8 @@ public class ScheduleController {
             dayName.getStyleClass().add("day-header");
             calendarGrid.add(dayName, i, 0);
         }
+
+
         ExamScript e1 = new ExamScript("jjjdssssssssffjfj");
         e1.setTopicName("afsddf sdfs fdssfss sssssssss sss sss sssd  bcd");
         LocalDateTime l = LocalDateTime.now();
@@ -43,6 +48,39 @@ public class ScheduleController {
         int startDay = LocalDate.of(currentMonth.getYear(), currentMonth.getMonthValue(), 1).getDayOfWeek().getValue() % 7;
         int daysInMonth = currentMonth.lengthOfMonth();
 
+        List<ExamScript> examScripts = null;
+        try {
+            examScripts = ServerHandler.getScheduledExamsOfThisMonth(SessionTracker.getSessionId());
+        } catch (UnauthorizedAccessException e) {
+            // TODO Auto-generated catch block
+            Router.routToLogin();
+            e.printStackTrace();
+        } catch (RuntimeException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        } catch (CouldNotConnectToServer e) {
+            // TODO Auto-generated catch block
+            Router.routToLogin();
+            e.printStackTrace();
+        }
+
+        List<ScheduledClass> scheduledClasses = null;
+        try {
+            scheduledClasses = ServerHandler.getScheduledClassesOfThisMonth(SessionTracker.getSessionId());
+        } catch (UnauthorizedAccessException e) {
+            // TODO Auto-generated catch block
+            Router.routToLogin();
+            e.printStackTrace();
+        } catch (RuntimeException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        } catch (CouldNotConnectToServer e) {
+            // TODO Auto-generated catch block
+            Router.routToLogin();
+            e.printStackTrace();
+        }
+        
+
         int day = 1;
         for (int row = 1; row <= 6 && day <= daysInMonth; row++) {
             for (int col = 0; col < 7; col++) {
@@ -53,11 +91,23 @@ public class ScheduleController {
                 StackPane dayCell = loader.load();
                 DayController dayController = loader.getController();
 
-                if (currentMonth.atDay(day).equals(e1.getScheduledFor().toLocalDate())) {
-                    dayController.addEvent("Exam " + e1.getTopicName());
+                // if (currentMonth.atDay(day).equals(e1.getScheduledFor().toLocalDate())) {
+                //     dayController.addEvent("Exam " + e1.getTopicName());
+                // }
+                // if (currentMonth.atDay(day).equals(e2.getScheduledFor().toLocalDate())) {
+                //     dayController.addEvent("Class " + e2.getTopicName());
+                // }
+
+                for(ExamScript examScript : examScripts) {
+                    if (currentMonth.atDay(day).equals(examScript.getScheduledFor().toLocalDate())) {
+                        dayController.addEvent("Exam " + examScript.getTopicName());
+                    }
                 }
-                if (currentMonth.atDay(day).equals(e2.getScheduledFor().toLocalDate())) {
-                    dayController.addEvent("Class " + e2.getTopicName());
+
+                for(ScheduledClass scheduledClass : scheduledClasses) {
+                    if (currentMonth.atDay(day).equals(scheduledClass.getScheduledFor().toLocalDate())) {
+                        dayController.addEvent("Class " + scheduledClass.getClassName());
+                    }
                 }
 
 
