@@ -92,6 +92,7 @@ public class LoginController implements Initializable {
 //         }
         String sessionId;
         try {
+            ServerHandler.setServerIp(ipAddress.getText());
             sessionId = ServerHandler.loginUser(getUserName(), getPass());
             field.setVisible(false);
             setErrorMessage("");
