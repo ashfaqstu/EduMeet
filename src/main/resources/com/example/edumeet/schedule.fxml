@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+
+<VBox fx:controller="com.example.edumeet.schedule.ScheduleController" xmlns:fx="http://javafx.com/fxml" spacing="20" padding="20">
+
+    <!-- Month Label (Shows current month and year) -->
+    <Label fx:id="monthLabel" style="-fx-font-size: 24px; -fx-text-fill: white; -fx-font-weight: bold; -fx-alignment: center;"/>
+
+    <!-- Calendar Grid -->
+    <GridPane fx:id="calendarGrid" hgap="10" vgap="10" style="-fx-background-color: #141014; -fx-border-color: #BB4EFF; -fx-border-width: 2;" />
+
+</VBox>
