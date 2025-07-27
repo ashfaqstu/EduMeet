@@ -59,6 +59,11 @@
          </opaqueInsets>
       </TextField>
       <PasswordField fx:id="passField" accessibleRole="PASSWORD_FIELD" layoutX="512.0" layoutY="386.0" onKeyPressed="#loginKey" prefHeight="34.0" prefWidth="282.0" promptText="Password" />
+      <!-- <Label fx:id="forgotButton" layoutX="522.0" layoutY="433.0" onMouseClicked="#requestForgotPass" prefHeight="8.0" prefWidth="106.0" text="Forgot password?" textFill="WHITE">
+         <font>
+            <Font size="13.0" />
+         </font>
+      </Label> -->
       <Label fx:id="signupText" layoutX="564.0" layoutY="721.0" text="Don't have an account?">
          <font>
             <Font size="19.0" />

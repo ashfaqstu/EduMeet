@@ -218,33 +218,33 @@ public class CommonController implements Initializable {
     public void sidebarBoxSet(String text) {
         List<HBox> sidebarBoxes = List.of(coursesBox, askBox, classesBox, ideBox, scheduleBox, teacherBox, forumBox);
         for (HBox box : sidebarBoxes) {
-            box.getStyleClass().remove("sidebarcontainer");
+            box.getStyleClass().remove("sidebarcontainer-selected");
 
         }
         if(text.equals("courses")) {
-            coursesBox.getStyleClass().add("sidebarcontainer");
+            coursesBox.getStyleClass().add("sidebarcontainer-selected");
         }
         if(text.equals("ask")) {
-            askBox.getStyleClass().add("sidebarcontainer");
+            askBox.getStyleClass().add("sidebarcontainer-selected");
         }
         if(text.equals("chats")) {
-            chatsBox.getStyleClass().add("sidebarcontainer");
+            chatsBox.getStyleClass().add("sidebarcontainer-selected");
         }
         if(text.equals("classes")) {
-            classesBox.getStyleClass().add("sidebarcontainer");
+            classesBox.getStyleClass().add("sidebarcontainer-selected");
         }
 
         if(text.equals("ide")) {
-            ideBox.getStyleClass().add("sidebarcontainer");
+            ideBox.getStyleClass().add("sidebarcontainer-selected");
         }
         if(text.equals("schedule")) {
-            scheduleBox.getStyleClass().add("sidebarcontainer");
+            scheduleBox.getStyleClass().add("sidebarcontainer-selected");
         }
         if(text.equals("teacher")) {
-            teacherBox.getStyleClass().add("sidebarcontainer");
+            teacherBox.getStyleClass().add("sidebarcontainer-selected");
         }
         if(text.equals("forum")) {
-            forumBox.getStyleClass().add("sidebarcontainer");
+            forumBox.getStyleClass().add("sidebarcontainer-selected");
         }
 
 
