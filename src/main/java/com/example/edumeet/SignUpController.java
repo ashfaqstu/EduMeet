@@ -29,6 +29,8 @@ public class SignUpController implements javafx.fxml.Initializable {
     private Label errMessage;
     @FXML
     private AnchorPane errPane;
+    @FXML
+    private TextField ipAddress;
 
     public void requestSignUp(ActionEvent event) {
 
@@ -41,6 +43,7 @@ public class SignUpController implements javafx.fxml.Initializable {
 
         String sessionId;
         try{
+            ServerHandler.setServerIp(ipAddress.getText());
             sessionId = ServerHandler.registerUser(getUserName(), getName(), getEmail(), getPass());
             errPane.setVisible(false);
             SessionTracker.setSessionId(sessionId);

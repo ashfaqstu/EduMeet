@@ -111,9 +111,26 @@ public class ServerHandler {
     //     }
     // }
 
+    private static String serverIp;
+
+    public static void setServerIp(String ipAddress){
+        if(ipAddress!=null && !ipAddress.equals("")){
+            serverIp = ipAddress;
+        }
+    }
+
+    public static String getServerIp(){
+        if(serverIp==null || serverIp.equals("")){
+            setServerIp("localhost");
+        }
+        return serverIp;
+    }
+
+
+
     private static JSONObject sendRequest(String action, String sessionId, Map<String, Object> data) throws CouldNotConnectToServer {
         try (
-            Socket socket = new Socket("localhost", 9999);
+            Socket socket = new Socket(getServerIp(), 9999);
             BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             PrintWriter out = new PrintWriter(socket.getOutputStream(), true)
         ) {
