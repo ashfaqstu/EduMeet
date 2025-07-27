@@ -1,6 +1,5 @@
-package com.example.edumeet.schedule;
+package com.example.edumeet;
 
-import com.example.edumeet.DayController;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
@@ -38,21 +37,22 @@ public class ScheduleController {
             for (int col = 0; col < 7; col++) {
                 if (row == 1 && col < startDay) continue;
                 if (day > daysInMonth) break;
-//                FXMLLoader loader = new FXMLLoader(getClass().getResource("days.fxml"));
-//                DayController dayController = loader.getController();
-//                StackPane dayCell = loader.load();
-//
-//
-//
-//
-//
-//
-//                if (currentMonth.atDay(day).equals(today)) {
-//                    dayCell.getStyleClass().add("current-day");
-//                }
-//
-//                dayController.setDayText(String.valueOf(day));
-//                calendarGrid.add(dayCell, col, row);
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("days.fxml"));
+                System.out.println(loader);
+                StackPane dayCell = loader.load();
+                DayController dayController = loader.getController();
+
+
+
+
+
+
+                if (currentMonth.atDay(day).equals(today)) {
+                    dayCell.getStyleClass().add("current-day");
+                }
+
+                dayController.setDayText(String.valueOf(day));
+                calendarGrid.add(dayCell, col, row);
                 day++;
             }
         }
