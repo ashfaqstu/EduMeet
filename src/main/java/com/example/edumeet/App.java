@@ -29,6 +29,7 @@ public class App extends Application {
     static Stage primaryStages;
 
     static public Stage getPrimaryStage() {
+
         return primaryStages;
     }
 
@@ -66,6 +67,7 @@ public class App extends Application {
         }
 
         primaryStages = primaryStage;
+
         try {
 
             // FXMLLoader loader = new FXMLLoader(getClass().getResource("common.fxml"));
@@ -76,7 +78,8 @@ public class App extends Application {
             primaryStage.setTitle("EduMeet Application");
             primaryStage.centerOnScreen();
             primaryStage.setResizable(false); // Disable window resizing
-            primaryStage.initStyle(StageStyle.UNDECORATED); // Remove window decorations
+            primaryStage.initStyle(StageStyle.UNDECORATED);
+            primaryStage.initStyle(StageStyle.TRANSPARENT);// Remove window decorations
 //            Rectangle clip = new Rectangle(0, 0, 1144, 940);
 //            clip.setArcWidth(40);  // Radius of 20 for rounded corners
 //            clip.setArcHeight(40); // Radius of 20 for rounded corners

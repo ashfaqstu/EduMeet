@@ -29,11 +29,10 @@ public class Router {
             root.setClip(rect);
             Scene scene = new Scene(root);
             Stage primaryStage = App.getPrimaryStage();
-            if (!isSet) {
-                primaryStage.initStyle(StageStyle.TRANSPARENT);
-                scene.setFill(Color.TRANSPARENT);
-                isSet = true;
-            }
+
+            scene.setFill(Color.TRANSPARENT);
+
+
 
 
 
@@ -49,14 +48,16 @@ public class Router {
     public static void routToSignUp() {
         FXMLLoader loader = new FXMLLoader(Router.class.getResource("signup.fxml"));
         try {
-//            Rectangle rect= new Rectangle(1280  ,800);
-//            rect.setArcHeight(40);
-//            rect.setArcWidth(40);
+            isSet = true;
+            Rectangle rect= new Rectangle(1280  ,800);
+            rect.setArcHeight(40);
+            rect.setArcWidth(40);
             Parent root = loader.load();
-//            root.setClip(rect);
+            root.setClip(rect);
             Scene scene = new Scene(root);
             Stage primaryStage = App.getPrimaryStage();
             primaryStage.setScene(scene);
+            scene.setFill(Color.TRANSPARENT);
             primaryStage.centerOnScreen();
             primaryStage.show();
         } catch (IOException e) {
@@ -83,12 +84,20 @@ public class Router {
 
         FXMLLoader loader = new FXMLLoader(Router.class.getResource("common.fxml"));
         try {
-
-            Parent root = loader.load();
-            Scene scene = new Scene(root);
+//            isSet = true;
             Stage primaryStage = App.getPrimaryStage();
+            Rectangle rect= new Rectangle(1440,800);
+            rect.setArcHeight(40);
+            rect.setArcWidth(40);
+            Parent root = loader.load();
+
+            root.setClip(rect);
+            Scene scene = new Scene(root);
+
+
             primaryStage.setScene(scene);
             primaryStage.centerOnScreen();
+            scene.setFill(Color.TRANSPARENT);
             primaryStage.show();
         } catch (IOException e) {
             e.printStackTrace();
