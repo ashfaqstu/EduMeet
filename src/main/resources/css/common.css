@@ -51,9 +51,12 @@
     -fx-background-color: rgba(255, 255, 255, 0);
 }
 
-.sidebarcontainer{
-
+.sidebarcontainer-selected {
     -fx-background-color: #6565ca;
+    -fx-background-radius: 50;
+}
+.sidebarcontainer-selected:hover {
+    -fx-background-color: #352a31;
     -fx-background-radius: 50;
 }
 .sidebarcontainer:hover {
