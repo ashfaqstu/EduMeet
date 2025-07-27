@@ -21,6 +21,7 @@ import javafx.util.Duration;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.ResourceBundle;
 
 import com.example.edumeet.models.*;
@@ -50,20 +51,20 @@ public class CommonController implements Initializable {
             throw new RuntimeException(e);
         }
     }
-    @FXML
-    void classroomButtonClick(MouseEvent event) {
-        System.out.println("Classroom button clicked");
-        sidebarBoxSet("classroom");
-
-        FXMLLoader loader = new FXMLLoader();
-        loader.setLocation(getClass().getResource("classroom.fxml"));
-        try {
-            StackPane page=loader.load();
-            layout.setCenter(page);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
+//    @FXML
+//    void classroomButtonClick(MouseEvent event) {
+//        System.out.println("Classroom button clicked");
+//        sidebarBoxSet("classroom");
+//
+//        FXMLLoader loader = new FXMLLoader();
+//        loader.setLocation(getClass().getResource("classroom.fxml"));
+//        try {
+//            StackPane page=loader.load();
+//            layout.setCenter(page);
+//        } catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
+//    }
     @FXML
     void classesButtonClick(MouseEvent event) {
         System.out.println("Classes button clicked");
@@ -215,7 +216,7 @@ public class CommonController implements Initializable {
     }
     //In the sidebar, the box that is currently selected will have a different style class
     public void sidebarBoxSet(String text) {
-        List<HBox> sidebarBoxes = List.of(coursesBox, askBox, chatsBox, classesBox, classroomBox, dashboardBox, scheduleBox, teacherBox, forumBox);
+        List<HBox> sidebarBoxes = List.of(coursesBox, askBox, chatsBox, classesBox, dashboardBox, scheduleBox, teacherBox, forumBox);
         for (HBox box : sidebarBoxes) {
             box.getStyleClass().remove("sidebarcontainer");
         }
@@ -231,12 +232,10 @@ public class CommonController implements Initializable {
         if(text.equals("classes")) {
             classesBox.getStyleClass().add("sidebarcontainer");
         }
-        if(text.equals("classroom")) {
-            classroomBox.getStyleClass().add("sidebarcontainer");
-        }
-        if(text.equals("dashboard")) {
-            dashboardBox.getStyleClass().add("sidebarcontainer");
-        }
+
+//        if(text.equals("dashboard")) {
+//            dashboardBox.getStyleClass().add("sidebarcontainer");
+//        }
         if(text.equals("schedule")) {
             scheduleBox.getStyleClass().add("sidebarcontainer");
         }
@@ -251,7 +250,7 @@ public class CommonController implements Initializable {
 
     // Window Management
     @FXML
-    void closeButtonClick(MouseEvent event) {
+    public void closeButtonClick(MouseEvent event) {
         System.out.println("Close button clicked");
         getPrimaryStage().close();
     }
@@ -374,7 +373,7 @@ public class CommonController implements Initializable {
             askBox.getChildren().add(askButton);
             chatsBox.getChildren().add(chatsButton);
             classesBox.getChildren().add(classesButton);
-            classroomBox.getChildren().add(classroomButton);
+           // classroomBox.getChildren().add(classroomButton);
             dashboardBox.getChildren().add(dashboardButton);
             scheduleBox.getChildren().add(scheduleButton);
             teacherBox.getChildren().add(teacherButton);
@@ -393,7 +392,7 @@ public class CommonController implements Initializable {
             askBox.getChildren().remove(askButton);
             chatsBox.getChildren().remove(chatsButton);
             classesBox.getChildren().remove(classesButton);
-            classroomBox.getChildren().remove(classroomButton);
+           // classroomBox.getChildren().remove(classroomButton);
             dashboardBox.getChildren().remove(dashboardButton);
             scheduleBox.getChildren().remove(scheduleButton);
             teacherBox.getChildren().remove(teacherButton);
@@ -464,6 +463,8 @@ public class CommonController implements Initializable {
         return layout;
     }
 
+       
+
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         try{
@@ -508,7 +509,7 @@ public class CommonController implements Initializable {
         askBox.getChildren().remove(askButton);
         chatsBox.getChildren().remove(chatsButton);
         classesBox.getChildren().remove(classesButton);
-        classroomBox.getChildren().remove(classroomButton);
+       // classroomBox.getChildren().remove(classroomButton);
         dashboardBox.getChildren().remove(dashboardButton);
         scheduleBox.getChildren().remove(scheduleButton);
         teacherBox.getChildren().remove(teacherButton);
@@ -527,6 +528,7 @@ public class CommonController implements Initializable {
 
 
         });
+        timer.setDaemon(true);
         if(!App.allThreads.containsKey("timethread")) {
             App.allThreads.put("timethread", new ArrayList<>());
         }

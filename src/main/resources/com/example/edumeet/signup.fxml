@@ -2,9 +2,17 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.Cursor?>
+<?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.Bloom?>
+<?import javafx.scene.effect.DisplacementMap?>
+<?import javafx.scene.effect.FloatMap?>
+<?import javafx.scene.effect.Light.Distant?>
+<?import javafx.scene.effect.Lighting?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
@@ -12,20 +20,49 @@
 <?import javafx.scene.paint.LinearGradient?>
 <?import javafx.scene.paint.Stop?>
 <?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" stylesheets="@../../../css/Login.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.SignUpController">
    <children>
-      <VBox alignment="CENTER" cache="true" depthTest="DISABLE" fillWidth="false" layoutX="439.0" layoutY="183.0" prefWidth="402.0" scaleShape="false" spacing="10.0">
+      <ImageView fitHeight="799.0" fitWidth="1279.0" layoutX="11.0" layoutY="11.0" opacity="0.58" pickOnBounds="true">
+         <image>
+            <Image url="@../../../images/backgrounddoodle.png" />
+         </image>
+         <effect>
+            <Lighting>
+               <bumpInput>
+                  <DisplacementMap>
+                     <mapData>
+                        <FloatMap />
+                     </mapData>
+                  </DisplacementMap>
+               </bumpInput>
+               <light>
+                  <Light.Distant>
+                     <color>
+                        <Color red="0.8218323588371277" green="0.4366471767425537" blue="0.8421052694320679" />
+                     </color>
+                  </Light.Distant>
+               </light>
+            </Lighting>
+         </effect>
+      </ImageView>
+      <Rectangle fx:id="rectangle1" arcHeight="50.0" arcWidth="50.0" fill="DODGERBLUE" height="610.0" layoutX="433.0" layoutY="49.0" opacity="0.33" stroke="BLACK" strokeType="INSIDE" styleClass="rectangle" width="417.0" />
+      <Rectangle fx:id="rectangle2" arcHeight="50.0" arcWidth="50.0" fill="DODGERBLUE" height="506.0" layoutX="452.0" layoutY="150.0" opacity="0.33" stroke="BLACK" strokeType="INSIDE" styleClass="rectangle" width="386.0" />
+      <VBox alignment="CENTER" cache="true" depthTest="DISABLE" fillWidth="false" layoutX="439.0" layoutY="135.0" prefHeight="529.0" prefWidth="402.0" scaleShape="false" spacing="10.0" style="-fx-border-color: purple; -fx-border-radius: 30;">
          <children>
-            <Label fx:id="Logo" text="Edumeet">
+            <Label fx:id="Logo" text="Edumeet" textFill="#e131dc">
                <font>
                   <Font size="65.0" />
                </font>
+               <effect>
+                  <Bloom threshold="0.1" />
+               </effect>
             </Label>
             <AnchorPane fx:id="errPane" prefHeight="0.0" prefWidth="250.0">
                <children>
-                  <Label fx:id="errMessage" prefHeight="18.0" prefWidth="250.0" text="Label" textFill="RED" />
+                  <Label fx:id="errMessage" prefHeight="18.0" prefWidth="250.0" text="Label" textFill="#a100ff" />
                </children>
             </AnchorPane>
             <TextField fx:id="userNameField" prefHeight="34.0" prefWidth="258.0" promptText="UserName">
@@ -73,10 +110,10 @@
             </HBox>
          </children>
          <padding>
-            <Insets bottom="5.0" right="5.0" top="5.0" />
+            <Insets bottom="5.0" right="5.0" top="25.0" />
          </padding>
       </VBox>
-      <Circle fx:id="connectButton" fill="#f11fff" layoutX="562.0" layoutY="77.0" onMouseClicked="#connectClicked" radius="9.0" strokeType="INSIDE" strokeWidth="0.0">
+      <Circle fx:id="connectButton" fill="#f11fff" layoutX="562.0" layoutY="97.0" radius="9.0" strokeType="INSIDE" strokeWidth="0.0">
          <stroke>
             <LinearGradient endX="1.0" endY="1.0">
                <stops>
@@ -97,6 +134,31 @@
             <Cursor fx:constant="OPEN_HAND" />
          </cursor>
       </Circle>
-      <TextField fx:id="ipAddress" layoutX="575.0" layoutY="64.0" promptText="Server Ip" />
+      <TextField fx:id="ipAddress" layoutX="575.0" layoutY="84.0" promptText="Server Ip" />
+      <Group layoutX="1240.0" layoutY="49.0" onMouseClicked="#closeButtonClick">
+         <children>
+            <Circle fx:id="connectButton1" fill="#b300f4" radius="9.0" strokeType="INSIDE" strokeWidth="0.0">
+               <stroke>
+                  <LinearGradient endX="1.0" endY="1.0">
+                     <stops>
+                        <Stop>
+                           <color>
+                              <Color />
+                           </color>
+                        </Stop>
+                        <Stop offset="1.0">
+                           <color>
+                              <Color red="1.0" green="1.0" blue="1.0" />
+                           </color>
+                        </Stop>
+                     </stops>
+                  </LinearGradient>
+               </stroke>
+               <cursor>
+                  <Cursor fx:constant="OPEN_HAND" />
+               </cursor>
+            </Circle>
+         </children>
+      </Group>
    </children>
 </AnchorPane>

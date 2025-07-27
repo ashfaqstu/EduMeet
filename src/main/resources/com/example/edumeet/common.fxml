@@ -170,20 +170,6 @@
                   </Label>
                </children>
             </HBox>
-            <HBox fx:id="classroomBox" alignment="CENTER" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="44.0" prefWidth="160.0" spacing="10.0">
-               <children>
-                  <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../images/classroom.png" />
-                     </image>
-                  </ImageView>
-                  <Label fx:id="classroomButton" contentDisplay="CENTER" onMouseClicked="#classroomButtonClick" prefHeight="30.0" prefWidth="85.0" styleClass="Sidetext" text="Classroom" textFill="WHITE" HBox.hgrow="ALWAYS">
-                     <font>
-                        <Font name="Arial" size="14.0" />
-                     </font>
-                  </Label>
-               </children>
-            </HBox>
             <HBox fx:id="askBox" alignment="CENTER" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="44.0" prefWidth="160.0" spacing="10.0" stylesheets="@../../../css/common.css">
                <children>
                   <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
