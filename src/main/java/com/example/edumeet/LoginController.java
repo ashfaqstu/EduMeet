@@ -1,5 +1,9 @@
 package com.example.edumeet;
 
+import javafx.animation.Interpolator;
+import javafx.animation.ScaleTransition;
+import javafx.animation.TranslateTransition;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import com.example.edumeet.Router;
@@ -13,7 +17,9 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 import org.json.JSONObject;
 
 
@@ -21,6 +27,8 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.Map;
 import java.util.ResourceBundle;
+
+import static com.example.edumeet.App.getPrimaryStage;
 
 public class LoginController implements Initializable {
     @FXML
@@ -33,7 +41,13 @@ public class LoginController implements Initializable {
     private AnchorPane field;
     @FXML
     private TextField userPassField;
-
+    @FXML
+    private Circle connectButton;
+    @FXML
+    public void closeButtonClick(MouseEvent event) {
+        System.out.println("Close button clicked");
+        getPrimaryStage().close();
+    }
  //Connect
     @FXML
     private TextField ipAddress;
@@ -46,9 +60,9 @@ public class LoginController implements Initializable {
     public void setErrorMessage(String message) {
         g.setText(message);
     }
-    public void requestForgotPass() {
-        System.out.println("requestForgotPass");
-    }
+    //public void requestForgotPass() {
+//        System.out.println("requestForgotPass");
+//    }
     public String getUserName() {
         return userNameField.getText();
     }
@@ -151,6 +165,26 @@ public class LoginController implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
         ipAddress.setText(ServerHandler.getServerIp());
         field.setVisible(false);
+
+
+        Platform.runLater(() -> {
+
+            TranslateTransition transition = new TranslateTransition(Duration.seconds(1.5), connectButton);
+            transition.setFromY(-300);
+            transition.setToY(0);
+            transition.setInterpolator(Interpolator.EASE_IN);
+            transition.play();
+
+
+            ipAddress.setScaleX(0);
+
+            // Adjust pivot: simulate left-anchored scaling
+            ScaleTransition st = new ScaleTransition(Duration.seconds(0.5), ipAddress);
+            st.setFromX(0);
+            st.setToX(1);
+            st.setInterpolator(Interpolator.EASE_OUT);
+            st.play();
+        });
     }
 
 

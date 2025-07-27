@@ -1,0 +1,74 @@
+package com.example.edumeet.handy;
+
+
+import java.util.Scanner;
+
+public class Handy {
+
+    public static boolean isPartialSubsequence(String sub, String full) {
+        int m = sub.length();
+        int n = full.length();
+
+        int[][] dp = new int[m + 1][n + 1];
+
+        // Build LCS DP table
+        for (int i = 1; i <= m; i++) {
+            for (int j = 1; j <= n; j++) {
+                if (sub.charAt(i - 1) == full.charAt(j - 1)) {
+                    dp[i][j] = 1 + dp[i - 1][j - 1];
+                } else {
+                    dp[i][j] = Math.max(dp[i][j - 1], dp[i - 1][j]);
+                }
+            }
+        }
+
+        int score = dp[m][n];
+        System.out.println(score);
+        return score >= m / 2.0;
+    }
+    public static boolean isFuzzyMatch(String search, String full) {
+        search = search.toLowerCase();
+        full = full.toLowerCase();
+
+        int searchLen = search.length();
+        int fullLen = full.length();
+
+        if (searchLen == 0 || fullLen == 0 || searchLen > fullLen)
+            return false;
+
+        double threshold = 0.6; // Set your similarity threshold here
+
+        for (int i = 0; i <= fullLen - searchLen; i++) {
+            String window = full.substring(i, i + searchLen);
+            int dist = levenshtein(search, window);
+            double similarity = 1.0 - (double) dist / searchLen;
+
+            if (similarity >= threshold) return true;
+        }
+
+        return false;
+    }
+
+    private static int levenshtein(String a, String b) {
+        int[][] dp = new int[a.length() + 1][b.length() + 1];
+        for (int i = 0; i <= a.length(); i++) dp[i][0] = i;
+        for (int j = 0; j <= b.length(); j++) dp[0][j] = j;
+
+        for (int i = 1; i <= a.length(); i++) {
+            for (int j = 1; j <= b.length(); j++) {
+                if (a.charAt(i - 1) == b.charAt(j - 1))
+                    dp[i][j] = dp[i - 1][j - 1];
+                else
+                    dp[i][j] = 1 + Math.min(dp[i - 1][j - 1],
+                            Math.min(dp[i][j - 1], dp[i - 1][j]));
+            }
+        }
+
+        return dp[a.length()][b.length()];
+    }
+
+
+
+
+
+}

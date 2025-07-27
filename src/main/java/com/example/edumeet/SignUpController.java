@@ -16,6 +16,8 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
+import static com.example.edumeet.App.getPrimaryStage;
+
 public class SignUpController implements javafx.fxml.Initializable {
     @FXML
     private TextField userNameField;
@@ -33,7 +35,11 @@ public class SignUpController implements javafx.fxml.Initializable {
     private AnchorPane errPane;
     @FXML
     private TextField ipAddress;
-
+    @FXML
+    public void closeButtonClick(MouseEvent event) {
+        System.out.println("Close button clicked");
+        getPrimaryStage().close();
+    }
     public void requestSignUp(ActionEvent event) {
 
         System.out.println("requestSignUp");

@@ -34,13 +34,12 @@ public class App extends Application {
 
     @Override
     public void stop() {
-        // Save all threads to the cache before exiting
+
         allThreads.forEach((key, value) -> {
             value.forEach(thread -> {
-                // Here you can implement the logic to save each thread
-                // For example, you might want to save their state or any other relevant information
+
                 System.out.println("closing thread: " + thread.getName());
-                thread.interrupt(); // Interrupt the thread if needed
+                thread.interrupt();
             });
         });
         System.out.println("Application is closing. All threads saved.");

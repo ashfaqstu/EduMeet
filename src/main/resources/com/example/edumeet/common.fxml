@@ -55,7 +55,7 @@
                               <Glow level="1.0" />
                            </effect>
                         </ImageView>
-                        <TextField fx:id="inputField" focusTraversable="false" onKeyTyped="#inputRealTime" prefHeight="37.0" prefWidth="302.0" promptText="Your commands" styleClass="searchText">
+                        <TextField fx:id="inputField" focusTraversable="false" onKeyPressed="#commandSetter" onKeyTyped="#inputRealTime" prefHeight="37.0" prefWidth="302.0" promptText="Your commands" styleClass="searchText">
                            <font>
                               <Font size="16.0" />
                            </font>
@@ -164,20 +164,6 @@
                      </image>
                   </ImageView>
                   <Label fx:id="classesButton" contentDisplay="CENTER" onMouseClicked="#classesButtonClick" prefHeight="30.0" prefWidth="85.0" styleClass="Sidetext" text="Classes" textFill="WHITE" HBox.hgrow="ALWAYS">
-                     <font>
-                        <Font name="Arial" size="14.0" />
-                     </font>
-                  </Label>
-               </children>
-            </HBox>
-            <HBox fx:id="classroomBox" alignment="CENTER" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="44.0" prefWidth="160.0" spacing="10.0">
-               <children>
-                  <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../images/classroom.png" />
-                     </image>
-                  </ImageView>
-                  <Label fx:id="classroomButton" contentDisplay="CENTER" onMouseClicked="#classroomButtonClick" prefHeight="30.0" prefWidth="85.0" styleClass="Sidetext" text="Classroom" textFill="WHITE" HBox.hgrow="ALWAYS">
                      <font>
                         <Font name="Arial" size="14.0" />
                      </font>

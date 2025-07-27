@@ -31,9 +31,6 @@ module com.example.edumeet {
     exports com.example.edumeet;
     exports com.example.edumeet.models;
 
-    exports com.example.edumeet.schedule;
-    opens com.example.edumeet.schedule to javafx.fxml;
-
     opens com.example.edumeet to javafx.fxml;
     exports com.example.edumeet.conference;
     opens com.example.edumeet.conference to javafx.fxml;
