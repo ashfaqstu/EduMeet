@@ -1,0 +1,39 @@
+
+.root {
+    -fx-background-color: #141014;
+}
+
+.month-label {
+    -fx-font-size: 26px;
+    -fx-text-fill: #BB4EFF;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-padding: 10 0 20 0;
+}
+
+.calendar-grid {
+    -fx-alignment: center;
+}
+
+.day-header {
+    -fx-text-fill: #BB4EFF;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-min-width: 100px;
+    -fx-min-height: 30px;
+}
+
+.day-cell {
+    -fx-background-color: #1C1A22;
+    -fx-border-color: #BB4EFF;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-min-width: 100px;
+    -fx-min-height: 80px;
+    -fx-alignment: center;
+}
+
+.current-day {
+    -fx-background-color: #BB4EFF;
+}

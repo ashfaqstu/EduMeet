@@ -6,6 +6,7 @@ import javafx.concurrent.Worker;
 import javafx.fxml.FXML;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.input.ScrollEvent;
+import javafx.scene.text.Text;
 import javafx.scene.web.WebEngine;
 import javafx.scene.web.WebView;
 
@@ -16,7 +17,7 @@ import java.nio.charset.StandardCharsets;
 
 public class AskResponseController {
 
-    //@FXML private Text    responseText;
+    @FXML private Text responseText;
     @FXML private WebView webView;
 
 
@@ -55,50 +56,58 @@ public class AskResponseController {
 
 
         if (parser == null) {
-            parser   = Parser.builder().build();
+            parser = Parser.builder().build();
             renderer = HtmlRenderer.builder().escapeHtml(true).build();
 
         }
-
-        //responseText.setText(rawText);
-
-
-        String htmlBody = renderer.render(parser.parse(rawText));
-        String htmlPage = TEMPLATE.replace("{{content}}", htmlBody);
+        responseText.setVisible(false);
+        responseText.setManaged(false);
 
 
-        webView.setMinSize(700, 20);
-        webView.setPrefSize(700, 20);
-        String cssUrl = AskResponseController.class.getResource("robot.css").toExternalForm();   // NEW
-        webView.getEngine().setUserStyleSheetLocation(cssUrl);
-        WebEngine engine = webView.getEngine();
-        final boolean[] measured = { false };
-
-        engine.getLoadWorker().stateProperty().addListener((obs, oldS, newS) -> {
-            if (newS == Worker.State.SUCCEEDED && !measured[0]) {
-                measured[0] = true;
-                Platform.runLater(() -> {
-
-                    Object hObj = engine.executeScript(
-                            "document.documentElement.scrollHeight");
-                    double pageHeight = (hObj instanceof Number n)
-                            ? n.doubleValue()
-                            : 20;
+        try {
+            String htmlBody = renderer.render(parser.parse(rawText));
+            String htmlPage = TEMPLATE.replace("{{content}}", htmlBody);
 
 
-                    engine.loadContent("<html></html>");
+            webView.setMinSize(700, 20);
+            webView.setPrefSize(700, 20);
+            String cssUrl = AskResponseController.class.getResource("robot.css").toExternalForm();   // NEW
+            webView.getEngine().setUserStyleSheetLocation(cssUrl);
+            WebEngine engine = webView.getEngine();
+            final boolean[] measured = {false};
+
+            engine.getLoadWorker().stateProperty().addListener((obs, oldS, newS) -> {
+                if (newS == Worker.State.SUCCEEDED && !measured[0]) {
+                    measured[0] = true;
+                    Platform.runLater(() -> {
+
+                        Object hObj = engine.executeScript(
+                                "document.documentElement.scrollHeight");
+                        double pageHeight = (hObj instanceof Number n)
+                                ? n.doubleValue()
+                                : 20;
 
 
-                    webView.setMinHeight(pageHeight);
-                    webView.setPrefHeight(pageHeight);
+                        engine.loadContent("<html></html>");
 
-                    Platform.runLater(
-                            () -> engine.loadContent(htmlPage, "text/html"));
-                });
-            }
-        });
 
-        /* 1st load */
-        Platform.runLater(() -> engine.loadContent(htmlPage, "text/html"));
+                        webView.setMinHeight(pageHeight);
+                        webView.setPrefHeight(pageHeight);
+
+                        Platform.runLater(
+                                () -> engine.loadContent(htmlPage, "text/html"));
+                    });
+                }
+            });
+
+            /* 1st load */
+            Platform.runLater(() -> engine.loadContent(htmlPage, "text/html"));
+
+
+        } catch (Exception e) {
+            responseText.setText(rawText);
+            responseText.setVisible(true);
+            responseText.setManaged(false);
+        }
     }
 }

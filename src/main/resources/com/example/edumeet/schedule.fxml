@@ -1,15 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.control.*?>
+
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
 
-<VBox fx:controller="com.example.edumeet.schedule.ScheduleController" xmlns:fx="http://javafx.com/fxml" spacing="20" padding="20">
-
-    <!-- Month Label (Shows current month and year) -->
-    <Label fx:id="monthLabel" style="-fx-font-size: 24px; -fx-text-fill: white; -fx-font-weight: bold; -fx-alignment: center;"/>
-
-    <!-- Calendar Grid -->
-    <GridPane fx:id="calendarGrid" hgap="10" vgap="10" style="-fx-background-color: #141014; -fx-border-color: #BB4EFF; -fx-border-width: 2;" />
-
+<VBox style="-fx-background-color: #191417FF;" stylesheets="@../../../css/schedule.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.schedule.ScheduleController">
+    <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
+    <Label fx:id="monthLabel" styleClass="month-label" />
+    <GridPane fx:id="calendarGrid" hgap="8" styleClass="calendar-grid" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="14.28" />
+            <ColumnConstraints percentWidth="14.28" />
+            <ColumnConstraints percentWidth="14.28" />
+            <ColumnConstraints percentWidth="14.28" />
+            <ColumnConstraints percentWidth="14.28" />
+            <ColumnConstraints percentWidth="14.28" />
+            <ColumnConstraints percentWidth="14.28" />
+        </columnConstraints>
+    </GridPane>
 </VBox>

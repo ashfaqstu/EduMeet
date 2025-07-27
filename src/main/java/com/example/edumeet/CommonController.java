@@ -1,6 +1,7 @@
 package com.example.edumeet;
 import com.example.edumeet.models.Course;
 
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -121,6 +122,15 @@ public class CommonController implements Initializable {
     void scheduleButtonClick(MouseEvent event) {
         System.out.println("Schedule button clicked");
         sidebarBoxSet("schedule");
+
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("schedule.fxml"));
+        try {
+            VBox page = loader.load();
+
+            layout.setCenter(page);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
     @FXML
     void teacherButtonClick(MouseEvent event) {
