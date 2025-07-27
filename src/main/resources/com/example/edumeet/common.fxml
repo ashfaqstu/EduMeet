@@ -142,14 +142,14 @@
    <left>
       <VBox fx:id="sideBar" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseEntered="#sideBarEnter" onMouseExited="#sideBarExit" prefWidth="192.0" spacing="8.0" styleClass="sidebar" stylesheets="@../../../css/common.css" BorderPane.alignment="CENTER">
          <children>
-            <HBox id="\\\\" fx:id="dashboardBox" alignment="CENTER" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="44.0" prefWidth="160.0" spacing="10.0">
+            <HBox id="\\\\" fx:id="ideBox" alignment="CENTER" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="44.0" prefWidth="160.0" spacing="10.0">
                <children>
                   <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../../../images/dash.png" />
                      </image>
                   </ImageView>
-                  <Label fx:id="dashboardButton" contentDisplay="CENTER" onMouseClicked="#dashboardButtonClick" prefHeight="30.0" prefWidth="85.0" styleClass="Sidetext" text="Lavender" textFill="WHITE" HBox.hgrow="ALWAYS">
+                  <Label fx:id="ideButton" contentDisplay="CENTER" onMouseClicked="#ideButtonClicked" prefHeight="30.0" prefWidth="85.0" styleClass="Sidetext" text="Lavender" textFill="WHITE" HBox.hgrow="ALWAYS">
                      <font>
                         <Font name="Arial" size="14.0" />
                      </font>
@@ -212,20 +212,6 @@
                   </Label>
                </children>
             </HBox>
-            <HBox fx:id="chatsBox" alignment="CENTER" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="44.0" prefWidth="160.0" spacing="10.0">
-               <children>
-                  <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../images/ct.png" />
-                     </image>
-                  </ImageView>
-                  <Label fx:id="chatsButton" contentDisplay="CENTER" onMouseClicked="#chatsButtonClick" prefHeight="30.0" prefWidth="85.0" styleClass="Sidetext" text="Chats" textFill="WHITE" HBox.hgrow="ALWAYS">
-                     <font>
-                        <Font name="Arial" size="14.0" />
-                     </font>
-                  </Label>
-               </children>
-            </HBox>
             <HBox fx:id="forumBox" alignment="CENTER" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="44.0" prefWidth="160.0" spacing="10.0">
                <children>
                   <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
@@ -244,7 +230,7 @@
                <children>
                   <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../images/ct.png" />
+                        <Image url="@../../../images/admin.png" />
                      </image>
                   </ImageView>
                   <Label fx:id="teacherButton" contentDisplay="CENTER" onMouseClicked="#teacherButtonClick" prefHeight="30.0" prefWidth="85.0" styleClass="Sidetext" text="Teacher" textFill="WHITE" HBox.hgrow="ALWAYS">

@@ -1,5 +1,6 @@
 package com.example.edumeet;
 
+import java.awt.*;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -80,8 +81,9 @@ public class ClassesLiveClassController implements Initializable {
             stage.setTitle("Students's Classroom");
             stage.setResizable(false);
             FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("classRoomStudent.fxml"));
-            
+
             Parent root = fxmlLoader.load();
+            Rectangle rectangle = new Rectangle();
             Scene scene = new Scene(root);
             StudentUIController controller= fxmlLoader.getController();
             controller.init(liveClass);

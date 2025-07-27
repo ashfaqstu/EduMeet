@@ -1,43 +1,80 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.effect.Reflection?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: black;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.conference.TeacherUIController">
+<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="584.0" prefWidth="940.0" style="-fx-background-color: #200020;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.conference.TeacherUIController">
    <children>
-      <VBox alignment="CENTER" spacing="10.0">
+      <ImageView fitHeight="598.0" fitWidth="939.0" pickOnBounds="true">
+         <image>
+            <Image url="@../../../images/conference_back.png" />
+         </image>
+      </ImageView>
+      <ImageView blendMode="MULTIPLY" fitHeight="598.0" fitWidth="939.0" opacity="0.12" pickOnBounds="true">
+         <image>
+            <Image url="@../../../images/floww.gif" />
+         </image>
+      </ImageView>
+      <VBox alignment="CENTER" prefHeight="561.0" prefWidth="940.0" StackPane.alignment="CENTER">
          <children>
-            <ImageView fx:id="videoPanel" fitHeight="136.0" fitWidth="255.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../../../images/backgrounddoodle.png" />
-               </image>
-               <VBox.margin>
-                  <Insets top="15.0" />
-               </VBox.margin>
-            </ImageView>
-            <ImageView fx:id="screenPanel" fitHeight="134.0" fitWidth="267.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../../../images/backgrounddoodle.png" />
-               </image>
-            </ImageView>
-            <HBox alignment="CENTER" prefHeight="291.0" prefWidth="600.0" spacing="20.0">
+            <HBox alignment="CENTER" spacing="10.0">
                <children>
-                  <ToggleButton fx:id="audioButton" mnemonicParsing="false" onAction="#onClickAudio" text="Audio" />
-                  <ToggleButton fx:id="videoButton" mnemonicParsing="false" onAction="#onClickVideo" text="Video" />
-                  <ToggleButton fx:id="screenButton" mnemonicParsing="false" onAction="#onClickScreen" text="Screen" />
+                  <ImageView fx:id="videoPanel" fitHeight="294.0" fitWidth="446.0" pickOnBounds="true">
+                     <image>
+                        <Image url="@../../../images/placeholder.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fx:id="screenPanel" fitHeight="292.0" fitWidth="441.0" pickOnBounds="true">
+                     <image>
+                        <Image url="@../../../images/placeholder.png" />
+                     </image>
+                  </ImageView>
                </children>
             </HBox>
-            <Button mnemonicParsing="false" onAction="#leaveAction" style="-fx-background-color: red;" text="Leave" />
+            <HBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="112.0" prefWidth="969.0" spacing="20.0">
+               <children>
+                  <ToggleButton fx:id="audioButton" mnemonicParsing="false" onAction="#onClickAudio" opacity="0.81" style="-fx-background-color: #df1ab8; -fx-text-fill: black; -fx-background-radius: 10;" text="Audio" textFill="#230022">
+                     <font>
+                        <Font name="Arial Rounded MT Bold" size="20.0" />
+                     </font>
+                     <effect>
+                        <Reflection bottomOpacity="0.04" fraction="1.0" topOffset="10.0" topOpacity="0.09" />
+                     </effect>
+                  </ToggleButton>
+                  <ToggleButton fx:id="videoButton" mnemonicParsing="false" onAction="#onClickVideo" opacity="0.81" style="-fx-background-color: #6f08ec; -fx-background-radius: 10;" text="Video" textFill="#230022">
+                     <font>
+                        <Font name="Arial Rounded MT Bold" size="20.0" />
+                     </font>
+                     <effect>
+                        <Reflection bottomOpacity="0.04" fraction="1.0" topOffset="10.0" topOpacity="0.09" />
+                     </effect>
+                  </ToggleButton>
+                  <ToggleButton fx:id="screenButton" mnemonicParsing="false" onAction="#onClickScreen" opacity="0.81" style="-fx-background-color: #6f08ec; -fx-background-radius: 10;" text="Screen" textFill="#230022">
+                     <font>
+                        <Font name="Arial Rounded MT Bold" size="20.0" />
+                     </font>
+                     <effect>
+                        <Reflection bottomOpacity="0.04" fraction="1.0" topOffset="10.0" topOpacity="0.09" />
+                     </effect>
+                  </ToggleButton>
+                  <Button mnemonicParsing="false" onAction="#leaveAction" opacity="0.81" style="-fx-background-color: #ff9999; -fx-background-radius: 10;" text="Leave" textFill="#230022">
+                     <font>
+                        <Font name="Arial Rounded MT Bold" size="20.0" />
+                     </font>
+                     <effect>
+                        <Reflection bottomOpacity="0.04" fraction="1.0" topOffset="10.0" topOpacity="0.09" />
+                     </effect>
+                  </Button>
+               </children>
+            </HBox>
          </children>
-         <padding>
-            <Insets bottom="20.0" />
-         </padding>
       </VBox>
    </children>
 </StackPane>

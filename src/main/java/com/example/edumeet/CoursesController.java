@@ -18,6 +18,7 @@ import java.util.List;
 import java.util.ResourceBundle;
 
 import com.example.edumeet.models.*;
+import javafx.scene.shape.Rectangle;
 
 public class CoursesController implements Initializable, CoursesEventHandler {
     // Lessons Management
@@ -198,7 +199,8 @@ public class CoursesController implements Initializable, CoursesEventHandler {
         }
     }
 
-
+    @FXML
+    private ImageView banner;
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         //stylize
@@ -206,7 +208,10 @@ public class CoursesController implements Initializable, CoursesEventHandler {
 
         Image gifImage= new Image(App.class.getResourceAsStream("/images/roundGif.gif"));
         animatedBackground.setImage(gifImage);
-
+        Rectangle rectangle = new Rectangle( banner.getFitWidth(), banner.getFitHeight());
+        rectangle.setArcWidth(20);
+        rectangle.setArcHeight(20);
+        banner.setClip(rectangle);
         String sessionId = SessionTracker.getSessionId();
         System.out.println(sessionId);
         // if (sessionId == null) {

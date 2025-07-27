@@ -33,12 +33,14 @@
          <children>
             <VBox maxWidth="1.7976931348623157E308" prefHeight="188.0" prefWidth="1248.0" spacing="30.0">
                <children>
-                  <Label text="Recently Accessed Item" textFill="#bd27e5">
-                     <font>
-                        <Font name="System Bold" size="16.0" />
-                     </font>
-                  </Label>
-                  <HBox maxHeight="-Infinity" minHeight="-Infinity" prefHeight="68.0" prefWidth="1128.0" />
+                  <HBox maxHeight="-Infinity" minHeight="-Infinity" prefHeight="68.0" prefWidth="1128.0">
+                     <children>
+                        <ImageView fx:id="banner" fitHeight="115.0" fitWidth="321.0" pickOnBounds="true">
+                           <image>
+                              <Image url="@../../../images/banner1.gif" />
+                           </image>
+                        </ImageView>
+                     </children></HBox>
                </children>
                <padding>
                   <Insets bottom="37.0" left="60.0" right="60.0" top="50.0" />

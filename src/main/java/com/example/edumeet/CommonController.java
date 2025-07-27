@@ -10,6 +10,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.TextField;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
@@ -21,7 +22,6 @@ import javafx.util.Duration;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.ResourceBundle;
 
 import com.example.edumeet.models.*;
@@ -103,18 +103,18 @@ public class CommonController implements Initializable {
     }
 
     @FXML
-    void dashboardButtonClick(MouseEvent event) {
+    void ideButtonClicked(MouseEvent event) {
 //        FXMLLoader loader = new FXMLLoader(getClass().getResource("ide_layout.fxml"));
 //        Scene scene = new Scene(loader.load());
 //        primaryStage.setScene(scene);
 //        primaryStage.setTitle("Retro CRT IDE");
 //        primaryStage.show();
 
-        System.out.println("Dashboard button clicked");
+        System.out.println("ide button clicked");
 
         FXMLLoader loader = new FXMLLoader();
         loader.setLocation(getClass().getResource("ide_layout.fxml"));
-        sidebarBoxSet("dashboard");
+        sidebarBoxSet("ide");
         try {
             BorderPane page=loader.load();
             layout.setCenter(page);
@@ -198,7 +198,7 @@ public class CommonController implements Initializable {
     @FXML
     private HBox coursesBox;
     @FXML
-    private HBox dashboardBox;
+    private HBox ideBox;
     @FXML
     private HBox scheduleBox;
     @FXML
@@ -216,9 +216,10 @@ public class CommonController implements Initializable {
     }
     //In the sidebar, the box that is currently selected will have a different style class
     public void sidebarBoxSet(String text) {
-        List<HBox> sidebarBoxes = List.of(coursesBox, askBox, chatsBox, classesBox, dashboardBox, scheduleBox, teacherBox, forumBox);
+        List<HBox> sidebarBoxes = List.of(coursesBox, askBox, classesBox, ideBox, scheduleBox, teacherBox, forumBox);
         for (HBox box : sidebarBoxes) {
             box.getStyleClass().remove("sidebarcontainer");
+
         }
         if(text.equals("courses")) {
             coursesBox.getStyleClass().add("sidebarcontainer");
@@ -233,9 +234,9 @@ public class CommonController implements Initializable {
             classesBox.getStyleClass().add("sidebarcontainer");
         }
 
-//        if(text.equals("dashboard")) {
-//            dashboardBox.getStyleClass().add("sidebarcontainer");
-//        }
+        if(text.equals("ide")) {
+            ideBox.getStyleClass().add("sidebarcontainer");
+        }
         if(text.equals("schedule")) {
             scheduleBox.getStyleClass().add("sidebarcontainer");
         }
@@ -245,6 +246,7 @@ public class CommonController implements Initializable {
         if(text.equals("forum")) {
             forumBox.getStyleClass().add("sidebarcontainer");
         }
+
 
     }
 
@@ -304,11 +306,12 @@ public class CommonController implements Initializable {
         }
     }
 
-
+    @FXML
+    private ImageView banner;
     @FXML
     Label askButton;
-    @FXML
-    Label chatsButton;
+//    @FXML
+//    Label chatsButton;
     @FXML
     Label classesButton;
     @FXML
@@ -316,7 +319,7 @@ public class CommonController implements Initializable {
     @FXML
     Label coursesButton;
     @FXML
-    Label dashboardButton;
+    Label ideButton;
     @FXML
     Label scheduleButton;
     @FXML
@@ -367,14 +370,14 @@ public class CommonController implements Initializable {
     void sideBarEnter(MouseEvent event) {
         animateWidth(sideBar, sideBar.getPrefWidth(), 192);
 
-        // Add buttons only if not already added (to prevent duplicates)
+
         if (!coursesBox.getChildren().contains(coursesButton)) {
             coursesBox.getChildren().add(coursesButton);
             askBox.getChildren().add(askButton);
-            chatsBox.getChildren().add(chatsButton);
+           // chatsBox.getChildren().add(chatsButton);
             classesBox.getChildren().add(classesButton);
            // classroomBox.getChildren().add(classroomButton);
-            dashboardBox.getChildren().add(dashboardButton);
+            ideBox.getChildren().add(ideButton);
             scheduleBox.getChildren().add(scheduleButton);
             teacherBox.getChildren().add(teacherButton);
             forumBox.getChildren().add(forumButton);
@@ -390,10 +393,10 @@ public class CommonController implements Initializable {
         pause.setOnFinished(e -> {
             coursesBox.getChildren().remove(coursesButton);
             askBox.getChildren().remove(askButton);
-            chatsBox.getChildren().remove(chatsButton);
+            //chatsBox.getChildren().remove(chatsButton);
             classesBox.getChildren().remove(classesButton);
            // classroomBox.getChildren().remove(classroomButton);
-            dashboardBox.getChildren().remove(dashboardButton);
+            ideBox.getChildren().remove(ideButton);
             scheduleBox.getChildren().remove(scheduleButton);
             teacherBox.getChildren().remove(teacherButton);
             forumBox.getChildren().remove(forumButton);
@@ -503,14 +506,20 @@ public class CommonController implements Initializable {
             throw new RuntimeException(e);
         }
 
+
+
+
+
+
+
         //setting the default sidebar box
         sideBar.setPrefWidth(57);
         coursesBox.getChildren().remove(coursesButton);
         askBox.getChildren().remove(askButton);
-        chatsBox.getChildren().remove(chatsButton);
+        //chatsBox.getChildren().remove(chatsButton);
         classesBox.getChildren().remove(classesButton);
        // classroomBox.getChildren().remove(classroomButton);
-        dashboardBox.getChildren().remove(dashboardButton);
+        ideBox.getChildren().remove(ideButton);
         scheduleBox.getChildren().remove(scheduleButton);
         teacherBox.getChildren().remove(teacherButton);
         forumBox.getChildren().remove(forumButton);

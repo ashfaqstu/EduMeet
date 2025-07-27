@@ -11,6 +11,10 @@
     -fx-text-fill: #b922c7;
     -fx-font-weight: bold;
 }
+.Sidetext{
+    -fx-text-fill: #ffffff;
+    -fx-font-style: arial;
+}
 
 .tool-bar{
     -fx-background-color: #1b191a;
@@ -48,6 +52,7 @@
 }
 
 .sidebarcontainer{
+
     -fx-background-color: #6565ca;
     -fx-background-radius: 50;
 }

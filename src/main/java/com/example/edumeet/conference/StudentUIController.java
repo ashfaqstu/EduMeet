@@ -17,6 +17,7 @@ import javafx.stage.Stage;
 import javax.sound.sampled.*;
 
 
+import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.*;
 import java.net.Socket;
@@ -49,6 +50,7 @@ public class StudentUIController {
         int videoPort = liveClass.getTeacherVideoPort();
         int screenPort = liveClass.getTeacherScreenPort();
         String teacherIp = liveClass.getTeacherIp();
+        Rectangle rectangle = new Rectangle((int) screenPanel.getFitWidth(), (int) screenPanel.getFitHeight());
         
 
         try {
@@ -277,6 +279,7 @@ public class StudentUIController {
         Platform.runLater(() -> {
             Image defaultImage = new Image(getClass().getResource("/images/backgrounddoodle.png").toExternalForm());
             view.setImage(defaultImage);
+
         });
     }
 

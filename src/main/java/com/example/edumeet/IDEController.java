@@ -15,6 +15,8 @@ import org.fife.ui.rsyntaxtextarea.Theme;
 import javax.swing.*;
 import java.awt.*;
 import java.io.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class IDEController {
 
@@ -44,6 +46,7 @@ public class IDEController {
         editor.setFont(new java.awt.Font("Monospaced", java.awt.Font.PLAIN, 18));
         editor.setBackground(Color.BLACK);
 
+
         try (InputStream in = RSyntaxTextArea.class
                 .getResourceAsStream("/org/fife/ui/rsyntaxtextarea/themes/monokai.xml")) {
             Theme theme = Theme.load(in);    // parses the XML
@@ -67,6 +70,7 @@ public class IDEController {
     // Create Swing content (RSyntaxTextArea) and embed it in SwingNode
     private void createSwingContent(SwingNode swingNode) {
         JPanel panel = new JPanel();
+
         panel.add(editor);
 
         panel.setLayout(new BorderLayout());
@@ -122,7 +126,6 @@ public class IDEController {
         }
     }
 
-    // Prompt the user to choose a location to save the file
     private void saveFileAs() {
         FileChooser fileChooser = new FileChooser();
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Java Files", "*.java"));
@@ -137,19 +140,21 @@ public class IDEController {
     // Handle the "Run" button: compile and run the code
     private void runCode() {
         try {
-
             outputConsole.setText("");
+
+            // If the current file is not saved, create a temporary file with the public class name
             if (currentFile == null) {
-                saveFileAs();
-                if (currentFile == null) {
-                    return;
+                File tempFile = createTemporaryFileWithClassName();
+                if (tempFile == null) {
+                    return; // If temporary file creation fails, exit
                 }
+                currentFile = tempFile;  // Set the current file to the temporary file
             }
 
-
+            // Save the current file (if not already saved)
             saveFile();
 
-
+            // Compile the file (whether temporary or saved)
             Process compileProcess = new ProcessBuilder("javac", currentFile.getAbsolutePath()).start();
             BufferedReader reader = new BufferedReader(new InputStreamReader(compileProcess.getErrorStream()));
             String line;
@@ -159,20 +164,18 @@ public class IDEController {
             }
 
             int compileResult = compileProcess.waitFor();
-
-
             if (compileResult != 0) {
                 outputConsole.setText("Compilation Error:\n" + errorOutput.toString());
                 return;
             }
 
-            // Get the class name (no .java extension)
+            // Get the class name (without the .java extension)
             String className = currentFile.getName().replace(".java", "");
 
-            // Ensure the current directory is the classpath when running the program
+            // Run the compiled class
             Process runProcess = new ProcessBuilder("java", "-cp", currentFile.getParent(), className).start();
 
-            // Read and capture the output of the executed program (from both standard output and error)
+            // Capture the output of the execution (standard output and error)
             BufferedReader runReader = new BufferedReader(new InputStreamReader(runProcess.getInputStream()));
             BufferedReader errorReader = new BufferedReader(new InputStreamReader(runProcess.getErrorStream()));
             StringBuilder output = new StringBuilder();
@@ -183,12 +186,12 @@ public class IDEController {
                 output.append(line).append("\n");
             }
 
-            // Reading error output if there's any
+            // Reading error output
             while ((line = errorReader.readLine()) != null) {
                 errorOutputRun.append(line).append("\n");
             }
 
-            // Display the output of the program or errors
+            // Display the output or errors
             if (errorOutputRun.length() > 0) {
                 outputConsole.setText("Error during execution:\n" + errorOutputRun.toString());
             } else {
@@ -198,6 +201,52 @@ public class IDEController {
         } catch (IOException | InterruptedException e) {
             showError("An error occurred: " + e.getMessage());
         }
+    }
+
+    // Method to create a temporary file with the name of the public class
+    private File createTemporaryFileWithClassName() {
+        try {
+            // Get the content of the editor
+            String code = editor.getText();
+
+            // Use regex to extract the public class name from the code
+            String className = extractPublicClassName(code);
+            if (className == null) {
+                showError("No public class found in the code.");
+                return null;
+            }
+
+            // Create a temporary file with the public class name
+            File tempFile = new File(System.getProperty("java.io.tmpdir"), className + ".java");
+
+            // Write the content of the editor to the temporary file
+            try (BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
+                writer.write(code);  // Write the current code to the file
+            }
+
+            // Return the temporary file
+            return tempFile;
+
+        } catch (IOException e) {
+            showError("Error creating temporary file: " + e.getMessage());
+            return null;
+        }
+    }
+
+    // Method to extract the public class name from the code
+    private String extractPublicClassName(String code) {
+        // Use regex to find the public class declaration
+        String regex = "\\bpublic\\s+class\\s+([A-Za-z0-9_]+)\\b";
+        Pattern pattern = Pattern.compile(regex);
+        Matcher matcher = pattern.matcher(code);
+
+        // If a public class name is found, return it
+        if (matcher.find()) {
+            return matcher.group(1);  // The first captured group is the class name
+        }
+
+        // If no public class is found, return null
+        return null;
     }
 
 
