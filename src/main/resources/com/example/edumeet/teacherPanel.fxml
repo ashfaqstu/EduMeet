@@ -19,10 +19,6 @@
                <font>
                   <Font size="15.0" />
                </font></Button>
-            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="26.0" styleClass="purple-elements" text="Class Manager" textAlignment="CENTER">
-               <font>
-                  <Font size="15.0" />
-               </font></Button>
             <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onMouseClicked="#enrollRequestsButtonClick" prefHeight="26.0" styleClass="purple-elements" text="Enroll Requests" textAlignment="CENTER">
                <font>
                   <Font size="15.0" />
