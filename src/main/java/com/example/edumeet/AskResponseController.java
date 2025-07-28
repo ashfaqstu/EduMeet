@@ -107,7 +107,8 @@ public class AskResponseController {
         } catch (Exception e) {
             responseText.setText(rawText);
             responseText.setVisible(true);
-            responseText.setManaged(false);
+            responseText.setManaged(true);
+            System.out.println("jj");
         }
     }
 }

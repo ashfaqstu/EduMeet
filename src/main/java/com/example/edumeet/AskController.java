@@ -194,7 +194,7 @@ public class AskController implements Initializable, AskHandling {
 void promptedBoxInsert(String Text) throws IOException {
         FXMLLoader promptLoader = new FXMLLoader(getClass().getResource("prompt.fxml"));
         VBox node = promptLoader.load();
-        addToResponseList("convo "+Text);
+        addToResponseList("\nconvo "+Text);
         AskPromptController controller = promptLoader.getController();
         controller.setPromptedText(Text);
         responseBox.getChildren().add(node);

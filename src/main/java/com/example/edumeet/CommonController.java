@@ -421,10 +421,9 @@ public class CommonController implements Initializable {
 
 
     //MatrixDisplay
-    @FXML private TextField inputField;  // The text field to accept user input
+    @FXML private TextField inputField;
     public static CommonMatrixDisplay commonMatrixDisplay;
-    @FXML private HBox matrixDisplay; // The rectangle representing the dot matrix display
-
+    @FXML private HBox matrixDisplay;
     private void handleTextInput(String text) {
         commonMatrixDisplay.updateBannerText(text);  // Send the text to DotMatrixDinoController for display
         
