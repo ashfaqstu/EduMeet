@@ -14,6 +14,7 @@ import java.util.Map;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
+import org.lwjgl.system.CallbackI.S;
 
 import com.example.edumeet.models.*;
 
@@ -1107,6 +1108,62 @@ public class ServerHandler {
         
     }
 
+
+    public static List<ScheduledClass> getScheduledClassesOfThisMonth(String sessionId) throws UnauthorizedAccessException, RuntimeException, CouldNotConnectToServer {
+        JSONObject response = sendRequest("getScheduledClassesOfThisMonth", sessionId);
+        if (!response.optString("status").equals("ok")) {
+            if (response.optString("message").equals("Unauthorized"))
+                throw new UnauthorizedAccessException("Unauthorized access");
+            else
+                throw new RuntimeException("Failed to get scheduled classes of this month: " + response.optString("message"));
+        }
+        JSONObject dataJson = response.optJSONObject("data");
+        JSONArray scheduledClassesJsonArray = dataJson.optJSONArray("scheduledClasses");
+        List<ScheduledClass> scheduledClasses = new ArrayList<>();
+        for (Object obj : scheduledClassesJsonArray) {
+            JSONObject classJson = (JSONObject) obj;
+            ScheduledClass scheduledClass = new ScheduledClass(classJson.optString("classId"));
+            scheduledClass.setClassName(classJson.optString("className"));
+            scheduledClass.setClassId(classJson.optString("classId"));
+            scheduledClass.setScheduledFor(LocalDateTime.parse(classJson.optString("scheduledFor")));
+            scheduledClasses.add(scheduledClass);
+        }
+        return scheduledClasses;
+    }
+
+
+    public static List<ExamScript> getScheduledExamsOfThisMonth(String sessionId) throws UnauthorizedAccessException, RuntimeException, CouldNotConnectToServer {
+        JSONObject response = sendRequest("getScheduledExamsOfThisMonth", sessionId);
+        if (!response.optString("status").equals("ok")) {
+            if (response.optString("message").equals("Unauthorized"))
+                throw new UnauthorizedAccessException("Unauthorized access");
+            else
+                throw new RuntimeException("Failed to get scheduled exams of this month: " + response.optString("message"));
+        }
+        JSONObject dataJson = response.optJSONObject("data");
+        JSONArray examScriptsJsonArray = dataJson.optJSONArray("scheduledExams");
+        List<ExamScript> examScripts = new ArrayList<>();
+        for (Object obj : examScriptsJsonArray) {
+            JSONObject examScriptJson = (JSONObject) obj;
+            ExamScript examScript = new ExamScript(examScriptJson.optString("examScriptId"));
+            examScript.setTopicName(examScriptJson.optString("topicName"));
+            examScript.setScheduledFor(LocalDateTime.parse(examScriptJson.optString("scheduledFor")));
+            examScripts.add(examScript);
+        }
+        return examScripts;
+    }
+
+
+    public static void changeUserRole(String sessionId, String userId, String newRole) throws UnauthorizedAccessException, RuntimeException, CouldNotConnectToServer {
+        Map<String, Object> data = Map.of("targetUserId", userId, "newRole", newRole);
+        JSONObject response = sendRequest("changeUserRole", sessionId, data);
+        if (!response.optString("status").equals("ok")) {
+            if (response.optString("message").equals("Unauthorized"))
+                throw new UnauthorizedAccessException("Unauthorized access");
+            else
+                throw new RuntimeException("Failed to change user role: " + response.optString("message"));
+        }
+    }
 }
 
 

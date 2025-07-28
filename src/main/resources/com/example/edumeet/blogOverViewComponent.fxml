@@ -1,22 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.URL?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox prefHeight="95.0" styleClass="overview" stylesheets="@../../../css/forum.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox prefHeight="110.0" styleClass="overview" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <Pane style="-fx-background-color: transparent; -fx-background-radius: 30;" VBox.vgrow="ALWAYS">
+      <Pane prefWidth="210.0" style="-fx-background-color: transparent; -fx-background-radius: 30;" styleClass="layout-container" VBox.vgrow="ALWAYS">
          <children>
-            <Label fx:id="blogTitle" layoutX="60.0" layoutY="9.0" text="Title" textFill="#b072b0">
+            <Label fx:id="blogTitle" layoutX="58.0" layoutY="13.0" text="Title" textFill="#e6bfff">
                <font>
-                  <Font name="System Bold" size="30.0" />
+                  <Font name="System Bold" size="32.0" />
                </font>
             </Label>
-            <Label fx:id="blogCreatedBy" layoutX="131.0" layoutY="46.0" text="Creator's name" textFill="#881fc4" />
-            <Label layoutX="64.0" layoutY="45.0" text="Created by" textFill="#881fc4" />
-            <Label fx:id="blogCreatedAt" layoutX="64.0" layoutY="63.0" text="Created At" textFill="#881fc4">
+            <Label fx:id="blogCreatedBy" layoutX="127.0" layoutY="56.0" text="Creator's name" textFill="#b028ff" />
+            <Label layoutX="60.0" layoutY="55.0" text="Created by" textFill="#b028ff" />
+            <Label fx:id="blogCreatedAt" layoutX="60.0" layoutY="74.0" text="Created At" textFill="#b028ff">
                <font>
                   <Font name="System Italic" size="12.0" />
                </font>
@@ -24,4 +25,8 @@
          </children>
       </Pane>
    </children>
+   <stylesheets>
+      <URL value="@../../../css/forum.css" />
+      <URL value="@../../../css/newforum.css" />
+   </stylesheets>
 </VBox>

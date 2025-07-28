@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.TextArea?>
@@ -15,8 +16,16 @@
             <TextField disable="true" editable="false" minHeight="0.0" minWidth="300.0" prefHeight="0.0" prefWidth="300.0" promptText="Write your comment" styleClass="textFill" visible="false" />
             <HBox spacing="5.0">
                <children>
-                  <Button fx:id="blogCommentSendButton" mnemonicParsing="false" styleClass="panelButton" text="Send" />
-                  <Button fx:id="blogCommentCancelButton" mnemonicParsing="false" styleClass="panelButton" text="Cancel" />
+                  <Button fx:id="blogCommentSendButton" mnemonicParsing="false" text="Send">
+                     <styleClass>
+                        <String fx:value="panelButton" />
+                        <String fx:value="purple-elements" />
+                     </styleClass></Button>
+                  <Button fx:id="blogCommentCancelButton" mnemonicParsing="false" text="Cancel">
+                     <styleClass>
+                        <String fx:value="panelButton" />
+                        <String fx:value="light-purple-elements" />
+                     </styleClass></Button>
                </children>
             </HBox>
          </children>

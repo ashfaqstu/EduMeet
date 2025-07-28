@@ -6,7 +6,7 @@
 }
 
 .panelButton:hover{
-    -fx-background-color: rgb(76, 76, 152);
+    -fx-background-color: #E3C2F8;
     -fx-background-radius: 60;
     -fx-effect: dropshadow(gaussian, #000000, 10, 0.1, 0, 2);
     -fx-text-fill: #191417;
@@ -98,4 +98,28 @@
 
     -fx-border-width: 1px;
     -fx-effect: dropshadow(gaussian, #000000, 10, 0.1, 0, 2);
+}
+
+
+
+
+.purple-elements{
+    -fx-background-color: #A041DB;
+    -fx-background-radius: 20;
+    -fx-text-fill: #FFFFFF;
+    -fx-effect: dropshadow(gaussian, black, 7, 0.05, 1, 1);
+    
+}
+.light-purple-elements{
+    -fx-background-color: #E3C2F8;
+    -fx-background-radius: 20;
+    -fx-text-fill: #000000;
+    -fx-effect: dropshadow(gaussian, black, 7, 0.05, 1, 1);
+}
+
+
+.label-text{
+    -fx-text-fill: #E3C2F8;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
 }

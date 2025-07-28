@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
+<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
@@ -12,17 +15,33 @@
    <children>
       <StackPane fx:id="panelStackPane" maxHeight="1.7976931348623157E308" style="-fx-background-color: black;" VBox.vgrow="ALWAYS">
          <children>
-            <VBox fx:id="mainVbox" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" stylesheets="@../../../css/forum.css">
+            <VBox fx:id="mainVbox" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity">
                <children>
-                  <Pane prefHeight="74.0" prefWidth="600.0" styleClass="upPanel">
+                  <HBox styleClass="upPanel">
                      <children>
-                        <Label alignment="CENTER" layoutX="47.0" layoutY="15.0" onMouseClicked="#createBlogButtonClicked" prefHeight="42.0" prefWidth="131.0" styleClass="panelButton" text="Create Blog" textAlignment="CENTER">
+                        <Label text="Forum" textFill="#e2ccff">
+                           <font>
+                              <Font size="30.0" />
+                           </font>
+                        </Label>
+                        <Pane prefWidth="200.0" HBox.hgrow="ALWAYS" />
+                        <Label alignment="CENTER" onMouseClicked="#createBlogButtonClicked" prefHeight="42.0" prefWidth="131.0" text="Create Blog" textAlignment="CENTER">
                            <font>
                               <Font name="Arial Bold" size="16.0" />
                            </font>
+                           <styleClass>
+                              <String fx:value="panelButton" />
+                              <String fx:value="purple-elements" />
+                           </styleClass>
                         </Label>
                      </children>
-                  </Pane>
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                     <padding>
+                        <Insets bottom="10.0" left="15.0" right="15.0" top="10.0" />
+                     </padding>
+                  </HBox>
                   <ScrollPane fitToWidth="true" hbarPolicy="NEVER" maxHeight="650.0" maxWidth="1.7976931348623157E308" vbarPolicy="NEVER">
                      <content>
                         <VBox maxHeight="1.7976931348623157E308" prefWidth="578.0">
@@ -49,6 +68,10 @@
                      </VBox.margin>
                   </ScrollPane>
                </children>
+               <stylesheets>
+                  <URL value="@../../../css/forum.css" />
+                  <URL value="@../../../css/newforum.css" />
+               </stylesheets>
             </VBox>
          </children>
       </StackPane>
