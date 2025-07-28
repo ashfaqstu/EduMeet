@@ -101,7 +101,6 @@
                               </ImageView>
                               <MenuButton mnemonicParsing="false" prefHeight="42.0" prefWidth="49.0" style="-fx-background-color: transparent;" textFill="WHITE">
                                 <items>
-                                  <MenuItem mnemonicParsing="false" text="Profile" />
                                   <MenuItem fx:id="logoutButton" mnemonicParsing="false" onAction="#logoutButtonClick" text="Logout" />
                                 </items>
                                  <StackPane.margin>

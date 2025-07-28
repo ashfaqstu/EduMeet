@@ -74,3 +74,26 @@
     -fx-shape: "";
     -fx-background-insets: 0;   
 }
+
+.context-menu {
+    -fx-background-color: #241c2d; 
+}
+
+.context-menu .menu-item {
+    -fx-background-color: #241c2d;
+    -fx-font-size: 15px;
+    -fx-padding: 8 16;
+}
+
+.context-menu .menu-item .label {
+    -fx-text-fill: #ffffff; 
+}
+
+.context-menu .menu-item:hover {
+    -fx-background-color: #352a31; /* Hover background */
+    -fx-font-weight: bold;
+}
+
+.context-menu .menu-item:hover .label {
+    -fx-text-fill: #b922c7; /* Hover text color (purple) */
+}

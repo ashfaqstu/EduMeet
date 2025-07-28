@@ -15,16 +15,16 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="618.0" prefWidth="1389.0" style="-fx-background-color: black;" stylesheets="@../../../css/ide.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.IDEController">
+<BorderPane prefHeight="618.0" prefWidth="1389.0" style="-fx-background-color: black;" stylesheets="@../../../css/ide.css" stylesheets="@../../../css/ide.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.IDEController">
     <!-- Top Menu Bar -->
     <top>
-        <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-background-color: #222222; -fx-padding: 10; -fx-background-radius: 10 10 0 0;">
-            <MenuBar style="-fx-background-color: #333333;">
-                <Menu style="-fx-text-fill: #FF00FF; -fx-font-size: 14px; -fx-font-style: century;" text="File">
-                    <MenuItem fx:id="newItem" style="-fx-text-fill: black; -fx-font-style: century;" text="New File" />
-                    <MenuItem fx:id="openItem" style="-fx-text-fill: black;" text="Open File" />
-                    <MenuItem fx:id="saveItem" style="-fx-text-fill: black;" text="Save File" />
-                    <MenuItem fx:id="openFolderItem" style="-fx-text-fill: black;" text="Open Folder" />
+        <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-background-color: #222222; -fx-padding: 10;">
+            <MenuBar>
+                <Menu style="-fx-text-fill: #FF00FF; -fx-font-size: 14px;" text="File">
+                    <MenuItem fx:id="newItem" style="-fx-text-fill: #FF00FF;" text="New File" />
+                    <MenuItem fx:id="openItem" style="-fx-text-fill: #FF00FF;" text="Open File" />
+                    <MenuItem fx:id="saveItem" style="-fx-text-fill: #FF00FF;" text="Save File" />
+                    <MenuItem fx:id="openFolderItem" style="-fx-text-fill: #FF00FF;" text="Open Folder" />
                 </Menu>
             </MenuBar>
             <Button fx:id="runButton" minWidth="80" style="-fx-background-color: #FF00FF; -fx-text-fill: black;" text="Run">

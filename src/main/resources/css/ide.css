@@ -121,3 +121,51 @@
     -fx-text-fill: #dddddd;
 }
 
+
+
+
+
+
+.menu-bar {
+    -fx-background-color: #352a31;
+}
+.menu-bar:hover {
+    -fx-effect: dropshadow(gaussian, #ffcc00, 15, 0.3, 0, 0);
+}
+.menu-button .label {
+    -fx-text-fill: #ffffff;
+    -fx-font-family: 'Monospaced';
+}
+.menu-button {
+    -fx-background-color: #352a31;
+    -fx-text-fill: #ffffff;
+    -fx-font-family: 'Monospaced';
+
+}
+.menu {
+    -fx-background-color: #333333;
+    -fx-text-fill: #ffffff;
+    -fx-font-family: 'Monospaced';
+}
+
+.menu-bar .menu:hover {
+    -fx-text-fill: #b922c7;
+
+}
+
+.context-menu {
+    -fx-background-color: #241c2d;
+}
+
+.menu-item {
+    -fx-background-color: transparent;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 15px;
+    -fx-padding: 8 16;
+}
+
+.menu-item:focused, .menu-item:hover {
+    -fx-background-color: #352a31;
+    -fx-text-fill: #b922c7;
+    -fx-font-weight: bold;
+}
