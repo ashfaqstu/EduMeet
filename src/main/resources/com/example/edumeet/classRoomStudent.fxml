@@ -90,5 +90,23 @@
             </HBox>
          </children>
       </VBox>
+      <Polygon fx:id="multiButton1" onMouseDragged="#multiDragged" onMousePressed="#multiPressed" points="-220.58773803710938, -59.99997329711914, -31.19192886352539, -40.00002670288086, 0.0, -60.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0">
+         <fill>
+            <LinearGradient endX="0.4090909307653253" endY="0.7310606141885122" startX="1.0">
+               <stops>
+                  <Stop>
+                     <color>
+                        <Color red="0.09614919126033783" green="0.05460000038146973" blue="0.25999999046325684" />
+                     </color>
+                  </Stop>
+                  <Stop offset="1.0">
+                     <color>
+                        <Color red="0.530526340007782" blue="0.5684210658073425" />
+                     </color>
+                  </Stop>
+               </stops>
+            </LinearGradient>
+         </fill>
+      </Polygon>
    </children>
 </StackPane>
