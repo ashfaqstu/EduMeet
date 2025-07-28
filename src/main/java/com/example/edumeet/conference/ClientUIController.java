@@ -28,12 +28,7 @@ public class ClientUIController {
             BufferedInputStream bis = new BufferedInputStream(socket.getInputStream());
             in = new DataInputStream(bis);
             out = new DataOutputStream(socket.getOutputStream());
-            // Use try-with-resources for the socket and streams if possible
-            // However, since 'in' and 'out' are used in other threads and class methods,
-            // you cannot use try-with-resources directly here without refactoring.
-            // If you want to use try-with-resources, you would need to refactor the code
-            // so that all usage of 'in', 'out', and 'socket' are within the try block's scope.
-            // For now, ensure you close them in closeResources().
+            
 
             // new Thread(new VideoSender(out)).start();
             new Thread(new AudioSender(out)).start();
@@ -49,12 +44,10 @@ public class ClientUIController {
         }
     }
 
-    // Add a method to close resources when done
     public void closeResources() {
         try {
             if (in != null) in.close();
             if (out != null) out.close();
-            // If you keep a reference to the socket, close it here as well
         } catch (IOException e) {
             e.printStackTrace();
         }

@@ -66,7 +66,6 @@ public class StreamRouter {
 
 
             if (!clientId.equals(senderId)|| type.equals("SCREEN")|| type.equals("VIDEO") || type.equals("VIDEO_STOP") || type.equals("SCREEN_STOP")) { // Always send audio to all clients
-                // Uncomment this if you want to log the broadcast
 //            if (!clientId.equals(senderId)) {
                // System.out.println(clientId + ": " + type);
                 try {

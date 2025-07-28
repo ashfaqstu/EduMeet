@@ -52,13 +52,10 @@ public class ScreenSender implements Runnable {
 
 
                 
-                // 2. Scale down if needed
                 BufferedImage scaledImage = scaleImage(screenshot);
                 
-                // 3. Compress with better quality control
                 byte[] imageBytes = compressImage(scaledImage);
                 
-                // 4. Send data
                 
                 // ByteArrayOutputStream baos = new ByteArrayOutputStream();
                 // ImageIO.write(screenshot, "jpg", baos);
@@ -70,12 +67,10 @@ public class ScreenSender implements Runnable {
                     out.flush();
                 }
                 
-                // 5. Control frame rate
                 Thread.sleep(FRAME_DELAY);
             }
 
             try {
-                // Send VIDEO_STOP signal to all clients
                 System.out.println("Stopping screen sender");
                 synchronized (out) {
                     out.writeUTF("SCREEN_STOP");
@@ -88,9 +83,8 @@ public class ScreenSender implements Runnable {
 
             
         } catch (InterruptedException e) {
-            // Expected when stopping the thread
             try {
-                // Send VIDEO_STOP signal to all clients
+
                 System.out.println("Stopping screen sender");
                 synchronized (out) {
                     out.writeUTF("SCREEN_STOP");
@@ -111,7 +105,6 @@ public class ScreenSender implements Runnable {
         int originalWidth = original.getWidth();
         int originalHeight = original.getHeight();
         
-        // If image is already small enough, don't scale
 
         
         // Calculate new dimensions maintaining aspect ratio
