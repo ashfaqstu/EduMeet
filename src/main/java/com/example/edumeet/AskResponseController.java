@@ -55,16 +55,18 @@ public class AskResponseController {
     public void setPromptedText(String rawText) {
 
 
-        if (parser == null) {
-            parser = Parser.builder().build();
-            renderer = HtmlRenderer.builder().escapeHtml(true).build();
 
-        }
         responseText.setVisible(false);
         responseText.setManaged(false);
 
-
+        int x=1;
         try {
+            //if (x==1 )throw new Exception();
+            if (parser == null) {
+                parser = Parser.builder().build();
+                renderer = HtmlRenderer.builder().escapeHtml(true).build();
+
+            }
             String htmlBody = renderer.render(parser.parse(rawText));
             String htmlPage = TEMPLATE.replace("{{content}}", htmlBody);
 
@@ -106,8 +108,11 @@ public class AskResponseController {
 
         } catch (Exception e) {
             responseText.setText(rawText);
+            responseText.setStyle("-fx-text-fill: #e39eec;");
             responseText.setVisible(true);
             responseText.setManaged(true);
+            webView.setVisible(false);
+            webView.setManaged(false);
             System.out.println("jj");
         }
     }
