@@ -13,11 +13,11 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane style="-fx-background-color: black;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.IDEController">
+<BorderPane style="-fx-background-color: black;" stylesheets="@../../../css/ide.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.IDEController">
     <!-- Top Menu Bar -->
     <top>
         <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-background-color: #222222; -fx-padding: 10;">
-            <MenuBar style="-fx-background-color: #333333;">
+            <MenuBar>
                 <Menu style="-fx-text-fill: #FF00FF; -fx-font-size: 14px;" text="File">
                     <MenuItem fx:id="newItem" style="-fx-text-fill: #FF00FF;" text="New File" />
                     <MenuItem fx:id="openItem" style="-fx-text-fill: #FF00FF;" text="Open File" />
