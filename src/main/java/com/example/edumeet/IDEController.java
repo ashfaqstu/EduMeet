@@ -46,14 +46,13 @@ public class IDEController {
     private Map<Tab, File> tabFiles = new HashMap<>();
     private boolean isOutputConsoleVisible = true;
 
-    private String currentFileName = null; // Store the file name and extension when new file is created
-    private File currentFolder = null; // Store the folder selected by the user
+    private String currentFileName = null;
+    private File currentFolder = null;
 
-    // Initialize the editor with syntax highlighting and code folding
     @FXML
     public void initialize() {
 
-        // Set up action handlers for menu items
+
         newItem.setOnAction(e -> createNewFile());
         openItem.setOnAction(e -> openFile());
         saveItem.setOnAction(e -> saveFile());
@@ -76,11 +75,11 @@ public class IDEController {
             }
         });
 
-        // When a file is clicked in the TreeView, open it in a new tab
+
         fileTreeView.setOnMouseClicked(event -> openFileFromTreeView(event));
     }
     private void createNewFile() {
-        // Prompt the user to enter the file name with extension (e.g., file.java)
+
         TextInputDialog fileNameDialog = new TextInputDialog();
         fileNameDialog.setTitle("Create New File");
         fileNameDialog.setHeaderText("Enter file name with extension (e.g., file.java)");
@@ -92,22 +91,22 @@ public class IDEController {
                 return;
             }
 
-            // Store the file name for later use when running the code
+
             currentFileName = fileName;
 
-            // Create a new tab and editor for the new file
+
             Tab newTab = new Tab(fileName);
             RSyntaxTextArea editor = createEditor();
             editorTabs.put(newTab, editor);
 
-            // Add the editor to the tab content
+            newTab.setStyle("-fx-background-color: #2b2b2b; -fx-text-fill: #ffffff;");
             SwingNode swingNode = new SwingNode();
             createSwingContent(swingNode, editor);
             newTab.setContent(swingNode);
             tabPane.getTabs().add(newTab);
-            tabFiles.put(newTab, null); // No file initially for the new tab
+            tabFiles.put(newTab, null);
 
-            // Make the new tab the active tab
+
             tabPane.getSelectionModel().select(newTab);
         });
     }
@@ -117,19 +116,19 @@ public class IDEController {
         File file = fileChooser.showOpenDialog(null);
 
         if (file != null) {
-            // Create a new tab for the opened file
+
             Tab newTab = new Tab(file.getName());
             RSyntaxTextArea editor = createEditor();
             editorTabs.put(newTab, editor);
 
-            // Add the editor to the tab content
+
             SwingNode swingNode = new SwingNode();
             createSwingContent(swingNode, editor);
             newTab.setContent(swingNode);
             tabPane.getTabs().add(newTab);
             tabFiles.put(newTab, file);
 
-            // Load the file content into the editor
+
             try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
                 editor.setText("");
                 String line;
@@ -140,12 +139,12 @@ public class IDEController {
                 showError("Error reading file: " + ex.getMessage());
             }
 
-            // Make the new tab the active tab
+
             tabPane.getSelectionModel().select(newTab);
         }
     }
 
-    // Allow the user to open a folder
+
     private void openFolder() {
         DirectoryChooser directoryChooser = new DirectoryChooser();
         File folder = directoryChooser.showDialog(null);
@@ -156,12 +155,12 @@ public class IDEController {
         }
     }
 
-    // Populate the TreeView with files and folders inside the selected folder
+
     private void populateTreeView(File folder) {
         TreeItem<String> rootItem = new TreeItem<>(folder.getName(), new ImageView(new Image("file:icons/folder-icon.png")));
         rootItem.setExpanded(true);
 
-        // Traverse the folder and add its contents to the TreeView
+
         try {
             Files.walk(folder.toPath(), 1).forEach(path -> {
                 if (Files.isDirectory(path)) {
@@ -251,7 +250,7 @@ public class IDEController {
         swingNode.setContent(scrollPane);
     }
 
-    // Save file functionality
+
     private void saveFile() {
         Tab selectedTab = tabPane.getSelectionModel().getSelectedItem();
         File file = tabFiles.get(selectedTab);
@@ -294,7 +293,7 @@ public class IDEController {
                 }
             }
 
-            // Detect file extension and run respective commands
+
             String fileName = file.getName().toLowerCase();
             String extension = fileName.substring(fileName.lastIndexOf(".") + 1);
 
@@ -302,14 +301,14 @@ public class IDEController {
             Process runProcess = null;
 
             if (extension.equals("java")) {
-                // Extract the name of the public class
+
                 String className = extractJavaClassName(file);
                 if (className == null) {
                     outputConsole.setText("Error: No public class found in the Java file.");
                     return;
                 }
 
-                // Compile the Java file using the class name
+
                 compileProcess = new ProcessBuilder("javac", file.getAbsolutePath()).start();
                 int compileResult = compileProcess.waitFor();
                 if (compileResult != 0) {
@@ -368,9 +367,19 @@ public class IDEController {
         } catch (IOException | InterruptedException e) {
             showError("An error occurred: " + e.getMessage());
         }
+        finally{
+            if (tempFile != null && tempFile.exists()) {
+                boolean deleted = tempFile.delete();
+                if (deleted) {
+                    System.out.println("Temporary file deleted.");
+                } else {
+                    System.out.println("Failed to delete temporary file.");
+                }
+            }
+        }
     }
 
-    // Extract the public class name from a Java file
+
     private String extractJavaClassName(File file) {
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             String line;
@@ -401,10 +410,10 @@ public class IDEController {
     }
 
 
-    // Create a temporary file
+    private File tempFile;
+
     private File createTemporaryFile(String fileName) {
-        // Create a temporary file with the name provided by the user
-        File tempFile = new File(System.getProperty("java.io.tmpdir"), fileName);
+        tempFile = new File(System.getProperty("java.io.tmpdir"), fileName);
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
             writer.write(editorTabs.get(tabPane.getSelectionModel().getSelectedItem()).getText());
         } catch (IOException e) {
@@ -413,7 +422,7 @@ public class IDEController {
         return tempFile;
     }
     @FXML private VBox outputVBox;
-    // Toggle output console visibility
+
     private void toggleOutputConsole() {
         if (isOutputConsoleVisible) {
             outputConsole.setVisible(false);

@@ -203,19 +203,19 @@ public class CoursesController implements Initializable, CoursesEventHandler {
 
     @FXML
     private ImageView banner;
-    @FXML
-    private WebView shootingStarAnimation;
+//    @FXML
+//    private WebView shootingStarAnimation;
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         //stylize
 
-        WebEngine engine = shootingStarAnimation.getEngine();
-        URL url = getClass().getResource("/shooting_star.html"); // make sure it's in resources
-        if (url != null) {
-            engine.load(url.toExternalForm());
-        } else {
-            System.out.println("HTML file not found!");
-        }
+//        WebEngine engine = shootingStarAnimation.getEngine();
+//        URL url = getClass().getResource("/shooting_star.html"); // make sure it's in resources
+//        if (url != null) {
+//            engine.load(url.toExternalForm());
+//        } else {
+//            System.out.println("HTML file not found!");
+//        }
 
 
         allCoursesButton.setStyle(" -fx-text-fill: #635673");
