@@ -187,7 +187,7 @@ public class StudentUIController {
         }
         Stage stage = (Stage) audioButton.getScene().getWindow();
         if (stage != null) {
-            stage.close(); 
+            stage.close();
         }
     }
     @FXML
