@@ -12,7 +12,7 @@ import javafx.application.Platform;
 import java.util.*;
 
 public class CommonMatrixDisplay {
-
+    public static String currentPage="courses";
     private static final int CANVAS_W = 200;
     private static final int CANVAS_H = 66;
     private static final int DOT_SIZE = 5; // px
@@ -35,33 +35,33 @@ public class CommonMatrixDisplay {
     private Canvas  canvas;
 
     @FXML
-    private TextField inputField;  // Reference to the TextField for live input
+    private TextField inputField;
 
     private static final String[] CUTE_EMOTICONS = {
-            "(^_^)", "(•‿•)", "(｡♥‿♥｡)", "(°◡°♡)", "(¬‿¬)"
+            "a", "b", "c", "d", "e"
     };
 
     private static final Map<Character, boolean[][]> FONT = new HashMap<>();
-    private String currentMode = "IDLE"; // Can be "IDLE", "TEXT"
+    private String currentMode = "IDLE";
 
     private long lastTypingTime = System.currentTimeMillis();
-    private static final long IDLE_TIME_LIMIT = 5000; // 5 seconds idle time
+    private static final long IDLE_TIME_LIMIT = 5000;
 
-    private Thread displayThread; // Background thread for handling display
+    private Thread displayThread;
 
-    // Define custom emoticons using 5x7 pixel grid
+
     private static final Map<String, boolean[][]> EMOTICONS = new HashMap<>();
 
     public CommonMatrixDisplay() {
         this.canvas = new Canvas(CANVAS_W, CANVAS_H);
-        buildFont();  // Build the font when DotMatrixDinoController is created
-        buildEmoticons();  // Define the custom emoticons
+        buildFont();
+        buildEmoticons();
         initialize();
     }
 
     @FXML
     public void initialize() {
-        // Apply rounded corners to the canvas
+
         setRoundedCanvas();
 
         // Add listener to inputField to capture live text changes
@@ -78,20 +78,20 @@ public class CommonMatrixDisplay {
     // Apply rounded corners to the canvas
     private void setRoundedCanvas() {
         Rectangle clip = new Rectangle(0, 0, CANVAS_W, CANVAS_H);
-        clip.setArcWidth(40);  // Radius of 20 for rounded corners
-        clip.setArcHeight(40); // Radius of 20 for rounded corners
-        canvas.setClip(clip);  // Set the canvas clip
+        clip.setArcWidth(40);
+        clip.setArcHeight(40);
+        canvas.setClip(clip);
     }
 
-    // Method to update the banner text externally from the common controller
+
     public void updateBannerText(String text) {
         lastTypingTime= System.currentTimeMillis();
-        currentMode = "TEXT"; // Switch to TEXT mode when text is updated
+        currentMode = "TEXT";
         bannerText.set(text);
         showTextBanner(text);
     }
 
-    // Show the current emoticon on the display in idle mode
+
     private void switchToEmoticon() {
         if ("IDLE".equals(currentMode)) return;
 
@@ -99,27 +99,29 @@ public class CommonMatrixDisplay {
         showEmoticon();
     }
 
-    // Show the current emoticon on the display in idle mode
+
     private void showEmoticon() {
         if (!"IDLE".equals(currentMode)) return;
 
         emoticonIndex = (emoticonIndex + 1) % CUTE_EMOTICONS.length;
-        String emoticon = CUTE_EMOTICONS[emoticonIndex];
 
-        // Update the canvas from the background thread using Platform.runLater()
+        String emoticon = CUTE_EMOTICONS[emoticonIndex];
+       // System.out.println("Emoticon " + emoticon + " displayed");
+
         Platform.runLater(() -> {
             GraphicsContext g = canvas.getGraphicsContext2D();
             g.setFill(BG);
             g.fillRect(0, 0, CANVAS_W, CANVAS_H);
 
-            // Display the custom emoticon using 5x7 grid
+
             displayCustomEmoticon(g, emoticon);
         });
     }
 
-    // Directly display the custom emoticon using the 5x7 matrix
+
     private void displayCustomEmoticon(GraphicsContext g, String emoticon) {
-        boolean[][] glyph = EMOTICONS.getOrDefault(emoticon, EMOTICONS.get("(•‿•)"));  // Default emoticon
+
+        boolean[][] glyph = EMOTICONS.getOrDefault(emoticon, EMOTICONS.get("a"));
 
         int startX = (CANVAS_W - glyph[0].length * (DOT_SIZE + GAP)) / 2;
         int startY = (CANVAS_H - (glyph.length * (DOT_SIZE + GAP) - GAP)) / 2;
@@ -130,13 +132,13 @@ public class CommonMatrixDisplay {
                 if (glyph[r][c]) {
                     double cx = startX + c * (DOT_SIZE + GAP);
                     double cy = startY + r * (DOT_SIZE + GAP);
-                    g.fillOval(cx, cy, DOT_SIZE, DOT_SIZE);  // Draw the pixel
+                    g.fillOval(cx, cy, DOT_SIZE, DOT_SIZE);
                 }
             }
         }
     }
 
-    // Show the banner with text in TEXT mode
+
     private void showTextBanner(String text) {
         GraphicsContext g = canvas.getGraphicsContext2D();
         g.setFill(BG);
@@ -150,13 +152,13 @@ public class CommonMatrixDisplay {
         g.setFill(DOT_ON);
         int glyphIdx = 0;
         for (char ch : text.toCharArray()) {
-            boolean[][] glyph = FONT.getOrDefault(ch, FONT.get(' '));  // Default to space if character is not found
+            boolean[][] glyph = FONT.getOrDefault(ch, FONT.get(' '));
             for (int r = 0; r < GLYPH_H; r++) {
                 for (int c = 0; c < GLYPH_W; c++) {
                     if (glyph[r][c]) {
                         double cx = startX + (glyphIdx * GLYPH_W + c) * (DOT_SIZE + GAP);
                         double cy = startY + r * (DOT_SIZE + GAP);
-                        g.fillOval(cx, cy, DOT_SIZE, DOT_SIZE);  // Draw the pixel
+                        g.fillOval(cx, cy, DOT_SIZE, DOT_SIZE);
                     }
                 }
             }
@@ -164,49 +166,47 @@ public class CommonMatrixDisplay {
         }
     }
 
-    // Show the banner with emoticons or text
     private void showBanner(String text) {
         GraphicsContext g = canvas.getGraphicsContext2D();
         g.setFill(BG);
-        g.fillRect(0, 0, CANVAS_W, CANVAS_H);  // Clear canvas
+        g.fillRect(0, 0, CANVAS_W, CANVAS_H);
 
         if (currentMode.equals("TEXT")) {
-            showTextBanner(text);  // Render the text
+            showTextBanner(text);
         } else if (currentMode.equals("IDLE")) {
-            showEmoticon();  // Only show emoticon in IDLE mode
+            showEmoticon();
         }
     }
 
-    // Start the animation and emoticon display in a separate thread
+
     private void startTextAndEmoticonThread() {
         displayThread = new Thread(() -> {
             while (true) {
-                // If no typing activity for 5 seconds, switch to emoticon
+
                 if (System.currentTimeMillis() - lastTypingTime > IDLE_TIME_LIMIT) {
                     switchToEmoticon();
                 }
 
-                // Continuously update the canvas (for both text and emoticon modes)
+
                 if ("TEXT".equals(currentMode)) {
                     String currentText = bannerText.get();
-                      // Reset idle timer on text update
                     Platform.runLater(() -> showTextBanner(currentText));
                 } else if ("IDLE".equals(currentMode)) {
                     showEmoticon();
                 }
 
                 try {
-                    Thread.sleep(100);  // Update the display every 100 ms
+                    Thread.sleep(100);
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
             }
         });
-        displayThread.setDaemon(true);  // Daemon thread so it doesn't block the application shutdown
+        displayThread.setDaemon(true);
         displayThread.start();
     }
 
-    // Build the font for the 5x7 dot matrix
+
     private void buildFont() {
         put('A', "01110 10001 10001 11111 10001 10001 10001");
         put('B', "11110 10001 11110 10001 10001 10001 11110");
@@ -301,7 +301,7 @@ public class CommonMatrixDisplay {
         put('w', "00000 00000 10001 10001 10101 10101 01010");
         put('x', "00000 00000 10001 01010 00100 01010 10001");
         put('y', "00000 00000 10001 10001 01111 00001 01110");
-        put('z', "00000 00000 11111 00010 00100 01000 11111");        // Add the rest of the characters...
+        put('z', "00000 00000 11111 00010 00100 01000 11111");
     }
 
     private static void put(char c, String pattern) {
@@ -313,9 +313,9 @@ public class CommonMatrixDisplay {
         FONT.put(c, m);
     }
 
-    // Build the custom emoticons
+
     private void buildEmoticons() {
-        putEmoticon("(^_^)", new boolean[][] {
+        putEmoticon("a", new boolean[][] {
 
                         {false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false},
                         {false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false},
@@ -331,16 +331,47 @@ public class CommonMatrixDisplay {
 
         });
 
-        putEmoticon("(•‿•)", new boolean[][] {
-                {false, false, true, true, true, true, true, false, false},
-                {false, true, false, false, true, false, false, true, false},
-                {true, false, true, false, false, false, true, false, true},
-                {true, false, true, true, true, true, true, false, true},
-                {true, false, false, false, false, false, false, false, true},
-                {false, true, true, true, true, true, true, true, false},
-                {false, false, true, false, true, false, false, false, false},
-                {false, false, false, false, false, false, false, false, false}
+        putEmoticon("b", new boolean[][] {
+                {false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false},
+                {false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false},
+                {false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false},
+                {false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false},
+                {false, false, false, false, false, false, false, false, false, false, false, true, true, false, false, false, false, false, false, false, true, true, false, false, false, false, false, false, false, false, false, false, false},
+                {false, false, false, false, false, false, false, false, false, false, false, true, false, true, false, false, false, false, false, true, false, true, false, false, false, false, false, false, false, false, false, false, false},
+                {false, false, false, false, false, false, false, false, false, false, false, true, false, true, true, false, false, false, true, true, false, true, false, false, false, false, false, false, false, false, false, false, false},
+                {false, false, false, false, false, false, false, false, false, false, false, true, false, false, false, true, false, true, false, false, false, true, false, false, false, false, false, false, false, false, false, false, false},
+                {false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, false, false, false, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false},
+                {false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false},
+                {false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false},
         });
+        putEmoticon("c", new boolean[][]
+                {
+                        {false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false},
+                        {false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false},
+                        {false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false},
+                        {false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false},
+                        {false, false, false, false, false, false, false, false, false, false, false, true, true, false, false, false, false, false, false, false, true, true, false, false, false, false, false, false, false, false, false, false, false},
+                        {false, false, false, false, false, false, false, false, false, false, false, true, false, true, false, false, false, false, false, true, false, true, false, false, false, false, false, false, false, false, false, false, false},
+                        {false, false, false, false, false, false, false, false, false, false, false, true, false, false, true, false, false, false, true, false, false, true, false, false, false, false, false, false, false, false, false, false, false},
+                        {false, false, false, false, false, false, false, false, false, false, false, true, false, false, true, true, false, true, false, false, true, true, false, false, false, false, false, false, false, false, false, false, false},
+                        {false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, false, false, false, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false},
+                        {false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false},
+                        {false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false},
+                }
+
+
+        );
+
+//        putEmoticon("(•‿•)", new boolean[][] {
+//                {false, false, true, true, true, true, true, false, false},
+//                {false, true, false, false, true, false, false, true, false},
+//                {true, false, true, false, false, false, true, false, true},
+//                {true, false, true, true, true, true, true, false, true},
+//                {true, false, false, false, false, false, false, false, true},
+//                {false, true, true, true, true, true, true, true, false},
+//                {false, false, true, false, true, false, false, false, false},
+//                {false, false, false, false, false, false, false, false, false}
+//        });
 
         // Add more custom emoticons...
     }

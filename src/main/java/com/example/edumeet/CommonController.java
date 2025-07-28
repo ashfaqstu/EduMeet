@@ -40,8 +40,10 @@ public class CommonController implements Initializable {
     }
     @FXML
     void askButtonClick(MouseEvent event) throws IOException {
+
         System.out.println("Ask button clicked");
         sidebarBoxSet("ask");
+        CommonMatrixDisplay.currentPage="ask";
         FXMLLoader loader = new FXMLLoader();
         loader.setLocation(getClass().getResource("ask.fxml"));
         try {
@@ -69,7 +71,7 @@ public class CommonController implements Initializable {
     void classesButtonClick(MouseEvent event) {
         System.out.println("Classes button clicked");
         sidebarBoxSet("classes");
-
+        CommonMatrixDisplay.currentPage="classes";
         FXMLLoader loader = new FXMLLoader();
         loader.setLocation(getClass().getResource("classes.fxml"));
         try {
@@ -88,6 +90,7 @@ public class CommonController implements Initializable {
     void coursesButtonClick(MouseEvent event) {
         System.out.println("Courses button clicked");
         sidebarBoxSet("courses");
+        CommonMatrixDisplay.currentPage="courses";
 
         FXMLLoader loader = new FXMLLoader();
         loader.setLocation(getClass().getResource("courses.fxml"));
@@ -111,7 +114,7 @@ public class CommonController implements Initializable {
 //        primaryStage.show();
 
         System.out.println("ide button clicked");
-
+        CommonMatrixDisplay.currentPage="ide";
         FXMLLoader loader = new FXMLLoader();
         loader.setLocation(getClass().getResource("ide_layout.fxml"));
         sidebarBoxSet("ide");
@@ -127,7 +130,7 @@ public class CommonController implements Initializable {
     void scheduleButtonClick(MouseEvent event) {
         System.out.println("Schedule button clicked");
         sidebarBoxSet("schedule");
-
+        CommonMatrixDisplay.currentPage="schedule";
         FXMLLoader loader = new FXMLLoader(getClass().getResource("schedule.fxml"));
         try {
             VBox page = loader.load();
@@ -152,6 +155,7 @@ public class CommonController implements Initializable {
     }
     @FXML
     void forumButtonClick(MouseEvent event) {
+        CommonMatrixDisplay.currentPage="forum";
         System.out.println("forum button clicked");
         getLayout().setCenter(getForumPanel());
         sidebarBoxSet("forum");
@@ -172,7 +176,7 @@ public class CommonController implements Initializable {
         try {
             Pane page=loader.load();
             ForumPanelController forumPanelController = loader.getController();
-            forumPanelController.setCommonController(this); // Set the common controller reference
+            forumPanelController.setCommonController(this);
             return page;
         } catch (IOException e) {
             throw new RuntimeException(e);
