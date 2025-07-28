@@ -111,61 +111,61 @@ public class ServerHandler {
     //     }
     // }
 
-    private static String serverIp = null;
+    private static String serverIp = "localhost";
     public static void setServerIp(String ipAddress){
         ServerHandler.serverIp = ipAddress;
-        try {
-            File variableFile = new File("src/main/java/com/example/edumeet/variables.json");
-            org.json.JSONObject jsonObject;
-            if (variableFile.exists()) {
-                try (java.io.FileReader reader = new java.io.FileReader(variableFile)) {
-                    char[] buffer = new char[(int) variableFile.length()];
-                    reader.read(buffer);
-                    String jsonString = new String(buffer);
-                    jsonObject = new org.json.JSONObject(jsonString);
-                }
-            } else {
-                jsonObject = new org.json.JSONObject();
-            }
-            jsonObject.put("serverIp", ipAddress);
-            try (java.io.FileWriter writer = new java.io.FileWriter(variableFile)) {
-                writer.write(jsonObject.toString());
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        // try {
+        //     File variableFile = new File("src/main/java/com/example/edumeet/variables.json");
+        //     org.json.JSONObject jsonObject;
+        //     if (variableFile.exists()) {
+        //         try (java.io.FileReader reader = new java.io.FileReader(variableFile)) {
+        //             char[] buffer = new char[(int) variableFile.length()];
+        //             reader.read(buffer);
+        //             String jsonString = new String(buffer);
+        //             jsonObject = new org.json.JSONObject(jsonString);
+        //         }
+        //     } else {
+        //         jsonObject = new org.json.JSONObject();
+        //     }
+        //     jsonObject.put("serverIp", ipAddress);
+        //     try (java.io.FileWriter writer = new java.io.FileWriter(variableFile)) {
+        //         writer.write(jsonObject.toString());
+        //     }
+        // } catch (Exception e) {
+        //     e.printStackTrace();
+        // }
     
     }
 
     public static String getServerIp(){
-        if (serverIp == null) {
-            // Load serverIp from a persistent storage or configuration file
+        // if (serverIp == null) {
+        //     // Load serverIp from a persistent storage or configuration file
             
-            File variableFile = new File("src/main/java/com/example/edumeet/variables.json");
-            System.out.println("Entered");
-            if (variableFile.exists()) {
-                System.out.println("Entered 2");
-                try (java.io.FileReader reader = new java.io.FileReader(variableFile)) {
-                    char[] buffer = new char[(int) variableFile.length()];
-                    reader.read(buffer);
-                    String jsonString = new String(buffer);
-                    org.json.JSONObject jsonObject = new org.json.JSONObject(jsonString);
-                    serverIp = jsonObject.has("serverIp") ? jsonObject.getString("serverIp") : null;
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-                if(serverIp == null || serverIp.isEmpty()) {
-                    setServerIp("localhost"); // Default to localhost if no server IP is found
-                }
+        //     File variableFile = new File("src/main/java/com/example/edumeet/variables.json");
+        //     System.out.println("Entered");
+        //     if (variableFile.exists()) {
+        //         System.out.println("Entered 2");
+        //         try (java.io.FileReader reader = new java.io.FileReader(variableFile)) {
+        //             char[] buffer = new char[(int) variableFile.length()];
+        //             reader.read(buffer);
+        //             String jsonString = new String(buffer);
+        //             org.json.JSONObject jsonObject = new org.json.JSONObject(jsonString);
+        //             serverIp = jsonObject.has("serverIp") ? jsonObject.getString("serverIp") : null;
+        //         } catch (Exception e) {
+        //             e.printStackTrace();
+        //         }
+        //         if(serverIp == null || serverIp.isEmpty()) {
+        //             setServerIp("localhost"); // Default to localhost if no server IP is found
+        //         }
                 
-                System.out.println("Server IP loaded: " + serverIp);
-                System.out.println(serverIp);
-                return serverIp;
-            }else{
-                System.out.println("variables.json file not found, serverIp is localhost.");
-                setServerIp("localhost"); // Default to localhost if no file is found
-            }
-        }
+        //         System.out.println("Server IP loaded: " + serverIp);
+        //         System.out.println(serverIp);
+        //         return serverIp;
+        //     }else{
+        //         System.out.println("variables.json file not found, serverIp is localhost.");
+        //         setServerIp("localhost"); // Default to localhost if no file is found
+        //     }
+        // }
         return serverIp;
     }
 
