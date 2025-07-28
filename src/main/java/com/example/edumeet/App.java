@@ -1,5 +1,6 @@
 package com.example.edumeet;
 
+import javafx.scene.image.Image;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -79,8 +80,10 @@ public class App extends Application {
             primaryStage.centerOnScreen();
             primaryStage.setResizable(false); // Disable window resizing
             primaryStage.initStyle(StageStyle.UNDECORATED);
-            primaryStage.initStyle(StageStyle.TRANSPARENT);// Remove window decorations
-//            Rectangle clip = new Rectangle(0, 0, 1144, 940);
+            primaryStage.initStyle(StageStyle.TRANSPARENT);
+            Image icon = new Image(getClass().getResourceAsStream("/images/edulogo.png"));
+            primaryStage.getIcons().add(icon);
+            //            Rectangle clip = new Rectangle(0, 0, 1144, 940);
 //            clip.setArcWidth(40);  // Radius of 20 for rounded corners
 //            clip.setArcHeight(40); // Radius of 20 for rounded corners
 //            scene.setClip(clip);  // Set the canvas clip

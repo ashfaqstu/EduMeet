@@ -1,3 +1,5 @@
+package com.example.edumeet;
+
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
@@ -12,12 +14,15 @@ import javafx.stage.Stage;
 public class EmoticonDesignerApp extends Application {
 
     // Define canvas size and grid properties
-    private static final int CANVAS_W = 350;  // Width of the canvas
-    private static final int CANVAS_H = 150;  // Height of the canvas
-    private static final int DOT_SIZE = 15;   // Dot size (pixel size of each cell)
-    private static final int GAP = 2;         // Gap between cells
+    private static final int CANVAS_W = 200;  // Width of the canvas
+    private static final int CANVAS_H = 66;   // Height of the canvas
+    private static final int DOT_SIZE = 5;    // Dot size (pixel size of each cell)
+    private static final int GAP = 1;         // Gap between cells
 
-    private boolean[][] emoticonGrid = new boolean[9][7];  // Grid to hold the boolean values (9x7 grid)
+    private static final int COLS = CANVAS_W / (DOT_SIZE + GAP);  // Number of columns
+    private static final int ROWS = CANVAS_H / (DOT_SIZE + GAP);  // Number of rows
+
+    private boolean[][] emoticonGrid = new boolean[ROWS][COLS];  // Grid to hold the boolean values
 
     public static void main(String[] args) {
         launch(args);
@@ -40,7 +45,7 @@ public class EmoticonDesignerApp extends Application {
             int row = (int) (event.getY() / (DOT_SIZE + GAP));
             int col = (int) (event.getX() / (DOT_SIZE + GAP));
 
-            if (row < 9 && col < 7) { // Check if the click is within bounds
+            if (row < ROWS && col < COLS) { // Check if the click is within bounds
                 emoticonGrid[row][col] = !emoticonGrid[row][col]; // Toggle between true/false
                 drawGrid(g); // Redraw the grid with updated values
             }
@@ -51,7 +56,7 @@ public class EmoticonDesignerApp extends Application {
         exportButton.setOnAction(e -> {
             String arrayString = generateArrayString();
             Text outputText = new Text(arrayString);
-            root.setBottom(outputText);  // Display the output below the canvas
+           // root.setBottom(outputText);  // Display the output below the canvas
         });
 
         // Set up a horizontal layout for buttons
@@ -73,8 +78,9 @@ public class EmoticonDesignerApp extends Application {
         g.setFill(Color.BLACK);
         g.fillRect(0, 0, CANVAS_W, CANVAS_H);  // Clear canvas
 
-        for (int row = 0; row < 9; row++) {
-            for (int col = 0; col < 7; col++) {
+        // Loop through the grid and draw the dots based on the boolean array
+        for (int row = 0; row < ROWS; row++) {
+            for (int col = 0; col < COLS; col++) {
                 if (emoticonGrid[row][col]) {  // If the grid cell is true, draw a dot
                     g.setFill(Color.PINK);
                     g.fillOval(col * (DOT_SIZE + GAP), row * (DOT_SIZE + GAP), DOT_SIZE, DOT_SIZE);
@@ -87,15 +93,16 @@ public class EmoticonDesignerApp extends Application {
     private String generateArrayString() {
         StringBuilder sb = new StringBuilder();
         sb.append("{\n");
-        for (int row = 0; row < 9; row++) {
+        for (int row = 0; row < ROWS; row++) {
             sb.append("    {");
-            for (int col = 0; col < 7; col++) {
+            for (int col = 0; col < COLS; col++) {
                 sb.append(emoticonGrid[row][col] ? "true" : "false");
-                if (col < 6) sb.append(", ");
+                if (col < COLS - 1) sb.append(", ");
             }
             sb.append("},\n");
         }
         sb.append("}");
+        System.out.println(sb.toString());
         return sb.toString();
     }
 }
