@@ -1,72 +1,126 @@
-/* General background with a CRT look */
-.root {
-    -fx-background-color: #000000; /* Black background */
-    -fx-background-image: url('crt-background.png'); /* Optional: Add a texture image for CRT noise */
-    -fx-background-size: cover;
+
+.tree-view {
+    -fx-background-color: #2b2b2b;
+    -fx-control-inner-background: #2b2b2b;
+    -fx-cell-hover-color: #3c3f41;
+    -fx-text-fill: #dddddd;
+    -fx-font-size: 13px;
 }
 
-/* Styling for text areas (editor and output console) */
-.text-area {
-    -fx-font-family: 'Monospaced'; /* Retro pixelated font */
-    -fx-font-size: 14px;
-    -fx-text-fill: linear-gradient(to right, #9b4dca, #ffffff); /* Purple to white gradient */
-    -fx-background-color: rgba(0, 0, 0, 0.7); /* Transparent black background */
-    -fx-border-color: #9b4dca;
-    -fx-border-width: 1px;
-    -fx-effect: dropshadow(gaussian, purple, 10, 0.5, 0, 0); /* Glow effect */
+.tree-cell {
+    -fx-text-fill: #dddddd;
+    -fx-background-color: transparent;
 }
 
-/* Run Button styling with neon glow */
-.button {
-    -fx-font-family: 'Monospaced'; /* Retro font */
-    -fx-background-color: #9b4dca;
+.tree-cell:selected {
+    -fx-background-color: #44475a;
     -fx-text-fill: white;
-    -fx-effect: dropshadow(gaussian, purple, 10, 0.5, 0, 0); /* Glow effect */
-    -fx-padding: 10px;
 }
-
-/* Apply a glitch effect on text */
-@keyframes glitch {
-    0% { text-shadow: 2px 0 0 red, -2px 0 0 blue; }
-    50% { text-shadow: -2px 0 0 red, 2px 0 0 blue; }
-    100% { text-shadow: 2px 0 0 red, -2px 0 0 blue; }
-}
-
-.scroll{
-    -fx-fill: transparent;
-}
-.scroll-pane .viewport {
-    -fx-background-color: #000000;  /* White background for the content area */
-}
-
+/* ScrollPane */
 .scroll-pane {
-    -fx-background-color: #000000;  /* Light gray background for the ScrollPane */
-    -fx-border-color: #000000;         /* Border color */
-    -fx-border-width: 1px;          /* Border width */
+    -fx-background-color: #2b2b2b;
+    -fx-border-color: #44475a;
+    -fx-border-width: 2px;
+}
+.scroll-pane .content {
+    -fx-background-color: #2b2b2b;  /* Content inside ScrollPane */
 }
 
-/* Style the viewport (the area where the content is placed) */
-.scroll-pane .viewport {
-    -fx-background-color: linear-gradient(to bottom, #0e0a0c, #191417, #0e0a0c);  /* Gradient background for the content area */
+/* Scrollbar Styles */
+
+/* Style for the vertical scrollbar */
+.scroll-pane .scroll-bar:vertical {
+    -fx-background-color: #2b2b2b;
+    -fx-background-radius: 5px;
+    -fx-pref-width: 10px;
 }
 
+.scroll-pane .scroll-bar:vertical .thumb {
+    -fx-background-color: #44475a;
+    -fx-background-radius: 5px;
+}
+
+/* Style for the horizontal scrollbar */
+.scroll-pane .scroll-bar:horizontal {
+    -fx-background-color: #2b2b2b;
+    -fx-background-radius: 5px;
+    -fx-pref-height: 10px;
+}
+
+.scroll-pane .scroll-bar:horizontal .thumb {
+    -fx-background-color: #44475a;
+    -fx-background-radius: 5px;
+}
+/* Scrollbar thumb hover effect */
+.scroll-pane .scroll-bar:vertical .thumb:hover,
+.scroll-pane .scroll-bar:horizontal .thumb:hover {
+    -fx-background-color: #6a7f7e;  /* Lighter shade when hovered */
+    -fx-text-fill: #ffffff;        /* Text color for thumb when hovered */
+}
+
+.scroll-pane .scroll-bar:vertical:hover,
+.scroll-pane .scroll-bar:horizontal:hover {
+    -fx-background-color: #44475a;  /* Slightly darker when hovered */
+    -fx-text-fill: #ffffff;        /* Text color for scrollbar when hovered */
+}
+
+/* TabPane Background */
+.tab-pane {
+    -fx-background-color: #2b2b2b; /* Dark background for TabPane */
+    -fx-border-color: #44475a;     /* Border color for TabPane */
+    -fx-border-width: 2px;
+    -fx-text-fill: #ffffff;        /* Text color for TabPane */
+}
+
+/* Tab Header Background */
+.tab-header {
+    -fx-background-color: #2b2b2b; /* Background of the header area */
+    -fx-text-fill: #ffffff;        /* Text color for Tab header */
+}
+
+/* Tab */
+.tab {
+    -fx-background-color: #2b2b2b; /* Background color for each tab */
+    -fx-text-fill: #ffffff;        /* Normal text color for Tab (dark theme) */
+    -fx-padding: 5px 10px;        /* Padding inside the Tab */
+}
+
+/* Tab when selected */
+.tab:selected {
+    -fx-background-color: #44475a; /* Selected tab background color */
+    -fx-text-fill: #ffffff;        /* Text color for selected tab */
+}
+
+/* Tab Icon */
+.tab .tab-header .graphic {
+    -fx-background-color: transparent; /* Ensure the icon has no background */
+    -fx-padding: 0px;                  /* Remove padding around the icon */
+}
+
+/* Hover effect for Tabs */
+.tab:hover {
+    -fx-background-color: #3c3f41; /* Change background color when hovered */
+}
+
+/* Styling the Tab's Icon Size */
+.tab .tab-header .graphic img {
+    -fx-fit-width: 20px;
+    -fx-fit-height: 10px;
+}
+
+/* TextArea */
 .text-area {
-    animation: glitch 1s infinite;
-    -fx-background-color: rgba(25, 20, 23, 0.8); /* Dark transparent background */
+    -fx-background-color: #2b2b2b;
+    -fx-text-fill: #dddddd;
+    -fx-border-color: #44475a;
+    -fx-font-size: 14px;
 }
 
-/* CRT Monitor curvature (optional for visual style) */
-.root {
-    -fx-background-radius: 20px; /* Curve edges */
-    -fx-padding: 10px;
+.text-area .content {
+    -fx-background-color: #2b2b2b;
+    -fx-text-fill: #dddddd;
 }
 
-/* Button Hover Effect */
-.button:hover {
-    -fx-background-color: #7b4db8;
-    -fx-text-fill: yellow;
-    -fx-effect: dropshadow(gaussian, #ffcc00, 15, 0.3, 0, 0); /* Glow effect on hover */
-}
 
 
 

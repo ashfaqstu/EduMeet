@@ -19,26 +19,6 @@
 <StackPane fx:id="rootNode" alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="941.0" style="-fx-background-color: black;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.edumeet.conference.StudentUIController">
    <children>
       <HBox alignment="TOP_CENTER" onMouseDragged="#multiDragged" spacing="5.0">
-         <children>
-            <Polygon fx:id="multiButton" onMouseDragged="#multiDragged" onMousePressed="#multiPressed" points="-220.58773803710938, -59.99997329711914, -31.19192886352539, -40.00002670288086, 0.0, -60.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0">
-               <fill>
-                  <LinearGradient endX="1.0" endY="1.0">
-                     <stops>
-                        <Stop>
-                           <color>
-                              <Color red="0.09614919126033783" green="0.05460000038146973" blue="0.25999999046325684" />
-                           </color>
-                        </Stop>
-                        <Stop offset="1.0">
-                           <color>
-                              <Color red="0.5227706432342529" green="0.17840155959129333" blue="0.5473684072494507" />
-                           </color>
-                        </Stop>
-                     </stops>
-                  </LinearGradient>
-               </fill>
-            </Polygon>
-         </children>
          <StackPane.margin>
             <Insets />
          </StackPane.margin>
@@ -54,7 +34,7 @@
             <Image url="@../../../images/floww.gif" />
          </image>
       </ImageView>
-      <VBox alignment="CENTER" spacing="10.0">
+      <VBox alignment="CENTER" prefHeight="526.0" prefWidth="942.0" spacing="10.0">
          <children>
             <HBox alignment="CENTER" spacing="10.0">
                <children>
