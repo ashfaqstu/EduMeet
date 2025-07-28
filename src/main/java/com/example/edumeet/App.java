@@ -50,7 +50,7 @@ public class App extends Application {
     public void start(Stage primaryStage) {
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             System.out.println("Shutdown hook running...");
-            stop(); // or call your cleanup logic here
+            stop(); 
         }));
         
         if(!App.allThreads.containsKey("PING")) {
