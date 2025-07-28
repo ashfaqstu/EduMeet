@@ -93,7 +93,12 @@ public class IDEController {
 
 
             currentFileName = fileName;
-
+            String extension = "";
+            int dotIndex = fileName.lastIndexOf('.');
+            if (dotIndex > 0 && dotIndex < fileName.length() - 1) {
+                extension = fileName.substring(dotIndex + 1);
+            }
+            CommonController.commonMatrixDisplay.updateBannerText(extension);
 
             Tab newTab = new Tab(fileName);
             RSyntaxTextArea editor = createEditor();
@@ -178,7 +183,7 @@ public class IDEController {
         fileTreeView.setRoot(rootItem);
     }
 
-    // Open a file from the TreeView
+
     private void openFileFromTreeView(MouseEvent event) {
         TreeItem<String> selectedItem = fileTreeView.getSelectionModel().getSelectedItem();
 
@@ -191,7 +196,7 @@ public class IDEController {
         }
     }
 
-    // Open a file in a new tab
+
     private void openFileInTab(File file) {
         try {
             Tab newTab = new Tab(file.getName());
@@ -216,7 +221,7 @@ public class IDEController {
                 showError("Error reading file: " + ex.getMessage());
             }
 
-            // Make the new tab the active tab
+
             tabPane.getSelectionModel().select(newTab);
         } catch (Exception ex) {
             showError("Error opening file: " + ex.getMessage());
